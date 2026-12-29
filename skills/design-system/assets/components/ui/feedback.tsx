@@ -80,9 +80,22 @@ export function Skeleton({ className }: { className?: string }) {
   return <div aria-hidden className={`animate-pulse rounded-lg bg-card ${className}`} />;
 }
 
-export function Empty({ title, detail }: { title: string; detail: string }) {
+// The only two sizes. A drawing fits inside the box whatever its shape.
+const illustrationSizes = { sm: "size-24", md: "h-32 w-48" };
+
+/** A line drawing in the text color, so it follows the theme. md for a page or empty state, sm beside a heading. */
+export function Illustration({ src, size = "md" }: { src: string; size?: keyof typeof illustrationSizes }) {
+  return <div aria-hidden className={`shrink-0 bg-foreground mask-contain mask-center mask-(--art) mask-no-repeat ${illustrationSizes[size]}`} style={{ "--art": `url(${src})` } as React.CSSProperties} />;
+}
+
+export function Empty({ title, detail, art }: { title: string; detail: string; art?: string }) {
   return (
     <div className="flex w-full flex-col items-center py-10 text-center">
+      {art && (
+        <div className="mb-4">
+          <Illustration src={art} />
+        </div>
+      )}
       <p className="font-medium">{title}</p>
       <p className="text-xs text-muted-foreground">{detail}</p>
     </div>

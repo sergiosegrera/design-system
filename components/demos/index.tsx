@@ -637,7 +637,7 @@ export const demos: Record<Slug, () => React.ReactNode> = {
   "drag-and-drop": () => <DragAndDropDemo />,
   "dropdown-menu": () => <ActionMenu trigger="Open menu" items={[{ label: "Rename" }, { label: "Duplicate" }, { label: "Delete", destructive: true }]} />,
   dropzone: () => <Dropzone />,
-  empty: () => <Empty title="No tasks yet" detail="Action items from your meetings show up here." />,
+  empty: () => <Empty art="/illustrations/folders.png" title="No tasks yet" detail="Action items from your meetings show up here." />,
   "file-tree": () => <FileTree label="Project files" nodes={[{ name: "design-system", children: [{ name: "app", children: [{ name: "page.tsx" }] }, { name: "design-system.fig" }] }]} />,
   "filter-chip": () => <FilterChipDemo />,
   "inline-edit": () => <InlineEdit label="Speaker name" defaultValue="Speaker 2" />,
