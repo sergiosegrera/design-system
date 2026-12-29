@@ -159,23 +159,34 @@ export function InlineEdit({ defaultValue, label }: { defaultValue: string; labe
   const cancelled = useRef(false);
   const id = useId();
   return (
-    <input
-      id={id}
-      key={saved}
-      aria-label={label}
-      defaultValue={saved}
-      onFocus={(event) => event.currentTarget.select()}
-      onBlur={(event) => {
-        const next = cancelled.current ? saved : event.currentTarget.value.trim() || defaultValue;
-        cancelled.current = false;
-        event.currentTarget.value = next;
-        setSaved(next);
-      }}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") cancelled.current = true;
-        if (event.key === "Enter" || event.key === "Escape") event.currentTarget.blur();
-      }}
-      className="h-7 w-40 rounded-lg bg-transparent px-2 font-medium hover:bg-muted focus:bg-card pointer-coarse:h-11"
-    />
+    // The label takes taps across 44px while the box stays small. Once focused it gets out of the way of the cursor.
+    <label className="touch-target relative flex w-fit max-w-full focus-within:after:hidden">
+      <input
+        id={id}
+        key={saved}
+        aria-label={label}
+        defaultValue={saved}
+        size={Math.max(saved.length, 4)}
+        onInput={(event) => {
+          // For browsers without field-sizing.
+          event.currentTarget.size = Math.max(event.currentTarget.value.length, 4);
+        }}
+        // On touch, selecting everything brings up handles and a menu, so the cursor is just placed.
+        onFocus={(event) => {
+          if (!window.matchMedia("(pointer: coarse)").matches) event.currentTarget.select();
+        }}
+        onBlur={(event) => {
+          const next = cancelled.current ? saved : event.currentTarget.value.trim() || defaultValue;
+          cancelled.current = false;
+          event.currentTarget.value = next;
+          setSaved(next);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") cancelled.current = true;
+          if (event.key === "Enter" || event.key === "Escape") event.currentTarget.blur();
+        }}
+        className="field-sizing-content h-7 max-w-full min-w-12 rounded-lg bg-transparent px-2 font-medium hover:bg-muted focus:bg-card pointer-coarse:focus-visible:outline-none"
+      />
+    </label>
   );
 }
