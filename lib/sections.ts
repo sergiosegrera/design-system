@@ -1,4 +1,5 @@
 export const site = "https://design.a5o.dev";
+export const github = "https://github.com/sergiosegrera/design-system";
 
 export const screens = [
   { name: "chat", title: "Chat", width: 1280, height: 800 },
