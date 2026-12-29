@@ -47,7 +47,7 @@ export function StatusTag({ status }: { status: keyof typeof statuses }) {
 export function Collapsible({ summary, children }: { summary: string; children: React.ReactNode }) {
   return (
     <CollapsibleBase>
-      <CollapsibleTrigger className="group flex items-center gap-1 text-xs text-muted-foreground">
+      <CollapsibleTrigger className="group -my-1 flex h-6 items-center gap-1 text-xs text-muted-foreground">
         {summary}
         <ChevronDown aria-hidden className="size-3 group-data-panel-open:rotate-180" />
       </CollapsibleTrigger>

@@ -21,7 +21,7 @@
 - **Four corner sizes.** 4 for checkboxes and keys. 8 for controls and blocks inside content. 12 for cards, menus and dialogs. Full for circles and switches.
 - **One filled container per block.** A code block or card is a single rounded fill. Data tables fill only the header.
 - **Text stacks itself.** A title and its detail have no gap. Line height separates them.
-- **Fixed heights.** Controls are 24, 28, 32 or 36. File rows are 56.
+- **Fixed heights.** Controls are 32 by default, 28 when small and 36 when large. Small buttons and chips can be 24. File rows are 56.
 - **No borders.** Separate with fill and space.
 - **Only floating layers have a shadow.** Menus, dialogs and toasts get one light shadow. Cards, rows and tables stay flat.
 

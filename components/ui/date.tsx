@@ -21,11 +21,11 @@ export function Calendar({ range }: { range?: boolean }) {
       today="2026-12-28"
       className="numeric grid w-64 grid-cols-[28px_1fr_28px] items-center gap-y-2 rounded-xl bg-popover p-3 shadow-float"
     >
-      <CalendarPrevious className={buttonClass("ghost", "icon")}>
+      <CalendarPrevious className={buttonClass("ghost", "icon-sm")}>
         <ChevronLeft className="size-4" />
       </CalendarPrevious>
       <CalendarHeading className="text-center font-medium" />
-      <CalendarNext className={buttonClass("ghost", "icon")}>
+      <CalendarNext className={buttonClass("ghost", "icon-sm")}>
         <ChevronRight className="size-4" />
       </CalendarNext>
       <CalendarGrid className="col-span-3 w-full border-collapse text-center text-xs">

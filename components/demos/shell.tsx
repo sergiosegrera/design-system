@@ -8,6 +8,7 @@ import { SegmentedControl } from "@/components/ui/form";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { catalog } from "@/lib/catalog";
 import { screens } from "@/lib/sections";
+import { SiteSearch } from "./search";
 import { cn } from "@/lib/cn";
 
 function applyTheme(theme: string | null) {
@@ -52,7 +53,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto hidden shrink-0 sm:block">
+        <div className="ml-auto pl-2">
+          <SiteSearch />
+        </div>
+        <div className="hidden shrink-0 md:block">
           <SegmentedControl
             label="Theme"
             items={["System", "Light", "Dark"]}
@@ -64,7 +68,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
               else localStorage.removeItem("theme");
               applyTheme(choice);
             }}
-            className="inline-flex gap-0.5 rounded-lg bg-muted p-1 [&>*]:px-2"
           />
         </div>
       </header>

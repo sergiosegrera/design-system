@@ -6,14 +6,14 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import { Tree, TreeGroup, TreeItem, TreeItemIndicator, TreeItemLabel } from "@ui-sdk/react/tree";
 import { ChevronDown, ChevronLeft, ChevronRight, Ellipsis, FileText, Folder, LayoutDashboard, MessageCircle, ReceiptText, Wallet } from "lucide-react";
 import { Fragment, useState } from "react";
-import { cn } from "@/lib/cn";
+import { cn, controlSizes, type ControlSize } from "@/lib/cn";
 
-export function TabBar({ tabs, label }: { tabs: { value: string; content: React.ReactNode }[]; label: string }) {
+export function TabBar({ tabs, label, size = "md" }: { tabs: { value: string; content: React.ReactNode }[]; label: string; size?: ControlSize }) {
   return (
     <Tabs defaultValue={tabs[0]?.value}>
       <TabsList aria-label={label} className="flex gap-1">
         {tabs.map((tab) => (
-          <TabsTab key={tab.value} value={tab.value} className="h-7 rounded-lg px-3 text-muted-foreground data-selected:bg-card data-selected:text-foreground">
+          <TabsTab key={tab.value} value={tab.value} className={cn(controlSizes[size], "rounded-lg px-3 text-muted-foreground data-selected:bg-card data-selected:text-foreground")}>
             {tab.value}
           </TabsTab>
         ))}

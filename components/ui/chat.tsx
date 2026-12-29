@@ -37,11 +37,11 @@ export function Composer({ onSend, placeholder = "Ask anything..." }: { onSend?:
         setText("");
       }}
     >
-      <Button type="button" variant="ghost" size="icon" aria-label="Attach">
+      <Button type="button" variant="ghost" size="icon-sm" aria-label="Attach">
         <Plus className="size-4" />
       </Button>
       <input aria-label="Message" placeholder={placeholder} value={text} onChange={(event) => setText(event.target.value)} className="h-7 flex-1 bg-transparent outline-none placeholder:text-muted-foreground" />
-      <Button type="submit" size="icon" aria-label="Send">
+      <Button type="submit" size="icon-sm" aria-label="Send">
         <ArrowUp className="size-4" />
       </Button>
     </form>

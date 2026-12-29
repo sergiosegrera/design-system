@@ -27,7 +27,7 @@ export function CodeBlock({ file, code, className }: { file: string; code: strin
     <figure className={cn("w-full max-w-120 rounded-lg bg-muted p-3", className)}>
       <figcaption className="flex items-center justify-between text-xs text-muted-foreground">
         {file}
-        <button type="button" onClick={() => navigator.clipboard.writeText(code).then(() => setCopied(true))} className="flex items-center gap-1">
+        <button type="button" onClick={() => navigator.clipboard.writeText(code).then(() => setCopied(true))} className="-my-1 flex h-6 items-center gap-1">
           <Copy aria-hidden className="size-3" />
           {copied ? "Copied" : "Copy"}
         </button>
@@ -106,7 +106,7 @@ export function Dropzone() {
                 <span className="block truncate font-medium">{file.name}</span>
                 <span className="numeric block text-xs text-muted-foreground">{Math.ceil(file.size / 1024)} KB</span>
               </span>
-              <FileInputItemRemove aria-label={`Remove ${file.name}`} className={buttonClass("ghost", "icon")}>
+              <FileInputItemRemove aria-label={`Remove ${file.name}`} className={buttonClass("ghost", "icon-sm")}>
                 <X className="size-4" />
               </FileInputItemRemove>
             </>

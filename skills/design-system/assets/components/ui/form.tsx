@@ -11,17 +11,17 @@ import { Switch as SwitchBase, SwitchThumb } from "@ui-sdk/react/switch";
 import { Textarea as TextareaBase } from "@ui-sdk/react/textarea";
 import { Check, ChevronDown, CircleAlert, Search, X } from "lucide-react";
 import { type ComponentProps, useId, useRef, useState } from "react";
-import { cn } from "@/lib/cn";
+import { cn, controlSizes, type ControlSize } from "@/lib/cn";
 
 const control =
-  "w-full rounded-lg bg-muted px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:bg-card disabled:opacity-40 aria-invalid:bg-tint data-invalid:bg-tint";
+  "w-full rounded-lg bg-muted px-3 text-foreground placeholder:text-muted-foreground focus-visible:bg-card disabled:opacity-40 aria-invalid:bg-tint data-invalid:bg-tint";
 
-export function Input({ className, ...props }: ComponentProps<typeof InputBase>) {
-  return <InputBase className={cn(control, "h-8", className as string)} {...props} />;
+export function Input({ size = "md", className, ...props }: Omit<ComponentProps<typeof InputBase>, "size"> & { size?: ControlSize }) {
+  return <InputBase className={cn(control, controlSizes[size], className as string)} {...props} />;
 }
 
 export function Textarea({ className, ...props }: ComponentProps<typeof TextareaBase>) {
-  return <TextareaBase className={cn(control, "min-h-24 resize-none py-2", className as string)} {...props} />;
+  return <TextareaBase className={cn(control, "min-h-24 resize-none py-2 text-sm", className as string)} {...props} />;
 }
 
 /** The line under the control is always reserved, so an error never moves what follows. */
@@ -90,10 +90,11 @@ export function Select({
   label,
   placeholder,
   defaultValue,
-}: { items: string[]; label: string; placeholder?: string; defaultValue?: string }) {
+  size = "md",
+}: { items: string[]; label: string; placeholder?: string; defaultValue?: string; size?: ControlSize }) {
   return (
     <SelectBase defaultValue={defaultValue}>
-      <SelectTrigger aria-label={label} className={cn(control, "flex h-8 items-center justify-between gap-2 text-left")}>
+      <SelectTrigger aria-label={label} className={cn(control, controlSizes[size], "flex items-center justify-between gap-2 text-left")}>
         <SelectValue placeholder={placeholder} />
         <ChevronDown aria-hidden className="size-4 text-muted-foreground" />
       </SelectTrigger>
@@ -108,11 +109,11 @@ export function Select({
   );
 }
 
-export function SegmentedControl({ items, label, ...props }: ComponentProps<typeof SegmentedBase> & { items: string[]; label: string }) {
+export function SegmentedControl({ items, label, size = "md", ...props }: ComponentProps<typeof SegmentedBase> & { items: string[]; label: string; size?: ControlSize }) {
   return (
-    <SegmentedBase aria-label={label} className="inline-flex gap-1 rounded-lg bg-muted p-1" {...props}>
+    <SegmentedBase aria-label={label} className={cn("inline-flex gap-0.5 rounded-lg bg-muted p-0.5", controlSizes[size])} {...props}>
       {items.map((item) => (
-        <SegmentedControlItem key={item} value={item} className="h-7 rounded-lg px-5 text-muted-foreground data-checked:bg-border data-checked:text-foreground">
+        <SegmentedControlItem key={item} value={item} className="h-full rounded-sm px-3 text-muted-foreground data-checked:bg-border data-checked:text-foreground">
           {item}
         </SegmentedControlItem>
       ))}
