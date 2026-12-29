@@ -8,6 +8,7 @@ import { SidebarItem } from "@/components/ui/nav";
 import { SideDrawer } from "@/components/ui/overlay";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/cn";
+import { SidebarDrawer } from "@/components/ui/sidebar-layout";
 
 const nav = [
   [["Home", House]],
@@ -63,29 +64,33 @@ function Mark() {
 export function SessionsScreen() {
   const [filter, setFilter] = useState<Status | "all">("all");
   const filters = [["all", "All", 290], ["review", "Needs review", 12], ["reviewing", "In review", 3], ["reviewed", "Reviewed", 41]] as const;
+  const sections = (
+    <ScrollArea label="Sections" className="flex-1" contentClassName="flex flex-col gap-4 p-2">
+    <p className="flex items-center gap-2 px-2 pt-2 font-semibold">
+      <Mark /> Tracewell
+    </p>
+    {nav.map((group, index) => (
+      <div key={index} className="flex flex-col gap-0.5">
+        {group.map(([label, icon]) => (
+          <SidebarItem key={label} icon={icon} label={label} active={label === "Sessions"} />
+        ))}
+      </div>
+    ))}
+    </ScrollArea>
+  );
   return (
     <div className="flex h-dvh">
-      <aside className="flex w-56 shrink-0 flex-col">
-        <ScrollArea label="Sections" className="flex-1" contentClassName="flex flex-col gap-4 p-2">
-        <p className="flex items-center gap-2 px-2 pt-2 font-semibold">
-          <Mark /> Tracewell
-        </p>
-        {nav.map((group, index) => (
-          <div key={index} className="flex flex-col gap-0.5">
-            {group.map(([label, icon]) => (
-              <SidebarItem key={label} icon={icon} label={label} active={label === "Sessions"} />
-            ))}
-          </div>
-        ))}
-        </ScrollArea>
+      <aside className="max-md:hidden flex w-56 shrink-0 flex-col">
+        {sections}
       </aside>
       <main className="flex min-w-0 flex-1 flex-col gap-3 p-4">
         <div className="flex items-center gap-2">
+          <SidebarDrawer title="Sections" className="md:hidden">{sections}</SidebarDrawer>
           <h1 className="flex-1 text-xl font-semibold">Sessions</h1>
           <Button variant="secondary" icon={<Calendar aria-hidden className="size-4" />}>
             30d
           </Button>
-          <Button variant="secondary" size="icon" aria-label="Columns">
+          <Button variant="secondary" size="icon" aria-label="Columns" className="max-sm:hidden">
             <SlidersHorizontal className="size-4" />
           </Button>
           <Button variant="secondary" size="icon" aria-label="Refresh">
@@ -105,7 +110,7 @@ export function SessionsScreen() {
             </div>
           </SideDrawer>
         </div>
-        <div role="group" aria-label="Filter by status" className="flex gap-2">
+        <div role="group" aria-label="Filter by status" className="flex flex-wrap gap-2">
           {filters.map(([value, label, count]) => {
             const status = value === "all" ? null : statuses[value];
             const Icon = status?.icon;
@@ -119,7 +124,8 @@ export function SessionsScreen() {
           })}
         </div>
         <ScrollArea label="Sessions" className="min-h-0 flex-1">
-          <table className="w-full text-left whitespace-nowrap">
+          {/* A phone keeps what a session is and where its review stands. */}
+          <table className="w-full text-left whitespace-nowrap max-md:[&_tr>*:nth-child(n+3)]:hidden max-md:[&_th:nth-child(2)]:rounded-r-lg">
             <thead className="text-xs text-muted-foreground">
               <tr className="[&>th]:h-8 [&>th]:bg-muted [&>th]:px-3 [&>th]:font-normal [&>th:first-child]:rounded-l-lg [&>th:last-child]:rounded-r-lg">
                 <th>Sessions</th>
@@ -137,7 +143,7 @@ export function SessionsScreen() {
                   const Mark = model.startsWith("Claude") ? Asterisk : Sparkles;
                   return (
                     <tr key={title} className="[&>td]:h-10 [&>td]:px-3">
-                      <td className="max-w-80 truncate">
+                      <td className="max-w-80 truncate max-md:w-full max-md:max-w-0">
                         <MessageSquare aria-hidden className="mr-2 inline size-4 text-muted-foreground" />
                         {title}
                       </td>

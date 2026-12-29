@@ -22,7 +22,7 @@ import { Calendar, DateInput } from "@/components/ui/date";
 import { Accordion } from "@/components/ui/accordion";
 import { Footer, type FooterColumn } from "@/components/ui/footer";
 import { LinkArrow } from "@/components/ui/link-arrow";
-import { SidebarLayout } from "@/components/ui/sidebar-layout";
+import { SidebarLayout, SidebarTrigger } from "@/components/ui/sidebar-layout";
 import { SidePanel } from "@/components/ui/side-panel";
 import { Empty, Note, ProgressBar, Skeleton, Spinner, toast } from "@/components/ui/feedback";
 import { AsyncSelect, CheckCircle, Checkbox, CodeInput, Field, InlineEdit, Input, RadioGroup, SearchField, SegmentedControl, Select, Switch, Textarea } from "@/components/ui/form";
@@ -505,15 +505,18 @@ export const demos: Record<Slug, () => React.ReactNode> = {
   "sidebar-layout": () => (
     <SidebarLayout
       className="h-80 w-full"
+      narrow="drawer"
       sidebar={
-        <div className="flex gap-0.5 p-2 md:flex-col">
+        <div className="flex flex-col gap-0.5 p-2">
           <SidebarItem label="Home" active />
           <SidebarItem label="Usage" />
           <SidebarItem label="Activity" />
         </div>
       }
     >
-      <p className="p-3 text-xs leading-5 text-muted-foreground">Click the handle, or swipe sideways with two fingers.</p>
+      <SidebarTrigger className="m-2" />
+      <p className="p-3 text-xs leading-5 text-muted-foreground max-md:hidden">Click the handle, or swipe sideways with two fingers.</p>
+      <p className="p-3 text-xs leading-5 text-muted-foreground md:hidden">On a phone the sidebar opens from the button.</p>
     </SidebarLayout>
   ),
   "link-arrow": () => <LinkArrow href="#">Download</LinkArrow>,
@@ -580,7 +583,8 @@ export const demos: Record<Slug, () => React.ReactNode> = {
       </ChartCard>
     </div>
   ),
-  "check-circle": () => <Row><CheckCircle label="Not done" /><CheckCircle label="Done" defaultChecked /><CheckCircle label="Unavailable" disabled /></Row>,
+  // Their 44px tap areas need the centres 44px apart, or the later circle takes the earlier one's taps.
+  "check-circle": () => <div className="flex items-center gap-6"><CheckCircle label="Not done" /><CheckCircle label="Done" defaultChecked /><CheckCircle label="Unavailable" disabled /></div>,
   checkbox: () => <Checkbox label="Send me a recap" defaultChecked />,
   chip: () => <Row><Chip>report.pdf</Chip><Chip tone="error">report.pdf</Chip></Row>,
   "card-stack": () => (

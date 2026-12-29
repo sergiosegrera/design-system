@@ -7,6 +7,7 @@ import { Composer } from "@/components/ui/chat";
 import { Avatar } from "@/components/ui/data";
 import { cn } from "@/lib/cn";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { SidebarDrawer } from "@/components/ui/sidebar-layout";
 
 const earlier = [
   ["Sam", "Mon", "Draft of the pricing page is in the folder."],
@@ -48,28 +49,37 @@ const reactions = (items: string[]) => (
 
 export function TeamScreen() {
   const [channel, setChannel] = useState("release");
-  const [thread, setThread] = useState(true);
+  // Until someone chooses, the thread shows where there is room for it beside the channel.
+  const [thread, setThread] = useState<boolean | null>(null);
   const [sent, setSent] = useState<string[]>([]);
+  const nav = (
+    <>
+    <div className="flex h-8 items-center justify-between px-2 font-semibold">
+      a5o
+      <Button variant="ghost" size="icon" aria-label="New message">
+        <PenSquare className="size-4" />
+      </Button>
+    </div>
+    <p className="px-2 py-2 text-xs text-muted-foreground">Channels</p>
+    {["release", "design", "general", "random"].map((name) => (
+      <button key={name} type="button" data-sound-hover onClick={() => setChannel(name)} aria-current={channel === name ? "page" : undefined} className={cn("flex h-8 pointer-coarse:h-11 items-center gap-2 rounded-lg px-2 text-muted-foreground aria-[current]:bg-card aria-[current]:text-foreground", name === "design" && "font-semibold text-foreground")}>
+        <Hash aria-hidden className="size-4" />
+        <span className="flex-1 text-left">{name}</span>
+        {name === "design" && <span className="numeric rounded-full bg-foreground px-1.5 text-xs leading-4 text-background">3</span>}
+      </button>
+    ))}
+    </>
+  );
   return (
-    <div className="flex h-dvh">
-      <aside className="flex w-56 shrink-0 flex-col gap-0.5 p-2">
-        <div className="flex h-8 items-center justify-between px-2 font-semibold">
-          a5o
-          <Button variant="ghost" size="icon" aria-label="New message">
-            <PenSquare className="size-4" />
-          </Button>
-        </div>
-        <p className="px-2 py-2 text-xs text-muted-foreground">Channels</p>
-        {["release", "design", "general", "random"].map((name) => (
-          <button key={name} type="button" onClick={() => setChannel(name)} aria-current={channel === name ? "page" : undefined} className={cn("flex h-8 items-center gap-2 rounded-lg px-2 text-muted-foreground aria-[current]:bg-card aria-[current]:text-foreground", name === "design" && "font-semibold text-foreground")}>
-            <Hash aria-hidden className="size-4" />
-            <span className="flex-1 text-left">{name}</span>
-            {name === "design" && <span className="numeric rounded-full bg-foreground px-1.5 text-xs leading-4 text-background">3</span>}
-          </button>
-        ))}
+    <div className="relative flex h-dvh">
+      <aside className="max-md:hidden flex w-56 shrink-0 flex-col gap-0.5 p-2">
+        {nav}
       </aside>
       <main className="flex min-w-0 flex-1 flex-col px-4 pb-3">
         <header className="flex h-12 items-center gap-1">
+          <SidebarDrawer title="Channels" className="md:hidden">
+            <div className="flex flex-col gap-0.5 p-2">{nav}</div>
+          </SidebarDrawer>
           <h1 className="flex flex-1 items-center gap-1 font-semibold">
             <Hash aria-hidden className="size-4 text-muted-foreground" />
             {channel}
@@ -93,7 +103,7 @@ export function TeamScreen() {
           </Message>
           <Message who="Alex" time="9:18">
             <p>The upload bug is still open. I can take it this morning.</p>
-            <button type="button" onClick={() => setThread(true)} className="text-xs">
+            <button type="button" onClick={() => setThread(true)} className="touch-target relative text-xs">
               <span className="font-semibold">2 replies</span> <span className="text-muted-foreground">Last reply at 9:30</span>
             </button>
           </Message>
@@ -109,8 +119,8 @@ export function TeamScreen() {
         </ScrollArea>
         <Composer placeholder={`Message #${channel}`} onSend={(text) => setSent((now) => [...now, text])} />
       </main>
-      {thread && (
-        <aside aria-label="Thread" className="flex w-80 shrink-0 flex-col gap-4 px-4">
+      {thread !== false && (
+        <aside aria-label="Thread" className={cn("flex w-80 shrink-0 flex-col gap-4 px-4 max-md:absolute max-md:inset-0 max-md:z-10 max-md:w-full max-md:bg-background max-md:pb-3", thread === null && "max-md:hidden")}>
           <div className="flex h-12 items-center justify-between">
             <h2 className="font-semibold">Thread</h2>
             <Button variant="ghost" size="icon" aria-label="Close thread" onClick={() => setThread(false)}>

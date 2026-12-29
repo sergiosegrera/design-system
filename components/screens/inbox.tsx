@@ -1,6 +1,6 @@
 "use client";
 
-import { Archive, Clock, Inbox, Send, Sparkles, Star, Trash2 } from "lucide-react";
+import { Archive, ArrowLeft, Clock, Inbox, Send, Sparkles, Star, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ActionItem, Avatar, StatusTag, statuses } from "@/components/ui/data";
@@ -9,7 +9,7 @@ import { FileCard } from "@/components/ui/files";
 import { SearchField, SegmentedControl, Textarea } from "@/components/ui/form";
 import { SidebarItem, SidebarSection } from "@/components/ui/nav";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { SidebarLayout } from "@/components/ui/sidebar-layout";
+import { SidebarLayout, SidebarTrigger } from "@/components/ui/sidebar-layout";
 import { cn } from "@/lib/cn";
 
 type Mail = { id: string; from: string; subject: string; body: string[]; time: string; status?: keyof typeof statuses; unread?: boolean; files?: string[] };
@@ -38,15 +38,21 @@ export function InboxScreen() {
   const [read, setRead] = useState<string[]>(["contract"]);
   const [gone, setGone] = useState<string[]>([]);
   const [reply, setReply] = useState("");
+  const [reading, setReading] = useState(false);
   const unread = (item: Mail) => item.unread && !read.includes(item.id);
   const shown = folder === "Inbox"
     ? mail.filter((item) => !gone.includes(item.id) && (filter === "All" || unread(item)) && `${item.from} ${item.subject}`.toLowerCase().includes(query.toLowerCase()))
     : folder === "Archive" ? mail.filter((item) => gone.includes(item.id)) : [];
   const current = shown.find((item) => item.id === open);
 
+  // On a phone the list and the message take turns.
+  const inMessage = reading && !!current;
+
   return (
     <SidebarLayout
       className="h-dvh"
+      narrow="drawer"
+      title="Folders"
       sidebar={
         <div className="flex flex-col gap-4 p-2">
           <p className="flex items-center gap-2 px-2 pt-2 font-semibold">
@@ -68,8 +74,9 @@ export function InboxScreen() {
       }
     >
       <div className="flex min-h-0 min-w-0 flex-1">
-        <section aria-label={folder} className="flex min-h-0 w-96 shrink-0 flex-col gap-2 p-2">
+        <section aria-label={folder} className={cn("flex min-h-0 w-full shrink-0 flex-col gap-2 p-2 md:w-72 lg:w-96", inMessage && "max-md:hidden")}>
           <div className="flex items-center justify-between gap-2">
+            <SidebarTrigger />
             <SearchField label="Search mail" value={query} onValueChange={setQuery} />
             <SegmentedControl label="Show" items={["All", "Unread"]} value={filter} onValueChange={(next: string | null) => setFilter(next ?? "All")} />
           </div>
@@ -84,6 +91,7 @@ export function InboxScreen() {
                   setOpen(item.id);
                   setRead((now) => [...now, item.id]);
                   setReply("");
+                  setReading(true);
                 }}
                 className="flex gap-3 rounded-xl p-3 text-left hover:bg-hover aria-[current]:bg-muted"
               >
@@ -101,12 +109,15 @@ export function InboxScreen() {
             {!shown.length && <Empty art="/illustrations/folders.png" title="Nothing here" detail="Messages you move here show up in this list." />}
           </ScrollArea>
         </section>
-        <main className="flex min-h-0 min-w-0 flex-1 flex-col p-2">
+        <main className={cn("flex min-h-0 min-w-0 flex-1 flex-col p-2", !inMessage && "max-md:hidden")}>
           {current ? (
             <>
-              <header className="flex h-10 items-center gap-2 px-3">
+              <header className="flex h-10 items-center gap-2 px-1 md:px-3">
+                <Button variant="ghost" size="icon" aria-label="Back to the list" className="md:hidden" onClick={() => setReading(false)}>
+                  <ArrowLeft className="size-4" />
+                </Button>
                 <h1 className="min-w-0 flex-1 truncate text-xl font-semibold">{current.subject}</h1>
-                {current.status && <StatusTag status={current.status} />}
+                {current.status && <span className="max-sm:hidden"><StatusTag status={current.status} /></span>}
                 <Button variant="ghost" size="icon" aria-label="Archive" onClick={() => setGone((now) => [...now, current.id])}>
                   <Archive className="size-4" />
                 </Button>
@@ -118,7 +129,7 @@ export function InboxScreen() {
                 <p className="text-xs text-muted-foreground">{current.from} to you, {current.time}</p>
                 {current.body.map((line) => <p key={line}>{line}</p>)}
                 {current.files && (
-                  <div className="flex gap-3 py-2">
+                  <div className="flex flex-wrap gap-3 py-2">
                     {current.files.map((name) => <FileCard key={name} name={name} />)}
                   </div>
                 )}

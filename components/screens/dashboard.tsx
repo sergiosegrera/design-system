@@ -6,6 +6,7 @@ import { StatCard } from "@/components/ui/data";
 import { ProgressBar } from "@/components/ui/feedback";
 import { SidebarItem } from "@/components/ui/nav";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { SidebarDrawer } from "@/components/ui/sidebar-layout";
 
 const categories = {
   Groceries: { icon: ShoppingBasket, color: "accent-green", total: 684 },
@@ -47,30 +48,38 @@ function Donut() {
 }
 
 export function DashboardScreen() {
+  const nav = (
+    <>
+    <p className="px-2 py-2 font-semibold">Spendo</p>
+    {["Chat", "Dashboard", "Transactions", "Accounts", "Categories"].map((name) => (
+      <SidebarItem key={name} label={name} active={name === "Dashboard"} />
+    ))}
+    </>
+  );
   return (
     <div className="flex h-dvh">
-      <aside className="flex w-56 shrink-0 flex-col gap-0.5 p-2">
-        <p className="px-2 py-2 font-semibold">Spendo</p>
-        {["Chat", "Dashboard", "Transactions", "Accounts", "Categories"].map((name) => (
-          <SidebarItem key={name} label={name} active={name === "Dashboard"} />
-        ))}
+      <aside className="max-md:hidden flex w-56 shrink-0 flex-col gap-0.5 p-2">
+        {nav}
       </aside>
       <main className="flex min-w-0 flex-1 flex-col">
-        <ScrollArea label="Dashboard" className="flex-1" contentClassName="p-8">
-        <div className="flex items-center justify-between">
-          <h1 className="font-serif text-3xl leading-9">Dashboard</h1>
+        <ScrollArea label="Dashboard" className="flex-1" contentClassName="p-4 md:p-8">
+        <div className="flex items-center gap-2">
+          <SidebarDrawer title="Navigation" className="md:hidden">
+            <div className="flex flex-col gap-0.5 p-2">{nav}</div>
+          </SidebarDrawer>
+          <h1 className="flex-1 font-serif text-3xl leading-9">Dashboard</h1>
           <Button variant="brand" icon={<Plus aria-hidden className="size-4" />}>
             Connect account
           </Button>
         </div>
-        <div className="mt-6 grid grid-cols-3 gap-4">
+        <div className="mt-6 grid gap-4 sm:grid-cols-3">
           <StatCard className="w-full" label="Spent" value="$2,138" change="+8% vs November" />
           <StatCard className="w-full" label="Income" value="$4,800" change="+2% vs November" good />
           <StatCard className="w-full" label="Saved" value="$2,662" change="−2% vs November" />
         </div>
-        <div className="mt-4 flex items-center justify-center gap-16 rounded-xl bg-muted p-6">
+        <div className="mt-4 flex flex-col items-center justify-center gap-6 rounded-xl bg-muted p-6 lg:flex-row lg:gap-16">
           <Donut />
-          <ul className="flex w-72 flex-col gap-3">
+          <ul className="flex w-full max-w-72 flex-col gap-3">
             {Object.entries(categories).map(([name, { icon: Icon, color, total }]) => (
               <li key={name} className="flex items-center gap-3">
                 <span className="grid size-8 place-items-center rounded-lg bg-sheet" style={{ color: `var(--${color})` }}>
@@ -99,14 +108,14 @@ export function DashboardScreen() {
               return (
                 <tr key={merchant} className="[&>td]:h-9 [&>td]:px-3">
                   <td>{merchant}</td>
-                  <td className="w-36">
+                  <td className="sm:w-36">
                     <span className="inline-flex h-6 items-center gap-1 rounded-lg bg-muted px-2 text-xs font-medium" style={{ color: `var(--${color})` }}>
                       <Icon aria-hidden className="size-3" />
                       {category}
                     </span>
                   </td>
-                  <td className="numeric w-24 text-muted-foreground">{date}</td>
-                  <td className="numeric w-28 text-right">{amount}</td>
+                  <td className="numeric w-24 text-muted-foreground max-sm:hidden">{date}</td>
+                  <td className="numeric text-right sm:w-28">{amount}</td>
                 </tr>
               );
             })}

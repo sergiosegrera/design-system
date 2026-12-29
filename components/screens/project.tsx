@@ -13,7 +13,7 @@ import { SegmentedControl } from "@/components/ui/form";
 import { SidebarItem, SidebarSection } from "@/components/ui/nav";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { SidePanel } from "@/components/ui/side-panel";
-import { SidebarLayout } from "@/components/ui/sidebar-layout";
+import { SidebarLayout, SidebarTrigger } from "@/components/ui/sidebar-layout";
 
 type Task = { id: string; owner: string; tag: string; due: string };
 const task = (id: string, owner: string, tag: string, due: string): Task => ({ id, owner, tag, due });
@@ -52,6 +52,7 @@ export function ProjectScreen() {
   return (
     <SidebarLayout
       className="h-dvh"
+      narrow="drawer"
       sidebar={
         <div className="flex flex-col gap-4 p-2">
           <p className="px-2 pt-2 font-semibold">a5o</p>
@@ -71,13 +72,16 @@ export function ProjectScreen() {
     >
       <div className="relative flex min-h-0 min-w-0 flex-1 overflow-hidden">
         <main className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 p-4">
-          <header className="flex items-center gap-3">
+          <header className="flex flex-wrap items-center gap-3">
+            <SidebarTrigger />
             <h1 className="flex-1 text-xl font-semibold">Launch 2.4</h1>
-            <div className="flex w-40 items-center gap-2">
+            <div className="flex w-40 items-center gap-2 max-md:order-2 max-md:w-full">
               <ProgressBar value={Math.round((done / rows.length) * 100)} label="Tasks done" />
               <span className="numeric text-xs whitespace-nowrap text-muted-foreground">{done} of {rows.length}</span>
             </div>
-            <SegmentedControl label="View" items={["Board", "Table", "Insights"]} value={view} onValueChange={(next: string | null) => setView(next ?? "Board")} />
+            <div className="max-md:order-1 max-md:w-full">
+              <SegmentedControl label="View" items={["Board", "Table", "Insights"]} value={view} onValueChange={(next: string | null) => setView(next ?? "Board")} />
+            </div>
             <Button>New task</Button>
           </header>
           <ScrollArea label={view} className="min-h-0 flex-1">

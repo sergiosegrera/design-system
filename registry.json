@@ -793,11 +793,16 @@
       "name": "sidebar-layout",
       "type": "registry:ui",
       "title": "Sidebar Layout",
-      "description": "A sidebar beside the page that opens and closes, by its handle or a swipe.",
-      "dependencies": [],
+      "description": "A sidebar beside the page that opens and closes, and can move into a drawer on phones.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
         "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/button",
         "sergiosegrera/design-system/use-swipe"
       ],
       "files": [

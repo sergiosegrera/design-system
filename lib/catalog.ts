@@ -54,7 +54,7 @@ export const catalog = [
   { slug: "side-drawer", title: "Side drawer", file: "overlay", use: "SideDrawer", about: "Details that slide over the page." },
   { slug: "side-panel", title: "Side panel", file: "side-panel", use: "SidePanel", about: "A panel beside the work, sized by dragging its handle." },
   { slug: "sidebar", title: "Sidebar", file: "nav", use: "SidebarItem, SidebarSection", about: "The items of a side navigation, grouped under titles." },
-  { slug: "sidebar-layout", title: "Sidebar layout", file: "sidebar-layout", use: "SidebarLayout", about: "A sidebar that opens and closes." },
+  { slug: "sidebar-layout", title: "Sidebar layout", file: "sidebar-layout", use: "SidebarLayout, SidebarTrigger, SidebarDrawer", about: "A sidebar that opens and closes, and can move into a drawer on phones." },
   { slug: "skeleton", title: "Skeleton", file: "feedback", use: "Skeleton", about: "A placeholder the size of what is coming." },
   { slug: "sound", title: "Sound", file: "sound", use: "Sounds, play, setSound, useSound", about: "Short optional sounds for clicks and results, made in code." },
   { slug: "sparkline", title: "Sparkline", file: "sparkline", use: "Sparkline", about: "A trend small enough to sit beside a number." },

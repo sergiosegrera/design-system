@@ -10,29 +10,38 @@ import { Checkbox, Input, RadioGroup, Select, Switch } from "@/components/ui/for
 import { SidebarItem } from "@/components/ui/nav";
 import { ConfirmDialog } from "@/components/ui/overlay";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { SidebarDrawer } from "@/components/ui/sidebar-layout";
 
 const chats = ["Weekly sync recap", "Fix the upload error", "Pricing page copy", "Trip to Montreal"];
 
 export function ChatScreen() {
   const [chat, setChat] = useState(chats[0]!);
   const [sent, setSent] = useState<string[]>([]);
+  const nav = (
+    <>
+    <div className="flex h-8 items-center justify-between px-2 text-xs text-muted-foreground">
+      Work
+      <Button variant="ghost" size="icon" aria-label="New chat">
+        <Plus className="size-4" />
+      </Button>
+    </div>
+    <p className="px-2 py-1 font-medium">Chats</p>
+    {chats.map((name) => (
+      <SidebarItem key={name} label={name} active={chat === name} onClick={() => setChat(name)} />
+    ))}
+    </>
+  );
   return (
     <div className="flex h-dvh">
-      <aside className="flex w-56 shrink-0 flex-col gap-0.5 p-2">
-        <div className="flex h-8 items-center justify-between px-2 text-xs text-muted-foreground">
-          Work
-          <Button variant="ghost" size="icon" aria-label="New chat">
-            <Plus className="size-4" />
-          </Button>
-        </div>
-        <p className="px-2 py-1 font-medium">Chats</p>
-        {chats.map((name) => (
-          <SidebarItem key={name} label={name} active={chat === name} onClick={() => setChat(name)} />
-        ))}
+      <aside className="max-md:hidden flex w-56 shrink-0 flex-col gap-0.5 p-2">
+        {nav}
       </aside>
       <main className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-12 items-center gap-1 px-4">
-          <h1 className="flex-1 font-medium">{chat}</h1>
+        <header className="flex h-12 items-center gap-1 px-2 md:px-4">
+          <SidebarDrawer title="Chats" className="md:hidden">
+            <div className="flex flex-col gap-0.5 p-2">{nav}</div>
+          </SidebarDrawer>
+          <h1 className="min-w-0 flex-1 truncate font-medium">{chat}</h1>
           <Button variant="ghost" size="icon" aria-label="Share">
             <Share className="size-4 text-muted-foreground" />
           </Button>
@@ -90,19 +99,29 @@ function Row({ title, detail, children }: { title: string; detail: string; child
 
 export function SettingsScreen() {
   const [tab, setTab] = useState("General");
+  const nav = (
+    <>
+    <a href="/view/chat" className="flex h-8 items-center gap-2 px-2 font-medium">
+      <ArrowLeft aria-hidden className="size-4 text-muted-foreground" />
+      Settings
+    </a>
+    {["General", "Notifications", "Models"].map((name) => (
+      <SidebarItem key={name} label={name} active={tab === name} onClick={() => setTab(name)} />
+    ))}
+    </>
+  );
   return (
     <div className="flex h-dvh">
-      <aside className="flex w-56 shrink-0 flex-col gap-0.5 p-2">
-        <a href="/view/chat" className="flex h-8 items-center gap-2 px-2 font-medium">
-          <ArrowLeft aria-hidden className="size-4 text-muted-foreground" />
-          Settings
-        </a>
-        {["General", "Notifications", "Models"].map((name) => (
-          <SidebarItem key={name} label={name} active={tab === name} onClick={() => setTab(name)} />
-        ))}
+      <aside className="max-md:hidden flex w-56 shrink-0 flex-col gap-0.5 p-2">
+        {nav}
       </aside>
       <main className="flex min-w-0 flex-1 flex-col">
-        <ScrollArea label={tab} className="flex-1" contentClassName="px-4 py-12">
+        <header className="flex h-12 shrink-0 items-center px-2 md:hidden">
+          <SidebarDrawer title="Settings sections" className="md:hidden">
+            <div className="flex flex-col gap-0.5 p-2">{nav}</div>
+          </SidebarDrawer>
+        </header>
+        <ScrollArea label={tab} className="flex-1" contentClassName="px-4 pb-8 md:py-12">
         <form
           className="mx-auto flex max-w-108 flex-col gap-4"
           onSubmit={(event) => {
