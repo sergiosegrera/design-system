@@ -15,6 +15,16 @@ const groups = [
   { label: "Screens", items: screens.map((screen) => ({ href: `/screens/${screen.name}`, title: screen.title, about: "screen" })) },
 ];
 
+/** Tab and Shift+Tab move through the results, like the arrow keys, and focus stays in the field. */
+function tabMovesHighlight(event: React.KeyboardEvent<HTMLElement>) {
+  if (event.key !== "Tab") return;
+  event.preventDefault();
+  event.stopPropagation();
+  const input = event.currentTarget.querySelector("input");
+  input?.focus();
+  input?.dispatchEvent(new KeyboardEvent("keydown", { key: event.shiftKey ? "ArrowUp" : "ArrowDown", bubbles: true, cancelable: true }));
+}
+
 /** The search bar in the header, and the ⌘K menu it opens. */
 export function SiteSearch() {
   const router = useRouter();
@@ -31,7 +41,7 @@ export function SiteSearch() {
         <DialogShortcut className="hidden rounded-sm bg-card px-1 font-sans text-xs leading-5 sm:block" />
       </DialogTrigger>
       <DialogBackdrop />
-      <DialogContent className="fixed inset-x-0 top-[12dvh] z-50 mx-auto h-fit w-120 max-w-[calc(100vw-32px)] rounded-xl bg-popover p-1 text-foreground shadow-float">
+      <DialogContent onKeyDownCapture={tabMovesHighlight} className="fixed inset-x-0 top-[12dvh] z-50 mx-auto h-fit w-120 max-w-[calc(100vw-32px)] rounded-xl bg-popover p-1 text-foreground shadow-float">
         <DialogTitle className="sr-only">Search components and screens</DialogTitle>
         <Command
           onAction={(href) => {
