@@ -42,6 +42,8 @@
           "color-tint-green": "var(--tint-green)",
           "color-tint-purple": "var(--tint-purple)",
           "color-tint-red": "var(--tint-red)",
+          "text-xxs": "10px",
+          "text-xxs--line-height": "14px",
           "radius-sm": "4px",
           "radius-lg": "8px",
           "radius-xl": "12px",
@@ -124,7 +126,10 @@
           },
           ":focus-visible": {
             "outline": "1.5px solid var(--accent-blue)",
-            "outline-offset": "0"
+            "outline-offset": "2px"
+          },
+          ":where(a:focus-visible)": {
+            "border-radius": "var(--radius-sm)"
           },
           "::selection": {
             "background": "color-mix(in srgb, var(--accent-blue) 28%, transparent)"

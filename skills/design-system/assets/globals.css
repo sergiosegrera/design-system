@@ -28,7 +28,11 @@ body {
   }
   :focus-visible {
     outline: 1.5px solid var(--accent-blue);
-    outline-offset: 0;
+    outline-offset: 2px;
+  }
+  /* Bare links get corners too. A radius class still wins. */
+  :where(a:focus-visible) {
+    border-radius: var(--radius-sm);
   }
   ::selection {
     background: color-mix(in srgb, var(--accent-blue) 28%, transparent);

@@ -41,6 +41,8 @@ export async function theme() {
   const inline: Record<string, string> = {};
   for (const name of Object.keys(light)) inline[`color-${name}`] = `var(--${name})`;
   Object.assign(inline, {
+    "text-xxs": "10px",
+    "text-xxs--line-height": "14px",
     "radius-sm": "4px",
     "radius-lg": "8px",
     "radius-xl": "12px",
@@ -63,7 +65,8 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
         "@layer base": {
           "html, body": { "overscroll-behavior": "none" },
           "*": { "scrollbar-width": "none" },
-          ":focus-visible": { outline: "1.5px solid var(--accent-blue)", "outline-offset": "0" },
+          ":focus-visible": { outline: "1.5px solid var(--accent-blue)", "outline-offset": "2px" },
+          ":where(a:focus-visible)": { "border-radius": "var(--radius-sm)" },
           "::selection": { background: "color-mix(in srgb, var(--accent-blue) 28%, transparent)" },
         },
         '[data-slot="scroll-area-viewport"].fade': {

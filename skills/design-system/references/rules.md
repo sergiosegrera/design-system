@@ -10,6 +10,9 @@
 ## Type
 
 - **Newsreader for headings of 24px and up.** Inter for the interface and numbers, Fragment Mono for code, paths, IDs and keys.
+- **Reading text.** Paragraphs and descriptions are 12 on a 20px line (text-xs leading-5). Titles above them are 12 medium and section headings 14.
+- **Interface text.** Controls are 14, or 12 when small. Timestamps, badges and keys are 12.
+- **The smallest size.** 10 (text-xxs) is only for tiny decorative text, never anything you have to read to use the screen.
 - **Spaced-out numbers.** Money, counts, dates and times use tabular figures with a little extra letter spacing.
 
 ## Spacing
