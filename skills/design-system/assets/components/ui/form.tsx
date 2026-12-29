@@ -207,7 +207,7 @@ export function SegmentedControl({ items, label, size = "md", ...props }: Compon
       <SegmentedControlIndicator className="absolute top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) rounded-sm bg-border transition-all duration-200 ease-out not-data-visible:hidden data-[activation-direction=none]:transition-none motion-reduce:transition-none" />
       {/* The items grow, so a control stretched to a column's width is filled by them. */}
       {items.map((item) => (
-        <SegmentedControlItem key={item} value={item} className="touch-target relative h-full grow rounded-sm px-3 text-muted-foreground data-checked:bg-border data-checked:text-foreground group-has-data-visible:data-checked:bg-transparent">
+        <SegmentedControlItem key={item} value={item} className="touch-target relative h-full grow rounded-sm px-3 text-muted-foreground hover:text-foreground data-checked:bg-border data-checked:text-foreground group-has-data-visible:data-checked:bg-transparent">
           {item}
         </SegmentedControlItem>
       ))}
@@ -243,7 +243,7 @@ export function CodeInput({ length = 6, invalid, ...props }: Omit<ComponentProps
           <OTPInputSlot
             key={index}
             index={index}
-            className={cn("numeric grid h-12 w-11 place-items-center rounded-lg text-xl font-medium data-active:bg-card data-active:outline-2 data-active:outline-offset-2 data-active:outline-accent-blue data-active:outline-solid", invalid ? "bg-tint text-destructive" : "bg-muted")}
+            className={cn("numeric grid h-12 w-11 place-items-center rounded-lg text-xl font-medium data-active:bg-card data-active:outline-2 data-active:outline-offset-2 data-active:outline-accent-blue data-active:outline-solid data-active:empty:after:h-5 data-active:empty:after:w-px data-active:empty:after:animate-caret data-active:empty:after:bg-foreground motion-reduce:after:animate-none", invalid ? "bg-tint text-destructive" : "bg-muted")}
           />
         ))}
       </OTPInputGroup>

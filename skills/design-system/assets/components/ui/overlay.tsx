@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { cn, popupMotion } from "@/lib/cn";
 import { ScrollArea } from "./scroll-area";
 import { Button, buttonClass } from "./button";
+import { useSwipe } from "./use-swipe";
 
 const floating = "rounded-xl bg-popover text-foreground shadow-float";
 const popup = cn(floating, popupMotion);
@@ -117,12 +118,27 @@ export function ConfirmDialog({ trigger, title, description, variant = "secondar
   );
 }
 
+/**
+ * Lets two fingers on a trackpad push a drawer back where it came from. The library moves the drawer
+ * with `translate`, so this only asks it to close and leaves the animation to it.
+ */
+function useSwipeAway(toward: "right" | "down") {
+  const [open, setOpen] = useState(false);
+  const swipe = useSwipe({ directions: [toward], threshold: 60, onSwipe: () => setOpen(false) });
+  return {
+    root: { open, onOpenChange: (next: boolean) => setOpen(next) },
+    // On touch screens a sheet scrolls to close by itself, and must be left to it.
+    swipe: (el: HTMLElement | null) => (el?.dataset.driver === "scroll-snap" ? undefined : swipe(el)),
+  };
+}
+
 export function SideDrawer({ trigger, title, header, children }: { trigger: string; title: string; header?: React.ReactNode; children: React.ReactNode }) {
+  const { root, swipe } = useSwipeAway("right");
   return (
-    <Drawer side="right">
+    <Drawer side="right" {...root}>
       <DrawerTrigger className={buttonClass("secondary")}>{trigger}</DrawerTrigger>
       <DrawerBackdrop />
-      <DrawerContent className="m-2 flex h-[calc(100%-16px)] w-140 max-w-[calc(100vw-16px)] flex-col gap-4 rounded-xl bg-sheet p-4 text-foreground shadow-float">
+      <DrawerContent ref={swipe} className="m-2 flex h-[calc(100%-16px)] w-140 max-w-[calc(100vw-16px)] flex-col gap-4 rounded-xl bg-sheet p-4 text-foreground shadow-float">
         <div className="flex items-center gap-2">
           <DrawerTitle className="font-medium">{title}</DrawerTitle>
           <div className="flex-1">{header}</div>
@@ -143,11 +159,12 @@ export function SideDrawer({ trigger, title, header, children }: { trigger: stri
 }
 
 export function BottomSheet({ trigger, title, children }: { trigger: string; title: string; children: React.ReactNode }) {
+  const { root, swipe } = useSwipeAway("down");
   return (
-    <Drawer side="bottom">
+    <Drawer side="bottom" {...root}>
       <DrawerTrigger className={buttonClass("secondary")}>{trigger}</DrawerTrigger>
       <DrawerBackdrop />
-      <DrawerContent className="sheet-bleed mx-auto w-full max-w-105 rounded-t-xl bg-sheet px-5 pt-3 pb-8 text-foreground">
+      <DrawerContent ref={swipe} className="sheet-bleed mx-auto w-full max-w-105 rounded-t-xl bg-sheet px-5 pt-3 pb-8 text-foreground">
         <div aria-hidden className="mx-auto mb-4 h-1 w-8 rounded-full bg-border" />
         <DrawerTitle className="sr-only">{title}</DrawerTitle>
         {children}

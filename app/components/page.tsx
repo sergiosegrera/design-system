@@ -8,7 +8,7 @@ export default function Page() {
       <ul className="grid gap-x-4 sm:grid-cols-3">
         {catalog.map((item) => (
           <li key={item.slug}>
-            <Link href={`/components/${item.slug}`} className="flex h-8 items-center rounded-lg px-2 font-medium hover:bg-muted">
+            <Link href={`/components/${item.slug}`} data-sound-hover className="flex h-8 items-center rounded-lg px-2 font-medium hover:bg-muted">
               {item.title}
             </Link>
           </li>

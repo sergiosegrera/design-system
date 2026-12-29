@@ -8,7 +8,7 @@ export default function Page() {
       <ul className="grid gap-2 sm:grid-cols-2">
         {screens.map((screen) => (
           <li key={screen.name}>
-            <Link href={`/screens/${screen.name}`} className="flex h-16 items-center rounded-xl bg-muted px-4 font-medium">
+            <Link href={`/screens/${screen.name}`} data-sound-hover className="flex h-16 items-center rounded-xl bg-muted px-4 font-medium">
               {screen.title}
             </Link>
           </li>

@@ -9,7 +9,7 @@ export async function llms() {
   const list = (lines: string[]) => lines.join("\n");
   return `# Design system
 
-> A flat, borderless, black and white UI design system with One Light and One Dark accents, in React and Tailwind on ui-sdk (https://ui-sdk.dev).
+> A flat, borderless, monochrome UI design system with One Light and One Dark accents, in React and Tailwind on ui-sdk (https://ui-sdk.dev).
 
 Install into a shadcn project by adding \`"registries": { "@a5o": "${site}/r/{name}.json" }\` to components.json, then run \`bunx --bun shadcn@latest add @a5o/all\` (or one item, like \`@a5o/button\`). Load Inter, Newsreader and Fragment Mono into \`--font-inter\`, \`--font-newsreader\` and \`--font-fragment\`.
 
@@ -33,7 +33,8 @@ ${list(items.map((item) => `- [${item.name}](${site}/r/${item.name}.json): ${ite
 
 ## Examples
 
-- [Foundations](${site}/): tokens and rules
+- [Overview](${site}/): the components and screens at a glance
+- [Foundations](${site}/docs): tokens and rules
 ${list(catalog.map((item) => `- [${item.title}](${site}/components/${item.slug}): ${item.about}`))}
 ${list(screens.map((screen) => `- [${screen.title} screen](${site}/screens/${screen.name}): a full sample screen`))}
 

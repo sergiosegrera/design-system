@@ -23,7 +23,8 @@ body {
 }
 
 @layer base {
-  :is(button, [role="button"]):not(:disabled, [aria-disabled="true"]) {
+  /* Everything that does something on a click. */
+  :is(button, summary, select, [role="button"], [role="option"], [role^="menuitem"], [role="tab"], [role="radio"], [role="checkbox"], [role="switch"], [role="treeitem"], label:has([role="radio"], [role="checkbox"], [role="switch"], [type="radio"], [type="checkbox"]), [type="checkbox"], [type="radio"], [type="file"]):not(:disabled, [aria-disabled="true"], [data-disabled]) {
     cursor: pointer;
   }
   :focus-visible {
@@ -36,6 +37,16 @@ body {
   }
   ::selection {
     background: color-mix(in srgb, var(--accent-blue) 28%, transparent);
+  }
+}
+
+/* The blinking line where the next character goes, in a field that draws its own. */
+@theme {
+  --animate-caret: caret 1s step-end infinite;
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
   }
 }
 
@@ -138,4 +149,9 @@ body {
 
 [data-slot="dialog-backdrop"]:is([data-starting-style], [data-ending-style]) {
   opacity: 0;
+}
+
+/* The overview hero takes the window, less enough for the components below to show. */
+@utility hero-height {
+  min-height: max(28rem, calc(100svh - 17rem));
 }

@@ -38,7 +38,7 @@ export function MeetingsScreen() {
             Copy
           </Button>
         )}
-        <Button onClick={() => setRecording((on) => !on)}>{recording ? "Stop" : "Start"}</Button>
+        <Button data-sound={recording ? undefined : "record"} onClick={() => setRecording((on) => !on)}>{recording ? "Stop" : "Start"}</Button>
       </header>
       <main className="flex min-h-0 flex-1 flex-col">
         <ScrollArea label="Transcript" className="flex-1" contentClassName="flex flex-col gap-4 px-4 py-4" stickToEnd>

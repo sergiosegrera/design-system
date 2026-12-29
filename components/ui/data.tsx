@@ -74,10 +74,10 @@ export type Span = { value: string; label: string; kind: string; color: string; 
 const seconds = (ms: number) => (ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms} ms`);
 
 /** Few lines: no gridlines or tree lines, nesting is indentation. */
-export function Timeline({ spans, label }: { spans: Span[]; label: string }) {
+export function Timeline({ spans, label, fill }: { spans: Span[]; label: string; fill?: boolean }) {
   const items: WaterfallData = spans.map(({ value, label, start, duration }) => ({ value, label, start, duration }));
   return (
-    <Waterfall aria-label={label} items={items} defaultValue={spans[0]?.value} className="w-full max-w-160">
+    <Waterfall aria-label={label} items={items} defaultValue={spans[0]?.value} className={cn("w-full max-w-160", fill && "max-w-none")}>
       {spans.map((span) => (
         <WaterfallRow key={span.value} value={span.value} className="grid h-7 pointer-coarse:h-11 grid-cols-[220px_1fr_64px] items-center rounded-lg data-selected:bg-muted">
           <WaterfallRowHeader className="flex items-center gap-2 overflow-hidden whitespace-nowrap" style={{ paddingLeft: 8 + (span.level ?? 0) * 12 }}>

@@ -1,6 +1,6 @@
 # Design system
 
-Flat, borderless, black and white, with One Light and One Dark accents.
+Flat, borderless, monochrome, with One Light and One Dark accents.
 
 - `design-system.fig`: the design, made in [OpenPencil](https://openpencil.dev).
 - `app/`, `components/`: the website, in Next.js and Tailwind on [ui-sdk](https://ui-sdk.dev). `components/ui/` is the part meant for reuse.

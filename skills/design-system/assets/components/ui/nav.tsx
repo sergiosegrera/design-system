@@ -15,7 +15,7 @@ export function TabBar({ tabs, label, size = "md" }: { tabs: { value: string; co
       <TabsList aria-label={label} className="group relative flex gap-1">
         <TabsIndicator className="absolute top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-lg bg-card transition-all duration-200 ease-out not-data-visible:hidden data-[activation-direction=none]:transition-none motion-reduce:transition-none" />
         {tabs.map((tab) => (
-          <TabsTab key={tab.value} value={tab.value} className={cn(controlSizes[size], "touch-target relative rounded-lg px-3 text-muted-foreground data-selected:bg-card data-selected:text-foreground group-has-data-visible:data-selected:bg-transparent")}>
+          <TabsTab key={tab.value} value={tab.value} className={cn(controlSizes[size], "touch-target relative rounded-lg px-3 text-muted-foreground hover:text-foreground data-selected:bg-card data-selected:text-foreground group-has-data-visible:data-selected:bg-transparent")}>
             {tab.value}
           </TabsTab>
         ))}
@@ -31,7 +31,7 @@ export function TabBar({ tabs, label, size = "md" }: { tabs: { value: string; co
 
 export function Pager({ pages }: { pages: number }) {
   const [page, setPage] = useState(2);
-  const step = "touch-target relative numeric grid size-8 place-items-center rounded-lg text-muted-foreground data-current:bg-card data-current:text-foreground aria-disabled:opacity-40";
+  const step = "touch-target relative numeric grid size-8 place-items-center rounded-lg text-muted-foreground not-data-current:not-aria-disabled:hover:bg-hover data-current:bg-card data-current:text-foreground aria-disabled:opacity-40";
   return (
     <Pagination aria-label="Pages" pageCount={pages} page={page} onPageChange={setPage}>
       <PaginationList className="flex gap-1">
@@ -59,17 +59,17 @@ export function Pager({ pages }: { pages: number }) {
   );
 }
 
-export function Breadcrumbs({ path }: { path: string[] }) {
+export function Breadcrumbs({ path, linkAs: Link = "a" }: { path: (string | { title: string; href: string })[]; linkAs?: React.ElementType }) {
   return (
     <nav aria-label="Breadcrumb">
       <ol className="flex items-center gap-1">
-        {path.map((crumb, index) => (
-          <Fragment key={crumb}>
+        {path.map((step) => (typeof step === "string" ? { title: step, href: "#" } : step)).map((crumb, index) => (
+          <Fragment key={crumb.title}>
             {index > 0 && <ChevronRight aria-hidden className="size-3.5 text-muted-foreground" />}
             <li>
-              <a href="#" aria-current={index === path.length - 1 ? "page" : undefined} className="touch-target relative rounded-lg px-2 py-1 text-muted-foreground hover:bg-card aria-[current]:font-medium aria-[current]:text-foreground">
-                {crumb}
-              </a>
+              <Link href={crumb.href} aria-current={index === path.length - 1 ? "page" : undefined} className="touch-target relative rounded-lg px-2 py-1 text-muted-foreground hover:bg-card aria-[current]:font-medium aria-[current]:text-foreground">
+                {crumb.title}
+              </Link>
             </li>
           </Fragment>
         ))}
@@ -85,7 +85,7 @@ const slide = cn(
   "data-[motion=from-start]:data-starting-style:-translate-x-12 data-[motion=to-start]:data-ending-style:-translate-x-12",
 );
 
-export function TopNav({ items }: { items: { label: string; links: { title: string; detail: string }[] }[] }) {
+export function TopNav({ items, linkAs: Link = "a" }: { items: { label: string; links: { title: string; detail: string; href?: string }[] }[]; linkAs?: React.ElementType }) {
   return (
     <NavigationMenu aria-label="Main">
       <NavigationMenuList className="flex gap-1">
@@ -97,7 +97,7 @@ export function TopNav({ items }: { items: { label: string; links: { title: stri
             </NavigationMenuTrigger>
             <NavigationMenuContent className={slide}>
               {item.links.map((link) => (
-                <NavigationMenuLink key={link.title} href="#" className="block rounded-lg px-3 py-2 hover:bg-border focus:bg-border">
+                <NavigationMenuLink key={link.title} href={link.href ?? "#"} render={<Link />} className="block rounded-lg px-3 py-2 hover:bg-border focus:bg-border">
                   <span className="block font-medium">{link.title}</span>
                   <span className="block text-xs text-muted-foreground">{link.detail}</span>
                 </NavigationMenuLink>
@@ -143,12 +143,22 @@ export function FileTree({ nodes, label }: { nodes: Node[]; label: string }) {
 }
 
 // Sidebar rows sit close and fold inside a clipping panel, so the focus ring is drawn inside them.
-export function SidebarItem({ icon: Icon, label, active, onClick }: { icon?: typeof Folder; label: string; active?: boolean; onClick?: () => void }) {
+export function SidebarItem({ icon: Icon, label, active, onClick, href, as }: {
+  icon?: typeof Folder;
+  label: string;
+  active?: boolean;
+  onClick?: () => void;
+  /** Makes the item a link. */
+  href?: string;
+  /** A router's link to render instead of `a`, such as Link from next/link. */
+  as?: React.ElementType;
+}) {
+  const Tag: React.ElementType = href ? (as ?? "a") : "button";
   return (
-    <button type="button" onClick={onClick} aria-current={active ? "page" : undefined} className={cn("flex h-8 pointer-coarse:h-11 w-52 shrink-0 items-center gap-2 rounded-lg px-2 font-medium focus-visible:-outline-offset-2", active ? "bg-muted text-foreground" : "text-muted-foreground")}>
+    <Tag type={href ? undefined : "button"} href={href} onClick={onClick} aria-current={active ? "page" : undefined} data-sound-hover className={cn("flex h-8 pointer-coarse:h-11 w-52 shrink-0 items-center gap-2 rounded-lg px-2 font-medium focus-visible:-outline-offset-2", active ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-hover hover:text-foreground")}>
       {Icon && <Icon aria-hidden className="size-4" />}
       {label}
-    </button>
+    </Tag>
   );
 }
 
@@ -190,7 +200,7 @@ export function BottomNav() {
   return (
     <nav aria-label="Primary" className="inline-flex gap-1 rounded-xl bg-popover p-1 shadow-float">
       {bottom.map(([label, Icon]) => (
-        <button key={label} type="button" aria-label={label} aria-current={active === label ? "page" : undefined} onClick={() => setActive(label)} className="grid size-12 place-items-center rounded-lg text-muted-foreground aria-[current]:bg-border aria-[current]:text-foreground">
+        <button key={label} type="button" aria-label={label} aria-current={active === label ? "page" : undefined} onClick={() => setActive(label)} className="grid size-12 place-items-center rounded-lg text-muted-foreground hover:text-foreground aria-[current]:bg-border aria-[current]:text-foreground">
           <Icon className="size-5" />
         </button>
       ))}

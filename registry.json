@@ -52,7 +52,9 @@
           "radius-sm": "4px",
           "radius-lg": "8px",
           "radius-xl": "12px",
-          "shadow-float": "0 1px 2px #0000000f, 0 4px 16px #00000014"
+          "animate-caret": "caret 1s step-end infinite",
+          "shadow-float": "0 1px 2px #0000000f, 0 4px 16px #00000014",
+          "shadow-side": "-8px 0 24px #0000000d"
         },
         "light": {
           "background": "#ffffff",
@@ -118,6 +120,11 @@
         }
       },
       "css": {
+        "@keyframes caret": {
+          "50%": {
+            "opacity": "0"
+          }
+        },
         "@utility numeric": {
           "font-variant-numeric": "tabular-nums",
           "letter-spacing": "0.025em"
@@ -146,6 +153,9 @@
           },
           "*": {
             "scrollbar-width": "none"
+          },
+          ":is(button, summary, select, [role=\"button\"], [role=\"option\"], [role^=\"menuitem\"], [role=\"tab\"], [role=\"radio\"], [role=\"checkbox\"], [role=\"switch\"], [role=\"treeitem\"], label:has([role=\"radio\"], [role=\"checkbox\"], [role=\"switch\"], [type=\"radio\"], [type=\"checkbox\"]), [type=\"checkbox\"], [type=\"radio\"], [type=\"file\"]):not(:disabled, [aria-disabled=\"true\"], [data-disabled])": {
+            "cursor": "pointer"
           },
           ":focus-visible": {
             "outline": "1.5px solid var(--accent-blue)",
@@ -552,7 +562,8 @@
       ],
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
-        "sergiosegrera/design-system/cn"
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/use-swipe"
       ],
       "files": [
         {
@@ -598,6 +609,23 @@
       ]
     },
     {
+      "name": "footer",
+      "type": "registry:ui",
+      "title": "Footer",
+      "description": "Columns of links for the end of a page.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/link-arrow"
+      ],
+      "files": [
+        {
+          "path": "components/ui/footer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "form",
       "type": "registry:ui",
       "title": "Form",
@@ -614,6 +642,25 @@
       "files": [
         {
           "path": "components/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "link-arrow",
+      "type": "registry:ui",
+      "title": "Link Arrow",
+      "description": "A link whose arrow slides in on hover.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/link-arrow.tsx",
           "type": "registry:ui"
         }
       ]
@@ -691,7 +738,8 @@
         "sergiosegrera/design-system/theme",
         "sergiosegrera/design-system/cn",
         "sergiosegrera/design-system/scroll-area",
-        "sergiosegrera/design-system/button"
+        "sergiosegrera/design-system/button",
+        "sergiosegrera/design-system/use-swipe"
       ],
       "files": [
         {
@@ -716,6 +764,61 @@
       "files": [
         {
           "path": "components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "side-panel",
+      "type": "registry:ui",
+      "title": "Side Panel",
+      "description": "A panel over the right of the page, sized by dragging its handle and closed by clicking it.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/button",
+        "sergiosegrera/design-system/use-swipe"
+      ],
+      "files": [
+        {
+          "path": "components/ui/side-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-layout",
+      "type": "registry:ui",
+      "title": "Sidebar Layout",
+      "description": "A sidebar beside the page that opens and closes, by its handle or a swipe.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/use-swipe"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sidebar-layout.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sound",
+      "type": "registry:ui",
+      "title": "Sound",
+      "description": "Optional interface sounds, synthesized in code.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sound.tsx",
           "type": "registry:ui"
         }
       ]
@@ -777,6 +880,22 @@
       "files": [
         {
           "path": "components/ui/trigger-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-swipe",
+      "type": "registry:ui",
+      "title": "Use Swipe",
+      "description": "Two-finger trackpad swipes, for closing what can be dragged away.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/use-swipe.tsx",
           "type": "registry:ui"
         }
       ]
@@ -848,15 +967,21 @@
         "sergiosegrera/design-system/feedback",
         "sergiosegrera/design-system/files",
         "sergiosegrera/design-system/filter-chip",
+        "sergiosegrera/design-system/footer",
         "sergiosegrera/design-system/form",
+        "sergiosegrera/design-system/link-arrow",
         "sergiosegrera/design-system/markdown",
         "sergiosegrera/design-system/meetings",
         "sergiosegrera/design-system/nav",
         "sergiosegrera/design-system/overlay",
         "sergiosegrera/design-system/scroll-area",
+        "sergiosegrera/design-system/side-panel",
+        "sergiosegrera/design-system/sidebar-layout",
+        "sergiosegrera/design-system/sound",
         "sergiosegrera/design-system/sparkline",
         "sergiosegrera/design-system/token-input",
-        "sergiosegrera/design-system/trigger-menu"
+        "sergiosegrera/design-system/trigger-menu",
+        "sergiosegrera/design-system/use-swipe"
       ]
     }
   ]

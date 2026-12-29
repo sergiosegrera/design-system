@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Sergio's UI design system - flat, borderless, black and white with One Light and One Dark accents, built in React and Tailwind on ui-sdk. Use when building or restyling any interface for Sergio, adding a component, or picking colors, type or spacing.
+description: Sergio's UI design system - flat, borderless, monochrome with One Light and One Dark accents, built in React and Tailwind on ui-sdk. Use when building or restyling any interface for Sergio, adding a component, or picking colors, type or spacing.
 ---
 
 # Design system
