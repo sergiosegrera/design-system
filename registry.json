@@ -342,7 +342,7 @@
       "name": "data",
       "type": "registry:ui",
       "title": "Data",
-      "description": "Avatar, chips, status tags, stat card, data table, charts, timeline, detail list.",
+      "description": "Avatar, chips, status tags, stat card, data table, charts, timeline, detail list, action item.",
       "dependencies": [
         "@ui-sdk/core",
         "@ui-sdk/react",

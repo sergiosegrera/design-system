@@ -6,11 +6,11 @@ import { CodeBlock, Dropzone, PermissionCard, QuestionCard, ToolCall } from "@/c
 import { Book } from "@/components/ui/book";
 import { Button, Kbd, buttonVariants } from "@/components/ui/button";
 import { Composer, MessageBubble, TypingIndicator } from "@/components/ui/chat";
-import { Avatar, BarChart, Chip, Collapsible, DataTable, DetailList, LineChart, StatCard, StatusTag, Timeline } from "@/components/ui/data";
+import { ActionItem, Avatar, BarChart, Chip, Collapsible, DataTable, DetailList, LineChart, StatCard, StatusTag, Timeline } from "@/components/ui/data";
 import { type Consent, CookieConsent } from "@/components/ui/consent";
 import { Calendar } from "@/components/ui/date";
 import { Empty, Note, ProgressBar, Skeleton, Spinner, toast } from "@/components/ui/feedback";
-import { Checkbox, CodeInput, Field, InlineEdit, Input, RadioGroup, SearchField, SegmentedControl, Select, Switch, Textarea } from "@/components/ui/form";
+import { CheckCircle, Checkbox, CodeInput, Field, InlineEdit, Input, RadioGroup, SearchField, SegmentedControl, Select, Switch, Textarea } from "@/components/ui/form";
 import { LevelBars, TranscriptLine } from "@/components/ui/meetings";
 import { BottomNav, Breadcrumbs, FileTree, Pager, SidebarItem, TabBar, TopNav } from "@/components/ui/nav";
 import { ActionMenu, BottomSheet, ColorPicker, CommandPalette, ConfirmDialog, Hint, SideDrawer } from "@/components/ui/overlay";
@@ -144,6 +144,13 @@ function ChatDemo() {
 }
 
 export const demos: Record<Slug, () => React.ReactNode> = {
+  "action-item": () => (
+    <div className="flex w-full max-w-160 flex-col gap-0.5">
+      <ActionItem title="Send updated roadmap to all stakeholders" description="Share the revised Q4 roadmap deck with engineering, design and go to market." assignee={{ name: "James Bennett" }} />
+      <ActionItem title="Draft technical spec for API redesign" description="Outline the new resource model and migration path, then circulate for review." assignee={{ name: "Sofia Reyes" }} />
+      <ActionItem title="Finalize Q4 capacity estimates by Friday" description="Confirm headcount assumptions with engineering leads and lock the numbers." assignee={{ name: "Sofia Reyes" }} defaultChecked />
+    </div>
+  ),
   avatar: () => <Row>{([20, 24, 32, 40] as const).map((size) => <Avatar key={size} size={size} alt="Sergio" />)}</Row>,
   book: () => (
     <div className="flex flex-wrap items-end justify-center gap-8">
@@ -190,6 +197,7 @@ export const demos: Record<Slug, () => React.ReactNode> = {
       <LineChart title="Requests" total="12,480" series={[{ color: "accent-blue", values: [3, 5, 4, 8, 7, 10, 9, 13] }, { color: "muted-foreground", values: [2, 3, 2, 5, 4, 6, 5, 8] }]} />
     </Row>
   ),
+  "check-circle": () => <Row><CheckCircle label="Not done" /><CheckCircle label="Done" defaultChecked /><CheckCircle label="Unavailable" disabled /></Row>,
   checkbox: () => <Checkbox label="Send me a recap" defaultChecked />,
   chip: () => <Row><Chip>report.pdf</Chip><Chip tone="error">report.pdf</Chip></Row>,
   "code-block": () => (

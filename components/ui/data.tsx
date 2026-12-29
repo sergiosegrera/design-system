@@ -6,7 +6,7 @@ import { Waterfall, WaterfallBar, WaterfallRow, WaterfallRowHeader, type Waterfa
 import { ArrowUp, ChevronDown, CircleAlert, CircleCheck, Ellipsis, Eye, FileText, LoaderCircle, Check } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
-import { Checkbox } from "./form";
+import { CheckCircle, Checkbox } from "./form";
 
 const avatarSizes = { 20: "size-5 rounded-sm text-[8px]", 24: "size-6 rounded-sm text-[9px]", 32: "size-8 rounded-lg text-xs", 40: "size-10 rounded-lg text-sm" };
 
@@ -201,6 +201,45 @@ export function Timeline({ spans, label }: { spans: Span[]; label: string }) {
         </WaterfallRow>
       ))}
     </Waterfall>
+  );
+}
+
+/** Something to get done: its check, a title, one line of detail and who has it. Stack them 2px apart. */
+export function ActionItem({
+  title,
+  description,
+  assignee,
+  defaultChecked = false,
+  onCheckedChange,
+}: {
+  title: string;
+  description?: string;
+  assignee?: { name: string; src?: string };
+  defaultChecked?: boolean;
+  onCheckedChange?: (checked: boolean) => void;
+}) {
+  const [checked, setChecked] = useState(defaultChecked);
+  return (
+    <div className="flex w-full items-start gap-3 py-2 pointer-coarse:min-h-11">
+      <CheckCircle
+        label={title}
+        checked={checked}
+        onCheckedChange={(next) => {
+          setChecked(next === true);
+          onCheckedChange?.(next === true);
+        }}
+      />
+      <div className="min-w-0 flex-1">
+        <p className={cn("truncate font-medium", checked && "text-muted-foreground")}>{title}</p>
+        {description && <p className="truncate text-xs leading-5 text-muted-foreground">{description}</p>}
+      </div>
+      {assignee && (
+        <span className="flex shrink-0 items-center gap-2 text-muted-foreground">
+          <Avatar size={20} alt="" src={assignee.src} initials={assignee.name.split(" ").map((part) => part[0]).join("").slice(0, 2)} />
+          {assignee.name}
+        </span>
+      )}
+    </div>
   );
 }
 

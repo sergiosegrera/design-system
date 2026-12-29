@@ -1,5 +1,6 @@
 // Every component with a page of its own. `file` is its source in components/ui and its registry item.
 export const catalog = [
+  { slug: "action-item", title: "Action item", file: "data", use: "ActionItem", about: "Something to get done, with who has it." },
   { slug: "avatar", title: "Avatar", file: "data", use: "Avatar", about: "A rounded square with an image or initials." },
   { slug: "book", title: "Book", file: "book", use: "Book", about: "A 3D book that turns on hover, in the house colors." },
   { slug: "bottom-navigation", title: "Bottom navigation", file: "nav", use: "BottomNav", about: "The floating bar on phone screens." },
@@ -8,6 +9,7 @@ export const catalog = [
   { slug: "button", title: "Button", file: "button", use: "Button", about: "Variants, sizes, icons, disabled and loading. A loading button keeps its width." },
   { slug: "calendar", title: "Calendar", file: "date", use: "Calendar", about: "Pick a day or a range." },
   { slug: "charts", title: "Charts", file: "data", use: "BarChart, LineChart", about: "Flat bar and line charts without gridlines." },
+  { slug: "check-circle", title: "Check circle", file: "form", use: "CheckCircle", about: "The big round check for something to get done." },
   { slug: "checkbox", title: "Checkbox", file: "form", use: "Checkbox", about: "A labelled yes or no." },
   { slug: "chip", title: "Chip", file: "data", use: "Chip", about: "A file or an item attached to something." },
   { slug: "code-block", title: "Code block", file: "agent", use: "CodeBlock", about: "Highlighted code with a copy button." },

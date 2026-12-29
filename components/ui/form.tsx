@@ -62,6 +62,21 @@ export function Checkbox({ label, ...props }: ComponentProps<typeof CheckboxBase
   );
 }
 
+/** The big round check for something to get done. `label` names it for screen readers. */
+export function CheckCircle({ label, ...props }: ComponentProps<typeof CheckboxBase> & { label: string }) {
+  return (
+    <CheckboxBase
+      aria-label={label}
+      className="touch-target relative grid size-5 shrink-0 place-items-center rounded-full ring-1 ring-muted-foreground ring-inset data-checked:bg-foreground data-checked:text-background data-checked:ring-0 data-disabled:opacity-40"
+      {...props}
+    >
+      <CheckboxIndicator>
+        <Check className="size-3" strokeWidth={3} />
+      </CheckboxIndicator>
+    </CheckboxBase>
+  );
+}
+
 export function RadioGroup({ options, label, ...props }: ComponentProps<typeof RadioGroupBase> & { options: string[]; label: string }) {
   return (
     <RadioGroupBase aria-label={label} className="flex gap-4" {...props}>
