@@ -1,0 +1,179 @@
+"use client";
+
+import { Checkbox as CheckboxBase, CheckboxIndicator } from "@ui-sdk/react/checkbox";
+import { Field as FieldBase, FieldDescription, FieldError, FieldLabel } from "@ui-sdk/react/field";
+import { Input as InputBase } from "@ui-sdk/react/input";
+import { OTPInput, OTPInputGroup, OTPInputSlot } from "@ui-sdk/react/otp-input";
+import { Radio, RadioGroup as RadioGroupBase, RadioIndicator } from "@ui-sdk/react/radio";
+import { SegmentedControl as SegmentedBase, SegmentedControlItem } from "@ui-sdk/react/segmented-control";
+import { Select as SelectBase, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ui-sdk/react/select";
+import { Switch as SwitchBase, SwitchThumb } from "@ui-sdk/react/switch";
+import { Textarea as TextareaBase } from "@ui-sdk/react/textarea";
+import { Check, ChevronDown, CircleAlert, Search, X } from "lucide-react";
+import { type ComponentProps, useId, useRef, useState } from "react";
+import { cn } from "@/lib/cn";
+
+const control =
+  "w-full rounded-lg bg-muted px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:bg-card disabled:opacity-40 aria-invalid:bg-tint data-invalid:bg-tint";
+
+export function Input({ className, ...props }: ComponentProps<typeof InputBase>) {
+  return <InputBase className={cn(control, "h-8", className as string)} {...props} />;
+}
+
+export function Textarea({ className, ...props }: ComponentProps<typeof TextareaBase>) {
+  return <TextareaBase className={cn(control, "min-h-24 resize-none py-2", className as string)} {...props} />;
+}
+
+/** The line under the control is always reserved, so an error never moves what follows. */
+export function Field({ label, help, error, children }: { label: string; help?: string; error?: string; children: React.ReactNode }) {
+  return (
+    <FieldBase invalid={!!error} className="flex w-full flex-col gap-1">
+      <FieldLabel className="text-sm font-medium">{label}</FieldLabel>
+      <div className="relative">
+        {children}
+        {error && <CircleAlert aria-hidden className="pointer-events-none absolute top-2 right-3 size-4 text-destructive" />}
+      </div>
+      <div className="h-4 text-xs leading-4">
+        {error ? (
+          <FieldError match className="text-destructive">
+            {error}
+          </FieldError>
+        ) : (
+          <FieldDescription className="text-muted-foreground">{help}</FieldDescription>
+        )}
+      </div>
+    </FieldBase>
+  );
+}
+
+export function Checkbox({ label, ...props }: ComponentProps<typeof CheckboxBase> & { label: React.ReactNode }) {
+  return (
+    <label className="inline-flex items-center gap-2">
+      <CheckboxBase
+        className="grid size-4 place-items-center rounded-sm bg-border data-checked:bg-foreground data-checked:text-background data-invalid:bg-tint"
+        {...props}
+      >
+        <CheckboxIndicator>
+          <Check className="size-3" strokeWidth={3} />
+        </CheckboxIndicator>
+      </CheckboxBase>
+      {label}
+    </label>
+  );
+}
+
+export function RadioGroup({ options, label, ...props }: ComponentProps<typeof RadioGroupBase> & { options: string[]; label: string }) {
+  return (
+    <RadioGroupBase aria-label={label} className="flex gap-4" {...props}>
+      {options.map((option) => (
+        <label key={option} className="inline-flex items-center gap-2">
+          <Radio value={option} className="grid size-4 place-items-center rounded-full bg-border data-checked:bg-foreground">
+            <RadioIndicator className="size-1.5 rounded-full bg-background" />
+          </Radio>
+          {option}
+        </label>
+      ))}
+    </RadioGroupBase>
+  );
+}
+
+export function Switch(props: ComponentProps<typeof SwitchBase>) {
+  return (
+    <SwitchBase className="flex h-5 w-8 rounded-full bg-border p-0.5 data-checked:bg-foreground" {...props}>
+      <SwitchThumb className="size-4 rounded-full bg-thumb transition-transform data-checked:translate-x-3 data-checked:bg-background" />
+    </SwitchBase>
+  );
+}
+
+export function Select({
+  items,
+  label,
+  placeholder,
+  defaultValue,
+}: { items: string[]; label: string; placeholder?: string; defaultValue?: string }) {
+  return (
+    <SelectBase defaultValue={defaultValue}>
+      <SelectTrigger aria-label={label} className={cn(control, "flex h-8 items-center justify-between gap-2 text-left")}>
+        <SelectValue placeholder={placeholder} />
+        <ChevronDown aria-hidden className="size-4 text-muted-foreground" />
+      </SelectTrigger>
+      <SelectContent className="min-w-(--anchor-width) rounded-xl bg-popover p-1 text-foreground shadow-float">
+        {items.map((item) => (
+          <SelectItem key={item} value={item} className="flex h-8 items-center rounded-lg px-2 data-highlighted:bg-border data-selected:font-medium">
+            {item}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </SelectBase>
+  );
+}
+
+export function SegmentedControl({ items, label, ...props }: ComponentProps<typeof SegmentedBase> & { items: string[]; label: string }) {
+  return (
+    <SegmentedBase aria-label={label} className="inline-flex gap-1 rounded-lg bg-muted p-1" {...props}>
+      {items.map((item) => (
+        <SegmentedControlItem key={item} value={item} className="h-7 rounded-lg px-5 text-muted-foreground data-checked:bg-border data-checked:text-foreground">
+          {item}
+        </SegmentedControlItem>
+      ))}
+    </SegmentedBase>
+  );
+}
+
+export function SearchField({ label }: { label: string }) {
+  const [value, setValue] = useState("");
+  return (
+    <div className="relative w-56">
+      <Search aria-hidden className="pointer-events-none absolute top-2 left-2.5 size-4 text-muted-foreground" />
+      <Input aria-label={label} placeholder={label} value={value} onValueChange={setValue} className="px-8" />
+      {value && (
+        <button type="button" aria-label="Clear search" onClick={() => setValue("")} className="absolute top-1.5 right-1.5 grid size-5 place-items-center rounded-sm text-muted-foreground">
+          <X className="size-3.5" />
+        </button>
+      )}
+    </div>
+  );
+}
+
+export function CodeInput({ length = 6, invalid }: { length?: number; invalid?: boolean }) {
+  return (
+    <OTPInput maxLength={length} aria-label="Verification code" aria-invalid={invalid || undefined}>
+      <OTPInputGroup className="flex gap-2">
+        {Array.from({ length }, (_, index) => (
+          <OTPInputSlot
+            key={index}
+            index={index}
+            className={cn("numeric grid h-12 w-11 place-items-center rounded-lg text-xl font-medium data-active:bg-card", invalid ? "bg-tint text-destructive" : "bg-muted")}
+          />
+        ))}
+      </OTPInputGroup>
+    </OTPInput>
+  );
+}
+
+/** For one short value already on screen. Saves on Enter or blur, Escape cancels, empty restores the default. */
+export function InlineEdit({ defaultValue, label }: { defaultValue: string; label: string }) {
+  const [saved, setSaved] = useState(defaultValue);
+  const cancelled = useRef(false);
+  const id = useId();
+  return (
+    <input
+      id={id}
+      key={saved}
+      aria-label={label}
+      defaultValue={saved}
+      onFocus={(event) => event.currentTarget.select()}
+      onBlur={(event) => {
+        const next = cancelled.current ? saved : event.currentTarget.value.trim() || defaultValue;
+        cancelled.current = false;
+        event.currentTarget.value = next;
+        setSaved(next);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") cancelled.current = true;
+        if (event.key === "Enter" || event.key === "Escape") event.currentTarget.blur();
+      }}
+      className="h-7 w-40 rounded-lg bg-transparent px-2 font-medium hover:bg-muted focus:bg-card"
+    />
+  );
+}

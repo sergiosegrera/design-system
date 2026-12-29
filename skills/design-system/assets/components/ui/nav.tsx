@@ -1,0 +1,164 @@
+"use client";
+
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, NavigationMenuViewport } from "@ui-sdk/react/navigation-menu";
+import { Pagination, PaginationEllipsis, PaginationItem, PaginationLink, PaginationList, PaginationNext, PaginationPrevious } from "@ui-sdk/react/pagination";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
+import { Tree, TreeGroup, TreeItem, TreeItemIndicator, TreeItemLabel } from "@ui-sdk/react/tree";
+import { ChevronDown, ChevronLeft, ChevronRight, Ellipsis, FileText, Folder, LayoutDashboard, MessageCircle, ReceiptText, Wallet } from "lucide-react";
+import { Fragment, useState } from "react";
+import { cn } from "@/lib/cn";
+
+export function TabBar({ tabs, label }: { tabs: { value: string; content: React.ReactNode }[]; label: string }) {
+  return (
+    <Tabs defaultValue={tabs[0]?.value}>
+      <TabsList aria-label={label} className="flex gap-1">
+        {tabs.map((tab) => (
+          <TabsTab key={tab.value} value={tab.value} className="h-7 rounded-lg px-3 text-muted-foreground data-selected:bg-card data-selected:text-foreground">
+            {tab.value}
+          </TabsTab>
+        ))}
+      </TabsList>
+      {tabs.map((tab) => (
+        <TabsPanel key={tab.value} value={tab.value} className="p-3 text-muted-foreground">
+          {tab.content}
+        </TabsPanel>
+      ))}
+    </Tabs>
+  );
+}
+
+export function Pager({ pages }: { pages: number }) {
+  const [page, setPage] = useState(2);
+  const step = "numeric grid size-8 place-items-center rounded-lg text-muted-foreground data-current:bg-card data-current:text-foreground aria-disabled:opacity-40";
+  return (
+    <Pagination aria-label="Pages" pageCount={pages} page={page} onPageChange={setPage}>
+      <PaginationList className="flex gap-1">
+        {({ items }) => (
+          <>
+          <PaginationItem>
+            <PaginationPrevious aria-label="Previous page" className={step}>
+              <ChevronLeft className="size-4" />
+            </PaginationPrevious>
+          </PaginationItem>
+          {items.map((item) => (
+            <PaginationItem key={item}>
+              {typeof item === "number" ? <PaginationLink page={item} className={step} /> : <PaginationEllipsis className={step} />}
+            </PaginationItem>
+          ))}
+          <PaginationItem>
+            <PaginationNext aria-label="Next page" className={step}>
+              <ChevronRight className="size-4" />
+            </PaginationNext>
+          </PaginationItem>
+          </>
+        )}
+      </PaginationList>
+    </Pagination>
+  );
+}
+
+export function Breadcrumbs({ path }: { path: string[] }) {
+  return (
+    <nav aria-label="Breadcrumb">
+      <ol className="flex items-center gap-1">
+        {path.map((crumb, index) => (
+          <Fragment key={crumb}>
+            {index > 0 && <ChevronRight aria-hidden className="size-3.5 text-muted-foreground" />}
+            <li>
+              <a href="#" aria-current={index === path.length - 1 ? "page" : undefined} className="rounded-lg px-2 py-1 text-muted-foreground hover:bg-card aria-[current]:font-medium aria-[current]:text-foreground">
+                {crumb}
+              </a>
+            </li>
+          </Fragment>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+export function TopNav({ items }: { items: { label: string; links: { title: string; detail: string }[] }[] }) {
+  return (
+    <NavigationMenu aria-label="Main">
+      <NavigationMenuList className="flex gap-1">
+        {items.map((item) => (
+          <NavigationMenuItem key={item.label} value={item.label}>
+            <NavigationMenuTrigger className="group flex h-8 items-center gap-1 rounded-lg px-3 font-medium text-muted-foreground data-popup-open:bg-card data-popup-open:text-foreground">
+              {item.label}
+              <ChevronDown aria-hidden className="size-3.5 group-data-popup-open:rotate-180" />
+            </NavigationMenuTrigger>
+            <NavigationMenuContent className="w-70 p-1">
+              {item.links.map((link) => (
+                <NavigationMenuLink key={link.title} href="#" className="block rounded-lg px-3 py-2 hover:bg-border focus:bg-border">
+                  <span className="block font-medium">{link.title}</span>
+                  <span className="block text-xs text-muted-foreground">{link.detail}</span>
+                </NavigationMenuLink>
+              ))}
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        ))}
+      </NavigationMenuList>
+      <NavigationMenuViewport className="rounded-xl bg-popover shadow-float" />
+    </NavigationMenu>
+  );
+}
+
+export type Node = { name: string; children?: Node[] };
+
+export function FileTree({ nodes, label }: { nodes: Node[]; label: string }) {
+  const render = (items: Node[], prefix: string) =>
+    items.map((node) => {
+      const path = `${prefix}/${node.name}`;
+      const Icon = node.children ? Folder : FileText;
+      return (
+        <TreeItem key={path} value={path}>
+          <TreeItemLabel className="group flex h-8 items-center gap-2 rounded-lg px-2 text-muted-foreground hover:bg-muted data-selected:bg-card data-selected:text-foreground">
+            {node.children ? (
+              <TreeItemIndicator>
+                <ChevronRight className="size-3.5 group-data-expanded:rotate-90" />
+              </TreeItemIndicator>
+            ) : (
+              <span className="size-3.5" />
+            )}
+            <Icon aria-hidden className="size-4" />
+            {node.name}
+          </TreeItemLabel>
+          {node.children && <TreeGroup className="pl-4">{render(node.children, path)}</TreeGroup>}
+        </TreeItem>
+      );
+    });
+  return (
+    <Tree aria-label={label} defaultExpanded={nodes.map((node) => `/${node.name}`)} className="w-64">
+      {render(nodes, "")}
+    </Tree>
+  );
+}
+
+export function SidebarItem({ icon: Icon, label, active, onClick }: { icon: typeof Folder; label: string; active?: boolean; onClick?: () => void }) {
+  return (
+    <button type="button" onClick={onClick} aria-current={active ? "page" : undefined} className={cn("flex h-8 w-52 items-center gap-2 rounded-lg px-2 font-medium", active ? "bg-muted text-foreground" : "text-muted-foreground")}>
+      <Icon aria-hidden className="size-4" />
+      {label}
+    </button>
+  );
+}
+
+const bottom = [
+  ["Chat", MessageCircle],
+  ["Dashboard", LayoutDashboard],
+  ["Transactions", ReceiptText],
+  ["Accounts", Wallet],
+  ["More", Ellipsis],
+] as const;
+
+export function BottomNav() {
+  const [active, setActive] = useState("Chat");
+  return (
+    <nav aria-label="Primary" className="inline-flex gap-1 rounded-xl bg-popover p-1 shadow-float">
+      {bottom.map(([label, Icon]) => (
+        <button key={label} type="button" aria-label={label} aria-current={active === label ? "page" : undefined} onClick={() => setActive(label)} className="grid size-12 place-items-center rounded-lg text-muted-foreground aria-[current]:bg-border aria-[current]:text-foreground">
+          <Icon className="size-5" />
+        </button>
+      ))}
+    </nav>
+  );
+}

@@ -1,0 +1,35 @@
+# Design system
+
+Flat, borderless, black and white, with One Light and One Dark accents.
+
+- `design-system.fig`: the design, made in [OpenPencil](https://openpencil.dev).
+- `app/`, `components/`: the website, in Next.js and Tailwind on [ui-sdk](https://ui-sdk.dev). `components/ui/` is the part meant for reuse.
+- `skills/design-system/`: an agent skill with the rules, tokens and components.
+
+```sh
+bun install
+bun run dev      # http://127.0.0.1:3000
+bun run check    # types, tests, build
+bun run skill    # refresh the skill after changing components, tokens or rules
+```
+
+To use the skill in Claude Code everywhere:
+
+```sh
+ln -s "$PWD/skills/design-system" ~/.claude/skills/design-system
+```
+
+## shadcn registry
+
+The site serves the registry at `https://design.a5o.dev/r/{name}.json`. Add `"registries": { "@a5o": "https://design.a5o.dev/r/{name}.json" }` to a project's `components.json`, then `bunx --bun shadcn@latest add @a5o/all`.
+
+Once this repository is public on GitHub, projects can also install straight from it:
+
+```sh
+bunx --bun shadcn@latest add sergiosegrera/design-system/all
+bunx --bun shadcn@latest add sergiosegrera/design-system/button
+```
+
+`registry.json` is generated: run `bun run registry` after changing components or tokens. `bun run build` also writes `public/r/`. Set `REGISTRY_URL` to build it for another address.
+
+`app/tokens.css` mirrors the Theme variables in the design file. Changing one does not change the other.

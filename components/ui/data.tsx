@@ -1,0 +1,218 @@
+"use client";
+
+import { Avatar as AvatarBase, AvatarFallback, AvatarImage } from "@ui-sdk/react/avatar";
+import { Collapsible as CollapsibleBase, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/react/collapsible";
+import { Waterfall, WaterfallBar, WaterfallRow, WaterfallRowHeader, type WaterfallData } from "@ui-sdk/react/waterfall";
+import { ArrowUp, ChevronDown, CircleAlert, CircleCheck, Ellipsis, Eye, FileText, LoaderCircle, Check } from "lucide-react";
+import { useState } from "react";
+import { cn } from "@/lib/cn";
+import { Checkbox } from "./form";
+
+const avatarSizes = { 20: "size-5 rounded-sm text-[8px]", 24: "size-6 rounded-sm text-[9px]", 32: "size-8 rounded-lg text-xs", 40: "size-10 rounded-lg text-sm" };
+
+export function Avatar({ initials = "SS", src, size = 32, alt }: { initials?: string; src?: string; size?: keyof typeof avatarSizes; alt: string }) {
+  return (
+    <AvatarBase className={cn("inline-grid shrink-0 place-items-center overflow-hidden bg-card font-medium", avatarSizes[size])}>
+      {src && <AvatarImage src={src} alt={alt} className="size-full object-cover" />}
+      <AvatarFallback>{initials}</AvatarFallback>
+    </AvatarBase>
+  );
+}
+
+export function Chip({ children, tone }: { children: React.ReactNode; tone?: "error" }) {
+  return (
+    <span className={cn("inline-flex h-6 items-center gap-1 rounded-lg px-2 text-xs font-medium", tone ? "bg-tint text-destructive" : "bg-muted")}>
+      <FileText aria-hidden className="size-3" />
+      {children}
+    </span>
+  );
+}
+
+export const statuses = {
+  review: { label: "Needs review", icon: CircleAlert, class: "bg-tint-orange text-accent-orange" },
+  reviewing: { label: "In review", icon: Eye, class: "bg-tint-blue text-accent-blue" },
+  reviewed: { label: "Reviewed", icon: CircleCheck, class: "bg-tint-green text-accent-green" },
+};
+
+export function StatusTag({ status }: { status: keyof typeof statuses }) {
+  const { label, icon: Icon, class: tone } = statuses[status];
+  return (
+    <span className={cn("inline-flex h-6 items-center gap-1 rounded-lg px-2 text-xs font-medium", tone)}>
+      <Icon aria-hidden className="size-3" />
+      {label}
+    </span>
+  );
+}
+
+export function Collapsible({ summary, children }: { summary: string; children: React.ReactNode }) {
+  return (
+    <CollapsibleBase>
+      <CollapsibleTrigger className="group flex items-center gap-1 text-xs text-muted-foreground">
+        {summary}
+        <ChevronDown aria-hidden className="size-3 group-data-panel-open:rotate-180" />
+      </CollapsibleTrigger>
+      <CollapsiblePanel className="pt-1 pl-2 text-xs text-muted-foreground">{children}</CollapsiblePanel>
+    </CollapsibleBase>
+  );
+}
+
+export function StatCard({ label, value, change, good }: { label: string; value: string; change: string; good?: boolean }) {
+  return (
+    <div className="w-56 rounded-xl bg-muted p-3">
+      <p className="text-xs text-muted-foreground">{label}</p>
+      <p className="numeric text-3xl leading-9 font-semibold">{value}</p>
+      <p className={cn("text-xs", good ? "text-accent-green" : "text-accent-red")}>{change}</p>
+    </div>
+  );
+}
+
+export type Task = { title: string; owner: string; status: "Done" | "In progress" | "Blocked"; due: string };
+
+const taskIcons = { Done: Check, "In progress": LoaderCircle, Blocked: CircleAlert };
+
+/** Rows have no fill. Only the header does. */
+export function DataTable({ tasks }: { tasks: Task[] }) {
+  const [selected, setSelected] = useState<string[]>([]);
+  return (
+    <table className="w-full max-w-160 text-left">
+      <thead className="text-xs text-muted-foreground">
+        <tr className="[&>th]:h-8 [&>th]:bg-muted [&>th]:px-2 [&>th]:font-normal [&>th:first-child]:rounded-l-lg [&>th:last-child]:rounded-r-lg">
+          <th className="w-8">
+            <Checkbox label={<span className="sr-only">Select all</span>} checked={tasks.length > 0 && selected.length === tasks.length} onCheckedChange={(all) => setSelected(all === true ? tasks.map((task) => task.title) : [])} />
+          </th>
+          <th>
+            Task <ArrowUp aria-hidden className="inline size-3" />
+          </th>
+          <th>Owner</th>
+          <th>Status</th>
+          <th className="text-right">Due</th>
+          <th className="w-8">
+            <span className="sr-only">Actions</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {tasks.map((task) => {
+          const Icon = taskIcons[task.status];
+          return (
+            <tr key={task.title} className="[&>td]:h-8 [&>td]:px-2">
+              <td>
+                <Checkbox
+                  label={<span className="sr-only">Select {task.title}</span>}
+                  checked={selected.includes(task.title)}
+                  onCheckedChange={(on) => setSelected((now) => (on === true ? [...now, task.title] : now.filter((title) => title !== task.title)))}
+                />
+              </td>
+              <td>{task.title}</td>
+              <td>
+                <span className="flex items-center gap-2">
+                  <Avatar size={20} alt={task.owner} initials={task.owner.slice(0, 2).toUpperCase()} />
+                  {task.owner}
+                </span>
+              </td>
+              <td className={task.status === "Blocked" ? "text-destructive" : task.status === "Done" ? "text-muted-foreground" : ""}>
+                <span className="flex items-center gap-2">
+                  <Icon aria-hidden className="size-3.5" />
+                  {task.status}
+                </span>
+              </td>
+              <td className="numeric text-right text-muted-foreground">{task.due}</td>
+              <td>
+                <button type="button" aria-label={`More for ${task.title}`} className="grid size-6 place-items-center rounded-sm text-muted-foreground">
+                  <Ellipsis className="size-4" />
+                </button>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}
+
+export function BarChart({ title, total, values }: { title: string; total: string; values: number[] }) {
+  const max = Math.max(...values);
+  return (
+    <figure className="w-80 rounded-xl bg-muted p-3">
+      <figcaption>
+        <span className="block text-xs text-muted-foreground">{title}</span>
+        <span className="numeric text-xl font-semibold">{total}</span>
+      </figcaption>
+      <div role="img" aria-label={`${title}: ${values.join(", ")}`} className="mt-3 flex h-24 items-end gap-1">
+        {values.map((value, index) => (
+          <div key={index} className="flex-1 rounded-t-sm bg-accent-purple" style={{ height: `${(value / max) * 100}%` }} />
+        ))}
+      </div>
+    </figure>
+  );
+}
+
+export function LineChart({ title, total, series }: { title: string; total: string; series: { color: string; values: number[] }[] }) {
+  const max = Math.max(...series.flatMap((line) => line.values));
+  return (
+    <figure className="w-80 rounded-xl bg-muted p-3">
+      <figcaption>
+        <span className="block text-xs text-muted-foreground">{title}</span>
+        <span className="numeric text-xl font-semibold">{total}</span>
+      </figcaption>
+      <svg role="img" aria-label={title} viewBox="0 0 100 40" preserveAspectRatio="none" className="mt-3 h-24 w-full">
+        {series.map((line) => (
+          <polyline
+            key={line.color}
+            fill="none"
+            stroke={`var(--${line.color})`}
+            strokeWidth={1.5}
+            vectorEffect="non-scaling-stroke"
+            points={line.values.map((value, i) => `${(i / (line.values.length - 1)) * 100},${40 - (value / max) * 36}`).join(" ")}
+          />
+        ))}
+      </svg>
+    </figure>
+  );
+}
+
+export type Span = { value: string; label: string; kind: string; color: string; start: number; duration: number; level?: number };
+
+const seconds = (ms: number) => (ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms} ms`);
+
+/** Few lines: no gridlines or tree lines, nesting is indentation. */
+export function Timeline({ spans, label }: { spans: Span[]; label: string }) {
+  const items: WaterfallData = spans.map(({ value, label, start, duration }) => ({ value, label, start, duration }));
+  return (
+    <Waterfall aria-label={label} items={items} defaultValue={spans[0]?.value} className="w-full max-w-160">
+      {spans.map((span) => (
+        <WaterfallRow key={span.value} value={span.value} className="grid h-7 grid-cols-[220px_1fr_64px] items-center rounded-lg data-selected:bg-muted">
+          <WaterfallRowHeader className="flex items-center gap-2 overflow-hidden whitespace-nowrap" style={{ paddingLeft: 8 + (span.level ?? 0) * 12 }}>
+            <span className="rounded-sm bg-muted px-1.5 font-mono text-[10px]" style={{ color: `var(--${span.color})` }}>
+              {span.kind}
+            </span>
+            {span.label}
+          </WaterfallRowHeader>
+          <WaterfallBar className="relative block h-full">
+            <span
+              className="absolute inset-y-1.5 min-w-0.5 rounded-sm"
+              style={{ left: "var(--waterfall-start)", width: "var(--waterfall-size)", background: `var(--${span.color})` }}
+            />
+          </WaterfallBar>
+          <span aria-hidden className="numeric pr-2 text-right text-[11px] text-muted-foreground">{seconds(span.duration)}</span>
+        </WaterfallRow>
+      ))}
+    </Waterfall>
+  );
+}
+
+export function DetailList({ rows }: { rows: { icon: typeof Check; text: React.ReactNode; label: string }[] }) {
+  return (
+    <dl className="flex flex-col gap-3">
+      {rows.map(({ icon: Icon, text, label }) => (
+        <div key={label} className="flex items-center gap-2">
+          <dt className="text-muted-foreground">
+            <Icon aria-hidden className="size-4" />
+            <span className="sr-only">{label}</span>
+          </dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}

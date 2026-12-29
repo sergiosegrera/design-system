@@ -1,0 +1,32 @@
+export const rules = {
+  Color: [
+    ["The interface stays black, white and grey", "Color carries meaning."],
+    ["Brand blue is the brand color", "The same blue in light and dark, for the one thing on a screen that should stand out. In dark mode use it as a fill with white on it, not as text."],
+    ["Accents are for content", "One Light and One Dark Darker, for charts, categories, code and tags. Not for buttons or control backgrounds, except a light tint on status tags and filters."],
+  ],
+  Type: [
+    ["Newsreader for headings of 24px and up", "Inter for the interface and numbers, Fragment Mono for code, paths, IDs and keys."],
+    ["Spaced-out numbers", "Money, counts, dates and times use tabular figures with a little extra letter spacing."],
+  ],
+  Spacing: [
+    ["A 4px grid", "Every gap and padding is 2, 4, 8, 12, 16, 24 or 32. 2 is only for stacked list rows."],
+    ["Closer means related", "Space inside a group is always smaller than the space around it."],
+    ["States never change size", "Loading, done and failed keep the same height, so nothing below them moves."],
+    ["Edges line up", "Icons and text at the edge of a card sit on its padding, on both sides."],
+    ["Four corner sizes", "4 for checkboxes and keys. 8 for controls and blocks inside content. 12 for cards, menus and dialogs. Full for circles and switches."],
+    ["One filled container per block", "A code block or card is a single rounded fill. Data tables fill only the header."],
+    ["Text stacks itself", "A title and its detail have no gap. Line height separates them."],
+    ["Fixed heights", "Controls are 24, 28, 32 or 36. File rows are 56."],
+    ["No borders", "Separate with fill and space."],
+    ["Only floating layers have a shadow", "Menus, dialogs and toasts get one light shadow. Cards, rows and tables stay flat."],
+  ],
+  Editing: [
+    ["Edit in place", "One short value already on screen, easy to undo, that saves by itself."],
+    ["Use an input field", "Creating something new, filling several values, needing a label or help text, or when a mistake is costly."],
+    ["Same box in every state", "Hover shows a fill. Click selects the text. Enter or clicking away saves, Escape cancels. An empty name goes back to the default."],
+  ],
+  Scrolling: [
+    ["No native scrollbars", "A thin thumb appears only while scrolling or pointing at the area."],
+    ["Fade where there is more", "A 32px fade on the edge with content past it, made by masking the content."],
+  ],
+} as const;

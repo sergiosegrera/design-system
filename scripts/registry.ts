@@ -1,0 +1,125 @@
+// Writes registry.json (GitHub installs) from the components. `--hosted <url>` writes a
+// copy whose dependencies point at a deployed site, for `shadcn build`.
+export const repo = "sergiosegrera/design-system";
+
+type Item = {
+  name: string;
+  type: string;
+  title: string;
+  description: string;
+  dependencies?: string[];
+  registryDependencies?: string[];
+  files?: { path: string; type: string; target?: string }[];
+  cssVars?: Record<string, Record<string, string>>;
+  css?: Record<string, unknown>;
+};
+
+const descriptions: Record<string, string> = {
+  agent: "Tool call, code block, permission and question cards, file dropzone.",
+  button: "Button with loading state, and Kbd.",
+  chat: "Message bubble with reaction, typing indicator, composer.",
+  data: "Avatar, chips, status tags, stat card, data table, charts, timeline, detail list.",
+  date: "Calendar for a day or a range.",
+  feedback: "Note, toast, spinner, progress, skeleton, empty state.",
+  form: "Field with errors, inputs, choices, select, segmented control, code input, edit in place.",
+  meetings: "Transcript line and level bars.",
+  nav: "Tabs, pagination, breadcrumbs, navigation menu, file tree, sidebar and bottom navigation.",
+  overlay: "Tooltip, menu, dialog, side drawer, bottom sheet, command palette, color picker.",
+  "scroll-area": "Scroll area with edge fades and no native scrollbar.",
+};
+
+export async function theme() {
+  const tokens = await Bun.file("app/tokens.css").text();
+  const light: Record<string, string> = {};
+  const dark: Record<string, string> = {};
+  for (const [, name, a, b] of tokens.matchAll(/--([\w-]+): light-dark\((#\w+), (#\w+)\);/g)) {
+    light[name!] = a!;
+    dark[name!] = b!;
+  }
+  const inline: Record<string, string> = {};
+  for (const name of Object.keys(light)) inline[`color-${name}`] = `var(--${name})`;
+  Object.assign(inline, {
+    "radius-sm": "4px",
+    "radius-lg": "8px",
+    "radius-xl": "12px",
+    "shadow-float": "0 1px 2px #0000000f, 0 4px 16px #00000014",
+  });
+  return { theme: inline, light, dark };
+}
+
+export async function registry(address = (name: string) => `${repo}/${name}`) {
+  const items: Item[] = [
+    {
+      name: "theme",
+      type: "registry:theme",
+      title: "Theme",
+      description: "Colors for light and dark, corner sizes, the floating shadow and the base styles.",
+      dependencies: ["tailwindcss"],
+      cssVars: await theme(),
+      css: {
+        "@utility numeric": { "font-variant-numeric": "tabular-nums", "letter-spacing": "0.025em" },
+        "@layer base": { "*": { "scrollbar-width": "none" } },
+        '[data-slot="scroll-area-viewport"].fade': {
+          "--scroll-area-overflow-y-start": "inherit",
+          "--scroll-area-overflow-y-end": "inherit",
+          "mask-image":
+            "linear-gradient(to bottom, transparent, #000 min(32px, var(--scroll-area-overflow-y-start, 0px)), #000 calc(100% - min(32px, var(--scroll-area-overflow-y-end, 0px))), transparent)",
+        },
+        '[data-slot="drawer-backdrop"], [data-slot="dialog-backdrop"]': { background: "var(--overlay)" },
+      },
+    },
+    { name: "cn", type: "registry:lib", title: "cn", description: "Joins class names.", files: [{ path: "lib/cn.ts", type: "registry:lib" }] },
+  ];
+
+  const transpiler = new Bun.Transpiler({ loader: "tsx" });
+  for (const file of [...new Bun.Glob("*.tsx").scanSync("components/ui")].sort()) {
+    const name = file.replace(".tsx", "");
+    const path = `components/ui/${file}`;
+    const imports = transpiler.scanImports(await Bun.file(path).text()).map((found) => found.path);
+    const packages = imports.filter((from) => from.startsWith("@ui-sdk/") || from === "lucide-react").map((from) => from.split("/").slice(0, from.startsWith("@") ? 2 : 1).join("/"));
+    // Both packages together, so the two betas never drift apart.
+    if (packages.includes("@ui-sdk/react")) packages.push("@ui-sdk/core");
+    const local = imports.flatMap((from) => (from === "@/lib/cn" ? ["cn"] : from.startsWith("./") ? [from.slice(2)] : []));
+    items.push({
+      name,
+      type: "registry:ui",
+      title: name.replace(/(^|-)(\w)/g, (_, dash, letter) => (dash ? " " : "") + letter.toUpperCase()),
+      description: descriptions[name] ?? name,
+      dependencies: [...new Set(packages)].sort(),
+      registryDependencies: ["theme", ...new Set(local)].map(address),
+      files: [{ path, type: "registry:ui" }],
+    });
+  }
+
+  items.push({
+    name: "skill",
+    type: "registry:item",
+    title: "Agent skill",
+    description: "The rules and how to apply them, installed into .claude/skills.",
+    files: ["SKILL.md", "references/rules.md", "references/components.md"].map((file) => ({
+      path: `skills/design-system/${file}`,
+      type: "registry:file",
+      target: `~/.claude/skills/design-system/${file}`,
+    })),
+  });
+  items.push({
+    name: "all",
+    type: "registry:item",
+    title: "Everything",
+    description: "The theme and every component.",
+    registryDependencies: items.filter((item) => item.name !== "skill").map((item) => address(item.name)),
+  });
+
+  return { $schema: "https://ui.shadcn.com/schema/registry.json", name: "design-system", homepage: `https://github.com/${repo}`, items };
+}
+
+export const serialize = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
+
+if (import.meta.main) {
+  const hosted = process.argv.indexOf("--hosted");
+  if (hosted === -1) await Bun.write("registry.json", serialize(await registry()));
+  else {
+    const base = process.argv[hosted + 1]!.replace(/\/$/, "");
+    await Bun.write(".registry/registry.json", serialize(await registry((name) => `${base}/r/${name}.json`)));
+  }
+}

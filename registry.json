@@ -1,0 +1,418 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "design-system",
+  "homepage": "https://github.com/sergiosegrera/design-system",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Theme",
+      "description": "Colors for light and dark, corner sizes, the floating shadow and the base styles.",
+      "dependencies": [
+        "tailwindcss"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-muted": "var(--muted)",
+          "color-card": "var(--card)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-border": "var(--border)",
+          "color-destructive": "var(--destructive)",
+          "color-warning": "var(--warning)",
+          "color-brand": "var(--brand)",
+          "color-on-brand": "var(--on-brand)",
+          "color-on-destructive": "var(--on-destructive)",
+          "color-hover": "var(--hover)",
+          "color-tint": "var(--tint)",
+          "color-overlay": "var(--overlay)",
+          "color-thumb": "var(--thumb)",
+          "color-popover": "var(--popover)",
+          "color-sheet": "var(--sheet)",
+          "color-accent-red": "var(--accent-red)",
+          "color-accent-orange": "var(--accent-orange)",
+          "color-accent-yellow": "var(--accent-yellow)",
+          "color-accent-green": "var(--accent-green)",
+          "color-accent-cyan": "var(--accent-cyan)",
+          "color-accent-blue": "var(--accent-blue)",
+          "color-accent-purple": "var(--accent-purple)",
+          "color-tint-orange": "var(--tint-orange)",
+          "color-tint-blue": "var(--tint-blue)",
+          "color-tint-green": "var(--tint-green)",
+          "color-tint-purple": "var(--tint-purple)",
+          "color-tint-red": "var(--tint-red)",
+          "radius-sm": "4px",
+          "radius-lg": "8px",
+          "radius-xl": "12px",
+          "shadow-float": "0 1px 2px #0000000f, 0 4px 16px #00000014"
+        },
+        "light": {
+          "background": "#ffffff",
+          "foreground": "#0a0a0a",
+          "muted": "#f4f4f5",
+          "card": "#f0f0f0",
+          "muted-foreground": "#6b6b6b",
+          "border": "#e4e4e7",
+          "destructive": "#d92d2d",
+          "warning": "#d97706",
+          "brand": "#0008ed",
+          "on-brand": "#ffffff",
+          "on-destructive": "#ffffff",
+          "hover": "#0a0a0a0d",
+          "tint": "#d92d2d1a",
+          "overlay": "#00000033",
+          "thumb": "#ffffff",
+          "popover": "#f4f4f5",
+          "sheet": "#ffffff",
+          "accent-red": "#e45649",
+          "accent-orange": "#c18401",
+          "accent-yellow": "#986801",
+          "accent-green": "#50a14f",
+          "accent-cyan": "#0184bc",
+          "accent-blue": "#4078f2",
+          "accent-purple": "#a626a4",
+          "tint-orange": "#c184011f",
+          "tint-blue": "#4078f21f",
+          "tint-green": "#50a14f1f",
+          "tint-purple": "#a626a41f",
+          "tint-red": "#d92d2d1a"
+        },
+        "dark": {
+          "background": "#000000",
+          "foreground": "#ffffff",
+          "muted": "#141414",
+          "card": "#1c1c1c",
+          "muted-foreground": "#8a8a8a",
+          "border": "#262626",
+          "destructive": "#ff5c5c",
+          "warning": "#f59e0b",
+          "brand": "#0008ed",
+          "on-brand": "#ffffff",
+          "on-destructive": "#ffffff",
+          "hover": "#ffffff0d",
+          "tint": "#ff5c5c33",
+          "overlay": "#00000099",
+          "thumb": "#8a8a8a",
+          "popover": "#1c1c1c",
+          "sheet": "#1c1c1c",
+          "accent-red": "#e55561",
+          "accent-orange": "#cc9057",
+          "accent-yellow": "#e2b86b",
+          "accent-green": "#8ebd6b",
+          "accent-cyan": "#48b0bd",
+          "accent-blue": "#4fa6ed",
+          "accent-purple": "#bf68d9",
+          "tint-orange": "#cc90572e",
+          "tint-blue": "#4fa6ed2e",
+          "tint-green": "#8ebd6b2e",
+          "tint-purple": "#bf68d92e",
+          "tint-red": "#ff5c5c2e"
+        }
+      },
+      "css": {
+        "@utility numeric": {
+          "font-variant-numeric": "tabular-nums",
+          "letter-spacing": "0.025em"
+        },
+        "@layer base": {
+          "*": {
+            "scrollbar-width": "none"
+          }
+        },
+        "[data-slot=\"scroll-area-viewport\"].fade": {
+          "--scroll-area-overflow-y-start": "inherit",
+          "--scroll-area-overflow-y-end": "inherit",
+          "mask-image": "linear-gradient(to bottom, transparent, #000 min(32px, var(--scroll-area-overflow-y-start, 0px)), #000 calc(100% - min(32px, var(--scroll-area-overflow-y-end, 0px))), transparent)"
+        },
+        "[data-slot=\"drawer-backdrop\"], [data-slot=\"dialog-backdrop\"]": {
+          "background": "var(--overlay)"
+        }
+      }
+    },
+    {
+      "name": "cn",
+      "type": "registry:lib",
+      "title": "cn",
+      "description": "Joins class names.",
+      "files": [
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent",
+      "type": "registry:ui",
+      "title": "Agent",
+      "description": "Tool call, code block, permission and question cards, file dropzone.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/agent.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Button with loading state, and Kbd.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chat",
+      "type": "registry:ui",
+      "title": "Chat",
+      "description": "Message bubble with reaction, typing indicator, composer.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/chat.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data",
+      "type": "registry:ui",
+      "title": "Data",
+      "description": "Avatar, chips, status tags, stat card, data table, charts, timeline, detail list.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/form"
+      ],
+      "files": [
+        {
+          "path": "components/ui/data.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date",
+      "type": "registry:ui",
+      "title": "Date",
+      "description": "Calendar for a day or a range.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/date.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "feedback",
+      "type": "registry:ui",
+      "title": "Feedback",
+      "description": "Note, toast, spinner, progress, skeleton, empty state.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/feedback.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Field with errors, inputs, choices, select, segmented control, code input, edit in place.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "meetings",
+      "type": "registry:ui",
+      "title": "Meetings",
+      "description": "Transcript line and level bars.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/form"
+      ],
+      "files": [
+        {
+          "path": "components/ui/meetings.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "nav",
+      "type": "registry:ui",
+      "title": "Nav",
+      "description": "Tabs, pagination, breadcrumbs, navigation menu, file tree, sidebar and bottom navigation.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/nav.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "overlay",
+      "type": "registry:ui",
+      "title": "Overlay",
+      "description": "Tooltip, menu, dialog, side drawer, bottom sheet, command palette, color picker.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/overlay.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Scroll area with edge fades and no native scrollbar.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skill",
+      "type": "registry:item",
+      "title": "Agent skill",
+      "description": "The rules and how to apply them, installed into .claude/skills.",
+      "files": [
+        {
+          "path": "skills/design-system/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/design-system/SKILL.md"
+        },
+        {
+          "path": "skills/design-system/references/rules.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/design-system/references/rules.md"
+        },
+        {
+          "path": "skills/design-system/references/components.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/design-system/references/components.md"
+        }
+      ]
+    },
+    {
+      "name": "all",
+      "type": "registry:item",
+      "title": "Everything",
+      "description": "The theme and every component.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/agent",
+        "sergiosegrera/design-system/button",
+        "sergiosegrera/design-system/chat",
+        "sergiosegrera/design-system/data",
+        "sergiosegrera/design-system/date",
+        "sergiosegrera/design-system/feedback",
+        "sergiosegrera/design-system/form",
+        "sergiosegrera/design-system/meetings",
+        "sergiosegrera/design-system/nav",
+        "sergiosegrera/design-system/overlay",
+        "sergiosegrera/design-system/scroll-area"
+      ]
+    }
+  ]
+}

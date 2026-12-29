@@ -1,0 +1,51 @@
+@layer ui-sdk;
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* No native scrollbars. ScrollArea draws its own thumb. */
+* {
+  scrollbar-width: none;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  :is(button, [role="button"]):not(:disabled, [aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+}
+
+/* Money, counts, dates and times. */
+@utility numeric {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.025em;
+}
+
+/* Fades only the edges that have more content past them. */
+[data-slot="scroll-area-viewport"].fade {
+  --scroll-area-overflow-y-start: inherit;
+  --scroll-area-overflow-y-end: inherit;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 min(32px, var(--scroll-area-overflow-y-start, 0px)),
+    #000 calc(100% - min(32px, var(--scroll-area-overflow-y-end, 0px))),
+    transparent
+  );
+}
+
+[data-slot="drawer-backdrop"],
+[data-slot="dialog-backdrop"] {
+  background: var(--overlay);
+}

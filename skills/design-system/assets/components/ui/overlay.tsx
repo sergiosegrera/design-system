@@ -1,0 +1,154 @@
+"use client";
+
+import { Command, CommandEmpty, CommandGroup, CommandGroupLabel, CommandInput, CommandItem, CommandList } from "@ui-sdk/react/command";
+import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@ui-sdk/react/dialog";
+import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerTitle, DrawerTrigger } from "@ui-sdk/react/drawer";
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@ui-sdk/react/menu";
+import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
+import { Tooltip, TooltipContent, TooltipShortcut, TooltipTrigger } from "@ui-sdk/react/tooltip";
+import { Ban, Check, Maximize2, Share, X } from "lucide-react";
+import { useState } from "react";
+import { cn } from "@/lib/cn";
+import { Button, buttonClass } from "./button";
+
+const floating = "rounded-xl bg-popover text-foreground shadow-float";
+const row = "flex h-8 items-center justify-between gap-4 rounded-lg px-2 data-highlighted:bg-border";
+
+export function Hint({ label, shortcut, children }: { label: string; shortcut?: string; children: React.ReactElement }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger render={children} />
+      <TooltipContent className="flex items-center gap-2 rounded-lg bg-foreground px-2 py-1 text-xs text-background">
+        {label}
+        {shortcut && <TooltipShortcut className="opacity-60">{shortcut}</TooltipShortcut>}
+      </TooltipContent>
+    </Tooltip>
+  );
+}
+
+export function ActionMenu({ trigger, items }: { trigger: string; items: { label: string; destructive?: boolean }[] }) {
+  return (
+    <Menu>
+      <MenuTrigger className={buttonClass("secondary")}>{trigger}</MenuTrigger>
+      <MenuContent className={cn(floating, "w-44 p-1")}>
+        {items.map((item) => (
+          <MenuItem key={item.label} value={item.label} className={cn(row, item.destructive && "text-destructive")}>
+            {item.label}
+          </MenuItem>
+        ))}
+      </MenuContent>
+    </Menu>
+  );
+}
+
+export function ConfirmDialog({ trigger, title, description }: { trigger: string; title: string; description: string }) {
+  return (
+    <Dialog>
+      <DialogTrigger className={buttonClass("secondary")}>{trigger}</DialogTrigger>
+      <DialogBackdrop />
+      <DialogContent className={cn(floating, "fixed inset-0 z-50 m-auto h-fit w-105 max-w-[calc(100vw-32px)] p-4")}>
+        <DialogTitle className="font-medium">{title}</DialogTitle>
+        <DialogDescription className="mt-2 text-muted-foreground">{description}</DialogDescription>
+        <div className="mt-4 flex justify-end gap-2">
+          <DialogClose className={buttonClass("ghost")}>Cancel</DialogClose>
+          <DialogClose className={buttonClass()}>Confirm</DialogClose>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+export function SideDrawer({ trigger, title, header, children }: { trigger: string; title: string; header?: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <Drawer side="right">
+      <DrawerTrigger className={buttonClass("secondary")}>{trigger}</DrawerTrigger>
+      <DrawerBackdrop />
+      <DrawerContent className="m-2 flex h-[calc(100%-16px)] w-140 max-w-[calc(100vw-16px)] flex-col gap-4 rounded-xl bg-sheet p-4 text-foreground shadow-float">
+        <div className="flex items-center gap-2">
+          <DrawerTitle className="font-medium">{title}</DrawerTitle>
+          <div className="flex-1">{header}</div>
+          <Button variant="secondary" size="icon" aria-label="Expand">
+            <Maximize2 className="size-4" />
+          </Button>
+          <Button variant="secondary" size="icon" aria-label="Share">
+            <Share className="size-4" />
+          </Button>
+          <DrawerClose aria-label="Close" className={buttonClass("secondary", "icon")}>
+            <X className="size-4" />
+          </DrawerClose>
+        </div>
+        <div className="min-h-0 flex-1 overflow-auto">{children}</div>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
+export function BottomSheet({ trigger, title, children }: { trigger: string; title: string; children: React.ReactNode }) {
+  return (
+    <Drawer side="bottom">
+      <DrawerTrigger className={buttonClass("secondary")}>{trigger}</DrawerTrigger>
+      <DrawerBackdrop />
+      <DrawerContent className="mx-auto mb-2 w-[calc(100%-16px)] max-w-105 rounded-xl bg-sheet px-5 pt-3 pb-6 text-foreground shadow-float">
+        <div aria-hidden className="mx-auto mb-4 h-1 w-8 rounded-full bg-border" />
+        <DrawerTitle className="sr-only">{title}</DrawerTitle>
+        {children}
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
+export function CommandPalette({ groups }: { groups: { label: string; items: { label: string; shortcut?: string }[] }[] }) {
+  return (
+    <Command className={cn(floating, "w-105 max-w-full p-1")}>
+      <CommandInput aria-label="Search" placeholder="Search..." className="h-10 w-full bg-transparent px-2 outline-none placeholder:text-muted-foreground" />
+      <CommandEmpty className="px-2 text-muted-foreground not-empty:py-3">Nothing matches.</CommandEmpty>
+      <CommandList>
+        {groups.map((group) => (
+          <CommandGroup key={group.label}>
+            <CommandGroupLabel className="block px-2 py-1 text-xs text-muted-foreground">{group.label}</CommandGroupLabel>
+            {group.items.map((item) => (
+              <CommandItem key={item.label} value={item.label} className={row}>
+                {item.label}
+                <span className="text-xs text-muted-foreground">{item.shortcut}</span>
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        ))}
+      </CommandList>
+    </Command>
+  );
+}
+
+export const swatches = ["muted-foreground", "accent-red", "accent-orange", "accent-yellow", "accent-green", "accent-cyan", "accent-blue", "accent-purple", "brand"];
+
+export function ColorPicker() {
+  const [color, setColor] = useState<string | null>("accent-purple");
+  return (
+    <Popover>
+      <PopoverTrigger className={buttonClass("secondary")}>
+        <span className="size-3 rounded-full" style={{ background: color ? `var(--${color})` : "var(--border)" }} />
+        Color
+      </PopoverTrigger>
+      <PopoverContent aria-label="Pick a color" className={cn(floating, "p-3")}>
+        <div className="flex gap-2">
+          {swatches.map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-label={name.replace("accent-", "")}
+              aria-pressed={color === name}
+              onClick={() => setColor(name)}
+              className="grid size-5 place-items-center rounded-full text-on-brand"
+              style={{ background: `var(--${name})` }}
+            >
+              {color === name && <Check className="size-3" />}
+            </button>
+          ))}
+        </div>
+        <Button variant="ghost" className="mt-2 w-full" onClick={() => setColor(null)}>
+          <Ban className="size-4" /> Reset color
+        </Button>
+      </PopoverContent>
+    </Popover>
+  );
+}

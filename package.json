@@ -1,0 +1,35 @@
+{
+  "name": "design-system",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --bun next dev -H 127.0.0.1",
+    "build": "bun run registry:build && bun --bun next build",
+    "start": "bun --bun next start -H 127.0.0.1",
+    "typecheck": "bun --bun next typegen && bun --bun tsc --noEmit",
+    "test": "bun test",
+    "check": "bun run typecheck && bun test && bun run build",
+    "skill": "bun scripts/sync-skill.ts",
+    "registry": "bun scripts/registry.ts",
+    "registry:build": "bun scripts/registry.ts --hosted ${REGISTRY_URL:-https://design.a5o.dev} && bun --bun shadcn build .registry/registry.json --output public/r"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "^0.1.0-beta.26",
+    "@ui-sdk/react": "^0.1.0-beta.26",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/bun": "^1.5.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "shadcn": "^4.24.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  },
+  "packageManager": "bun@1.5.0"
+}
