@@ -48,7 +48,7 @@ export function Field({ label, help, error, children }: { label: string; help?: 
 
 export function Checkbox({ label, ...props }: ComponentProps<typeof CheckboxBase> & { label: React.ReactNode }) {
   return (
-    <label className="touch-target relative inline-flex items-center gap-2">
+    <label className="touch-target relative inline-flex items-center gap-2 align-middle">
       <CheckboxBase
         className="grid size-4 place-items-center rounded-sm bg-border data-checked:bg-foreground data-checked:text-background data-invalid:bg-tint"
         {...props}
@@ -66,7 +66,7 @@ export function RadioGroup({ options, label, ...props }: ComponentProps<typeof R
   return (
     <RadioGroupBase aria-label={label} className="flex gap-4" {...props}>
       {options.map((option) => (
-        <label key={option} className="touch-target relative inline-flex items-center gap-2">
+        <label key={option} className="touch-target relative inline-flex items-center gap-2 align-middle">
           <Radio value={option} className="grid size-4 place-items-center rounded-full bg-border data-checked:bg-foreground">
             <RadioIndicator className="size-1.5 rounded-full bg-background" />
           </Radio>
@@ -159,23 +159,34 @@ export function InlineEdit({ defaultValue, label }: { defaultValue: string; labe
   const cancelled = useRef(false);
   const id = useId();
   return (
-    <input
-      id={id}
-      key={saved}
-      aria-label={label}
-      defaultValue={saved}
-      onFocus={(event) => event.currentTarget.select()}
-      onBlur={(event) => {
-        const next = cancelled.current ? saved : event.currentTarget.value.trim() || defaultValue;
-        cancelled.current = false;
-        event.currentTarget.value = next;
-        setSaved(next);
-      }}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") cancelled.current = true;
-        if (event.key === "Enter" || event.key === "Escape") event.currentTarget.blur();
-      }}
-      className="h-7 w-40 rounded-lg bg-transparent px-2 font-medium hover:bg-muted focus:bg-card pointer-coarse:h-11"
-    />
+    // The label takes taps across 44px while the box stays small. Once focused it gets out of the way of the cursor.
+    <label className="touch-target relative flex w-fit max-w-full focus-within:after:hidden">
+      <input
+        id={id}
+        key={saved}
+        aria-label={label}
+        defaultValue={saved}
+        size={Math.max(saved.length, 4)}
+        onInput={(event) => {
+          // For browsers without field-sizing.
+          event.currentTarget.size = Math.max(event.currentTarget.value.length, 4);
+        }}
+        // On touch, selecting everything brings up handles and a menu, so the cursor is just placed.
+        onFocus={(event) => {
+          if (!window.matchMedia("(pointer: coarse)").matches) event.currentTarget.select();
+        }}
+        onBlur={(event) => {
+          const next = cancelled.current ? saved : event.currentTarget.value.trim() || defaultValue;
+          cancelled.current = false;
+          event.currentTarget.value = next;
+          setSaved(next);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") cancelled.current = true;
+          if (event.key === "Enter" || event.key === "Escape") event.currentTarget.blur();
+        }}
+        className="field-sizing-content h-7 max-w-full min-w-12 rounded-lg bg-transparent px-2 font-medium hover:bg-muted focus:bg-card pointer-coarse:focus-visible:outline-none"
+      />
+    </label>
   );
 }

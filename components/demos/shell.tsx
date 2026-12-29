@@ -1,5 +1,6 @@
 "use client";
 
+import { Analytics } from "@vercel/analytics/next";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -95,6 +96,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
       <Toaster />
+      {/* Sets no cookies, so it needs no consent banner. */}
+      <Analytics />
     </div>
   );
 }

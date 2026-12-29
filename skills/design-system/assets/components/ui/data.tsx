@@ -79,7 +79,7 @@ export function DataTable({ tasks }: { tasks: Task[] }) {
   return (
     <table className="w-full max-w-160 text-left">
       <thead className="text-xs text-muted-foreground">
-        <tr className="[&>th]:h-8 [&>th]:bg-muted [&>th]:px-2 [&>th]:font-normal [&>th:first-child]:rounded-l-lg [&>th:last-child]:rounded-r-lg">
+        <tr className="[&>th]:h-8 [&>th]:bg-muted [&>th]:px-2 [&>th]:font-normal [&>th:first-child]:rounded-l-lg [&>th:last-child]:rounded-r-lg [&_label]:flex">
           <th className="w-8">
             <Checkbox label={<span className="sr-only">Select all</span>} checked={tasks.length > 0 && selected.length === tasks.length} onCheckedChange={(all) => setSelected(all === true ? tasks.map((task) => task.title) : [])} />
           </th>
@@ -98,7 +98,7 @@ export function DataTable({ tasks }: { tasks: Task[] }) {
         {tasks.map((task) => {
           const Icon = taskIcons[task.status];
           return (
-            <tr key={task.title} className="[&>td]:h-8 [&>td]:px-2 pointer-coarse:[&>td]:h-11">
+            <tr key={task.title} className="[&>td]:h-8 [&>td]:px-2 pointer-coarse:[&>td]:h-11 [&_label]:flex">
               <td>
                 <Checkbox
                   label={<span className="sr-only">Select {task.title}</span>}

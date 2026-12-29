@@ -21,6 +21,7 @@ const descriptions: Record<string, string> = {
   book: "A 3D book that turns on hover, in the house colors.",
   button: "Button with loading state, and Kbd.",
   chat: "Message bubble with reaction, typing indicator, composer.",
+  consent: "Cookie consent card, and a hook that remembers the answer.",
   data: "Avatar, chips, status tags, stat card, data table, charts, timeline, detail list.",
   date: "Calendar for a day or a range.",
   feedback: "Note, toast, spinner, progress, skeleton, empty state.",

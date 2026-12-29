@@ -37,7 +37,7 @@ export const rules = {
   Editing: [
     ["Edit in place", "One short value already on screen, easy to undo, that saves by itself."],
     ["Use an input field", "Creating something new, filling several values, needing a label or help text, or when a mistake is costly."],
-    ["Same box in every state", "Hover shows a fill. Click selects the text. Enter or clicking away saves, Escape cancels. An empty name goes back to the default."],
+    ["Same box in every state", "Hover shows a fill. Click selects the text, and a tap on touch places the cursor. Enter or clicking away saves, Escape cancels. An empty name goes back to the default."],
   ],
   Scrolling: [
     ["No native scrollbars", "A thin thumb appears only while scrolling or pointing at the area."],

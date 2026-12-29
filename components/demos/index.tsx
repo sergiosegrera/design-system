@@ -7,6 +7,7 @@ import { Book } from "@/components/ui/book";
 import { Button, Kbd, buttonVariants } from "@/components/ui/button";
 import { Composer, MessageBubble, TypingIndicator } from "@/components/ui/chat";
 import { Avatar, BarChart, Chip, Collapsible, DataTable, DetailList, LineChart, StatCard, StatusTag, Timeline } from "@/components/ui/data";
+import { type Consent, CookieConsent } from "@/components/ui/consent";
 import { Calendar } from "@/components/ui/date";
 import { Empty, Note, ProgressBar, Skeleton, Spinner, toast } from "@/components/ui/feedback";
 import { Checkbox, CodeInput, Field, InlineEdit, Input, RadioGroup, SearchField, SegmentedControl, Select, Switch, Textarea } from "@/components/ui/form";
@@ -19,6 +20,24 @@ import type { Slug } from "@/lib/catalog";
 import { onboarding } from "@/lib/prompt";
 import { CopyPrompt } from "./copy-prompt";
 import { site } from "@/lib/sections";
+
+function ConsentDemo() {
+  // Kept in the demo only, so trying it doesn't change your real answer.
+  const [answer, setAnswer] = useState<Consent>();
+  if (answer) {
+    return (
+      <div className="flex items-center gap-2">
+        <p role="status" className="capitalize">{answer}</p>
+        <Button variant="secondary" onClick={() => setAnswer(undefined)}>Ask again</Button>
+      </div>
+    );
+  }
+  return (
+    <CookieConsent onAnswer={setAnswer} className="w-full max-w-96">
+      We use cookies to see which pages get used. Is that okay?
+    </CookieConsent>
+  );
+}
 
 function Demo({ name, children }: { name: string; children: React.ReactNode }) {
   return (
@@ -183,6 +202,7 @@ export const demos: Record<Slug, () => React.ReactNode> = {
   "color-picker": () => <ColorPicker />,
   command: () => <CommandPalette groups={[{ label: "Actions", items: [{ label: "New chat", shortcut: "⌘N" }, { label: "Search files", shortcut: "⌘P" }, { label: "Settings", shortcut: "⌘," }] }]} />,
   composer: () => <ChatDemo />,
+  "cookie-consent": () => <ConsentDemo />,
   "data-table": () => <div className="w-full"><DataTable tasks={[...tasks]} /></div>,
   "detail-list": () => <DetailList rows={trace} />,
   dialog: () => <ConfirmDialog trigger="Delete chat" title="Delete this chat?" description="This removes the chat and its files. You can’t undo it." />,
