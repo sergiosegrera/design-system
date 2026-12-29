@@ -8,3 +8,4 @@ next-env.d.ts
 .registry
 public/r
 .vercel
+public/llms.txt

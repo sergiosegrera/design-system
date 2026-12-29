@@ -12,6 +12,10 @@ export const metadata: Metadata = { title: "Design system", description: "Tokens
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${newsreader.variable} ${fragment.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Before first paint, so a saved theme doesn't flash. */}
+        <script dangerouslySetInnerHTML={{ __html: "const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t" }} />
+      </head>
       <body>
         <Shell>{children}</Shell>
       </body>

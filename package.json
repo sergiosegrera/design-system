@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "bun --bun next dev -H 127.0.0.1",
-    "build": "bun run registry:build && bun --bun next build",
+    "build": "bun run registry:build && bun scripts/llms.ts && bun --bun next build",
     "start": "bun --bun next start -H 127.0.0.1",
     "typecheck": "bun --bun next typegen && bun --bun tsc --noEmit",
     "test": "bun test",
@@ -31,5 +31,6 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2"
   },
-  "packageManager": "bun@1.5.0"
+  "packageManager": "bun@1.5.0",
+  "license": "MIT"
 }

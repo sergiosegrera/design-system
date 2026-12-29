@@ -118,6 +118,13 @@
         "@layer base": {
           "*": {
             "scrollbar-width": "none"
+          },
+          ":focus-visible": {
+            "outline": "1.5px solid var(--accent-blue)",
+            "outline-offset": "0"
+          },
+          "::selection": {
+            "background": "color-mix(in srgb, var(--accent-blue) 28%, transparent)"
           }
         },
         "[data-slot=\"scroll-area-viewport\"].fade": {
@@ -160,6 +167,23 @@
       "files": [
         {
           "path": "components/ui/agent.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "book",
+      "type": "registry:ui",
+      "title": "Book",
+      "description": "A 3D book that turns on hover, in the house colors.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/book.tsx",
           "type": "registry:ui"
         }
       ]
@@ -402,6 +426,7 @@
         "sergiosegrera/design-system/theme",
         "sergiosegrera/design-system/cn",
         "sergiosegrera/design-system/agent",
+        "sergiosegrera/design-system/book",
         "sergiosegrera/design-system/button",
         "sergiosegrera/design-system/chat",
         "sergiosegrera/design-system/data",

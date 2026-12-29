@@ -56,9 +56,9 @@ export function Collapsible({ summary, children }: { summary: string; children: 
   );
 }
 
-export function StatCard({ label, value, change, good }: { label: string; value: string; change: string; good?: boolean }) {
+export function StatCard({ label, value, change, good, className }: { label: string; value: string; change: string; good?: boolean; className?: string }) {
   return (
-    <div className="w-56 rounded-xl bg-muted p-3">
+    <div className={cn("rounded-xl bg-muted p-3", className ?? "w-56")}>
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="numeric text-3xl leading-9 font-semibold">{value}</p>
       <p className={cn("text-xs", good ? "text-accent-green" : "text-accent-red")}>{change}</p>

@@ -4,7 +4,8 @@
 
 - **The interface stays black, white and grey.** Color carries meaning.
 - **Brand blue is the brand color.** The same blue in light and dark, for the one thing on a screen that should stand out. In dark mode use it as a fill with white on it, not as text.
-- **Accents are for content.** One Light and One Dark Darker, for charts, categories, code and tags. Not for buttons or control backgrounds, except a light tint on status tags and filters.
+- **Focus and selection are light blue.** A thin accent-blue ring around the focused control, and a soft accent-blue fill behind selected text.
+- **Accents are for content.** One Light and One Dark Darker, for charts, categories, code and tags. Not for buttons or control backgrounds, except a light tint on status tags and filters, and the focus ring.
 
 ## Type
 

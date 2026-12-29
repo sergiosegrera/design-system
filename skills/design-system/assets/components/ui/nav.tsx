@@ -133,10 +133,10 @@ export function FileTree({ nodes, label }: { nodes: Node[]; label: string }) {
   );
 }
 
-export function SidebarItem({ icon: Icon, label, active, onClick }: { icon: typeof Folder; label: string; active?: boolean; onClick?: () => void }) {
+export function SidebarItem({ icon: Icon, label, active, onClick }: { icon?: typeof Folder; label: string; active?: boolean; onClick?: () => void }) {
   return (
     <button type="button" onClick={onClick} aria-current={active ? "page" : undefined} className={cn("flex h-8 w-52 items-center gap-2 rounded-lg px-2 font-medium", active ? "bg-muted text-foreground" : "text-muted-foreground")}>
-      <Icon aria-hidden className="size-4" />
+      {Icon && <Icon aria-hidden className="size-4" />}
       {label}
     </button>
   );

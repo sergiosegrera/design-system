@@ -1,8 +1,9 @@
 "use client";
 
-import { Activity, ChartColumn, Coins, House, Link2, MessageSquare, Plus, Route, Settings, Timer } from "lucide-react";
+import { Activity, ChartColumn, Code, Coins, House, Link2, MessageSquare, Plus, Route, Settings, Timer } from "lucide-react";
 import { useState } from "react";
 import { CodeBlock, Dropzone, PermissionCard, QuestionCard, ToolCall } from "@/components/ui/agent";
+import { Book } from "@/components/ui/book";
 import { Button, Kbd, buttonVariants } from "@/components/ui/button";
 import { Composer, MessageBubble, TypingIndicator } from "@/components/ui/chat";
 import { Avatar, BarChart, Chip, Collapsible, DataTable, DetailList, LineChart, StatCard, StatusTag, Timeline } from "@/components/ui/data";
@@ -161,6 +162,14 @@ const demos: Record<Section, () => React.ReactNode> = {
   ),
   data: () => (
     <>
+      <Demo name="Book">
+        <div className="flex flex-wrap items-end gap-8 py-2">
+          <Book color="brand" title="How to make AI agents" width={120} variant="simple" />
+          <Book color="green" title="Golang 101" icon={<Code aria-hidden className="size-4" />} />
+          <Book color="purple" title="Crime and Punishment" width={180} variant="simple" textured />
+          <Book color="orange" title="The design of everyday things" />
+        </div>
+      </Demo>
       <Demo name="Avatar">
         {([20, 24, 32, 40] as const).map((size) => <Avatar key={size} size={size} alt="Sergio" />)}
       </Demo>

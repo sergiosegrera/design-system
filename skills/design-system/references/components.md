@@ -4,6 +4,7 @@ All are in `assets/components/ui/`.
 
 | File | Components |
 | --- | --- |
+| `book.tsx` | `Book` (`default` or `simple`, any house color, `textured`) |
 | `button.tsx` | `Button` (variants primary, secondary, ghost, destructive, link, brand; sizes xs, sm, md, lg, icon; `loading`, `disabled`), `buttonClass`, `Kbd` |
 | `form.tsx` | `Field`, `Input`, `Textarea`, `Checkbox`, `RadioGroup`, `Switch`, `Select`, `SegmentedControl`, `SearchField`, `CodeInput`, `InlineEdit` |
 | `date.tsx` | `Calendar` (single or `range`) |

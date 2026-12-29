@@ -1,0 +1,36 @@
+// Writes public/llms.txt: what an agent needs to use the design system, from the same sources as the site.
+import { rules } from "../lib/rules";
+import { screens, sections, site, titles } from "../lib/sections";
+import { registry, repo } from "./registry";
+
+export async function llms() {
+  const { items } = await registry();
+  const list = (lines: string[]) => lines.join("\n");
+  return `# Design system
+
+> A flat, borderless, black and white UI design system with One Light and One Dark accents, in React and Tailwind on ui-sdk (https://ui-sdk.dev).
+
+Install into a shadcn project by adding \`"registries": { "@a5o": "${site}/r/{name}.json" }\` to components.json, then run \`bunx --bun shadcn@latest add @a5o/all\` (or one item, like \`@a5o/button\`). Load Inter, Newsreader and Fragment Mono into \`--font-inter\`, \`--font-newsreader\` and \`--font-fragment\`.
+
+## Rules
+
+${list(Object.entries(rules).flatMap(([group, entries]) => entries.map(([title, detail]) => `- ${group}: ${title}. ${detail}`)))}
+
+## Registry items
+
+Each link is JSON with the source code inside.
+
+${list(items.map((item) => `- [${item.name}](${site}/r/${item.name}.json): ${item.description}`))}
+
+## Examples
+
+${list(sections.map((section) => `- [${titles[section]}](${site}${section === "foundations" ? "/" : `/${section}`}): components on the site`))}
+${list(screens.map((screen) => `- [${screen.title} screen](${site}/screens/${screen.name}): a full sample screen`))}
+
+## Source
+
+- [GitHub](https://github.com/${repo}): the website, the components, the agent skill and the design file
+`;
+}
+
+if (import.meta.main) await Bun.write("public/llms.txt", await llms());

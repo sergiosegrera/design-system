@@ -16,6 +16,7 @@ type Item = {
 
 const descriptions: Record<string, string> = {
   agent: "Tool call, code block, permission and question cards, file dropzone.",
+  book: "A 3D book that turns on hover, in the house colors.",
   button: "Button with loading state, and Kbd.",
   chat: "Message bubble with reaction, typing indicator, composer.",
   data: "Avatar, chips, status tags, stat card, data table, charts, timeline, detail list.",
@@ -58,7 +59,11 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
       cssVars: await theme(),
       css: {
         "@utility numeric": { "font-variant-numeric": "tabular-nums", "letter-spacing": "0.025em" },
-        "@layer base": { "*": { "scrollbar-width": "none" } },
+        "@layer base": {
+          "*": { "scrollbar-width": "none" },
+          ":focus-visible": { outline: "1.5px solid var(--accent-blue)", "outline-offset": "0" },
+          "::selection": { background: "color-mix(in srgb, var(--accent-blue) 28%, transparent)" },
+        },
         '[data-slot="scroll-area-viewport"].fade': {
           "--scroll-area-overflow-y-start": "inherit",
           "--scroll-area-overflow-y-end": "inherit",

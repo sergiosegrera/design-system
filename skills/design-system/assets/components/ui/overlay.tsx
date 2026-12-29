@@ -41,10 +41,10 @@ export function ActionMenu({ trigger, items }: { trigger: string; items: { label
   );
 }
 
-export function ConfirmDialog({ trigger, title, description }: { trigger: string; title: string; description: string }) {
+export function ConfirmDialog({ trigger, title, description, variant = "secondary" }: { trigger: string; title: string; description: string; variant?: "primary" | "secondary" }) {
   return (
     <Dialog>
-      <DialogTrigger className={buttonClass("secondary")}>{trigger}</DialogTrigger>
+      <DialogTrigger className={buttonClass(variant)}>{trigger}</DialogTrigger>
       <DialogBackdrop />
       <DialogContent className={cn(floating, "fixed inset-0 z-50 m-auto h-fit w-105 max-w-[calc(100vw-32px)] p-4")}>
         <DialogTitle className="font-medium">{title}</DialogTitle>

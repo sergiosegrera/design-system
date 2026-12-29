@@ -26,7 +26,7 @@ export function TypingIndicator() {
   );
 }
 
-export function Composer({ onSend }: { onSend?: (text: string) => void }) {
+export function Composer({ onSend, placeholder = "Ask anything..." }: { onSend?: (text: string) => void; placeholder?: string }) {
   const [text, setText] = useState("");
   return (
     <form
@@ -40,7 +40,7 @@ export function Composer({ onSend }: { onSend?: (text: string) => void }) {
       <Button type="button" variant="ghost" size="icon" aria-label="Attach">
         <Plus className="size-4" />
       </Button>
-      <input aria-label="Message" placeholder="Ask anything..." value={text} onChange={(event) => setText(event.target.value)} className="h-7 flex-1 bg-transparent outline-none placeholder:text-muted-foreground" />
+      <input aria-label="Message" placeholder={placeholder} value={text} onChange={(event) => setText(event.target.value)} className="h-7 flex-1 bg-transparent outline-none placeholder:text-muted-foreground" />
       <Button type="submit" size="icon" aria-label="Send">
         <ArrowUp className="size-4" />
       </Button>

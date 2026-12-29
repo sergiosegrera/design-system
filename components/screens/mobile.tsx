@@ -1,0 +1,64 @@
+"use client";
+
+import { Banknote, Bus, Coffee, ShoppingBasket } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { SegmentedControl } from "@/components/ui/form";
+import { BottomNav } from "@/components/ui/nav";
+import { BottomSheet } from "@/components/ui/overlay";
+
+const days = [
+  ["Today", [["Cafe Olimpico", "Coffee", Coffee, "−$4.50"], ["Metro", "Groceries", ShoppingBasket, "−$62.18"]]],
+  ["Yesterday", [["Payroll", "Income", Banknote, "+$2,400.00"], ["STM", "Transport", Bus, "−$3.75"], ["Dispatch", "Coffee", Coffee, "−$5.25"], ["Jean-Talon Market", "Groceries", ShoppingBasket, "−$38.00"]]],
+] as const;
+
+export function MobileScreen() {
+  const [filter, setFilter] = useState("All");
+  return (
+    <div className="mx-auto min-h-dvh max-w-105 px-4 pt-10 pb-24">
+      <h1 className="font-serif text-3xl leading-9">Transactions</h1>
+      <div className="mt-4">
+        <SegmentedControl label="Show" items={["All", "Spending", "Income"]} value={filter} onValueChange={(next: string | null) => setFilter(next ?? "All")} />
+      </div>
+      {days.map(([day, items]) => (
+        <section key={day} className="mt-4">
+          <h2 className="pb-2 text-xs text-muted-foreground">{day}</h2>
+          {items
+            .filter(([, , , amount]) => filter === "All" || (filter === "Income") === amount.startsWith("+"))
+            .map(([merchant, category, Icon, amount]) => (
+              <div key={merchant} className="flex h-12 items-center gap-3">
+                <span className="grid size-8 place-items-center rounded-lg bg-muted text-muted-foreground">
+                  <Icon aria-hidden className="size-4" />
+                </span>
+                <span className="flex-1">
+                  <span className="block font-medium">{merchant}</span>
+                  <span className="block text-xs text-muted-foreground">{category}</span>
+                </span>
+                <span className="numeric font-medium">{amount}</span>
+              </div>
+            ))}
+        </section>
+      ))}
+      <div className="mt-4">
+        <BottomSheet trigger="Show a transaction" title="Cafe Olimpico">
+          <p className="numeric text-center text-3xl leading-9 font-semibold">−$4.50</p>
+          <p className="text-center text-muted-foreground">Cafe Olimpico</p>
+          <dl className="mt-6 grid grid-cols-2 gap-y-3">
+            {[["Date", "Dec 27"], ["Account", "Chequing"], ["Category", "Coffee"]].map(([term, value]) => (
+              <div key={term} className="contents">
+                <dt className="text-muted-foreground">{term}</dt>
+                <dd className="numeric text-right">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-6 flex justify-end">
+            <Button>Change category</Button>
+          </div>
+        </BottomSheet>
+      </div>
+      <div className="fixed inset-x-0 bottom-4 flex justify-center">
+        <BottomNav />
+      </div>
+    </div>
+  );
+}
