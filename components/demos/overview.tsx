@@ -58,9 +58,9 @@ export function Overview() {
       {/* Stops short of the window, so the first components peek in and invite a scroll. */}
       <header className="hero-height flex flex-col items-center justify-center gap-4 text-center">
         <Illustration src="/illustrations/hands.png" />
-        <h1 className="max-w-160 font-serif text-3xl leading-9 text-balance">A flat, monochrome design system for apps people work in all day</h1>
+        <h1 className="max-w-160 font-serif text-3xl leading-9 text-balance">A flat, monochrome design system for work apps</h1>
         <p className="max-w-140 text-muted-foreground text-balance">
-          {catalog.length} components in React and Tailwind, with charts, chat and agent pieces, optional sounds and trackpad gestures. Copy them into your project with shadcn.
+          {catalog.length} components in React and Tailwind, with charts, chat and agent components, optional sounds and trackpad gestures. Copy them into your project with shadcn.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2">
           <CopyPrompt prompt={onboarding} />
@@ -146,7 +146,7 @@ export function Overview() {
       <Footer
         linkAs={Link}
         columns={[
-          { title: "Start", links: links(["Overview", "/"], ["Foundations", "/docs"], ["Components", "/components"], ["Screens", "/screens"]) },
+          { title: "Pages", links: links(["Overview", "/"], ["Foundations", "/docs"], ["Components", "/components"], ["Screens", "/screens"]) },
           { title: "Popular", links: links(["Button", "/components/button"], ["Data table", "/components/data-table"], ["Charts", "/components/charts"], ["Composer", "/components/composer"]) },
           { title: "For agents", links: links(["llms.txt", "/llms.txt"], ["Registry", "/r/registry.json"]) },
           { title: "Source", links: links(["GitHub", github]) },

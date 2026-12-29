@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 };
 
 const principles = [
-  ["One idea", "One subject that reads in a second."],
-  ["Symbols, not scenes", "Flat front view, one simple form repeated."],
-  ["Cute, not childish", "Dot eyes and no mouth. No animals or jokes."],
-  ["Only lines", "No background or fills. The drawing takes the text color."],
+  ["Draw one subject", "You should understand it in a second."],
+  ["Keep it simple", "Draw a flat front view with one simple form, repeated or alone."],
+  ["Give characters dot eyes", "Do not add a mouth, animals or jokes."],
+  ["Use lines only", "Do not add a background or fills. The drawing takes the text color."],
 ];
 
 export default async function Page() {
@@ -48,7 +48,7 @@ export default async function Page() {
       ))}
 
       <section className="flex flex-col gap-3">
-        <h2 className="font-serif text-2xl leading-8">How they are drawn</h2>
+        <h2 className="font-serif text-2xl leading-8">Drawing rules</h2>
         <dl className="grid gap-4 sm:grid-cols-2">
           {principles.map(([title, detail]) => (
             <div key={title}>
@@ -60,7 +60,7 @@ export default async function Page() {
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="font-serif text-2xl leading-8">Make more</h2>
+        <h2 className="font-serif text-2xl leading-8">Make new illustrations</h2>
         <p className="text-xs leading-5 text-muted-foreground">Use GPT Image 2.6 Flare with a transparent background. Change only the subject, and attach the hands and the page drawing as style references.</p>
         <CodeBlock fill file="Prompt" lang="text" code={prompt} />
       </section>

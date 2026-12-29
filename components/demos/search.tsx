@@ -11,7 +11,7 @@ import { cn, popupMotion } from "@/lib/cn";
 import { screens } from "@/lib/sections";
 
 const groups = [
-  { label: "Docs", items: [{ href: "/", title: "Overview", about: "The design system at a glance" }, { href: "/docs", title: "Foundations", about: "Color, type, spacing, rules, install, onboarding prompt" }, { href: "/illustrations", title: "Illustrations", about: "Hand-drawn illustrations and their prompt" }] },
+  { label: "Docs", items: [{ href: "/", title: "Overview", about: "Components and screens in one page" }, { href: "/docs", title: "Foundations", about: "Color, type, spacing, rules, install, onboarding prompt" }, { href: "/illustrations", title: "Illustrations", about: "Hand-drawn illustrations and their prompt" }] },
   { label: "Components", items: catalog.map((item) => ({ href: `/components/${item.slug}`, title: item.title, about: item.about })) },
   { label: "Screens", items: screens.map((screen) => ({ href: `/screens/${screen.name}`, title: screen.title, about: "screen" })) },
 ];

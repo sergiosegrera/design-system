@@ -324,7 +324,7 @@
       "name": "app-form",
       "type": "registry:ui",
       "title": "App Form",
-      "description": "TanStack Form with the house inputs bound to it.",
+      "description": "TanStack Form with the design system inputs bound to it.",
       "dependencies": [
         "@tanstack/react-form"
       ],
@@ -345,7 +345,7 @@
       "name": "book",
       "type": "registry:ui",
       "title": "Book",
-      "description": "A 3D book that turns on hover, in the house colors.",
+      "description": "A 3D book that turns on hover, in the design system colors.",
       "dependencies": [],
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
@@ -669,7 +669,7 @@
       "name": "markdown",
       "type": "registry:ui",
       "title": "Markdown",
-      "description": "Markdown in the house type, on TanStack Markdown.",
+      "description": "Markdown in the design system fonts, on TanStack Markdown.",
       "dependencies": [
         "@tanstack/markdown"
       ],

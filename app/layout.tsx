@@ -13,7 +13,7 @@ const title = "a5o: a flat, monochrome design system for React";
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: { default: title, template: "%s | a5o" },
-  description: "Tokens, rules and React components in Tailwind for apps people work in all day. Flat, borderless and monochrome, installed with the shadcn CLI.",
+  description: "Tokens, rules and React components in Tailwind for work apps. Flat, borderless and monochrome, installed with the shadcn CLI.",
   openGraph: { siteName: "a5o", type: "website" },
   twitter: { card: "summary_large_image" },
 };
