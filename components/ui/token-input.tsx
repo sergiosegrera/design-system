@@ -13,7 +13,7 @@ export type { TokenInputValue };
  * Text with people, files and tags in it, each moving and deleting as one piece.
  * The triggers suggest what to insert. `name` submits the text with a form.
  */
-export function TokenInput({ label, placeholder, triggers, defaultValue, value, onValueChange, name, className }: {
+export function TokenInput({ label, placeholder, triggers, defaultValue, value, onValueChange, name, className, fill }: {
   label: string;
   placeholder?: string;
   triggers: Trigger[];
@@ -22,9 +22,11 @@ export function TokenInput({ label, placeholder, triggers, defaultValue, value, 
   onValueChange?: (value: TokenInputValue) => void;
   name?: string;
   className?: string;
+  /** Takes all the width it is given. */
+  fill?: boolean;
 }) {
   return (
-    <div className={cn("flex w-full max-w-96 flex-col gap-1", className)}>
+    <div className={cn("flex w-full max-w-96 flex-col gap-1", fill && "max-w-none", className)}>
       <span aria-hidden className="text-sm font-medium">{label}</span>
       <TokenInputBase
         name={name}

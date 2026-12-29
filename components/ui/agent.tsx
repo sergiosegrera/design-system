@@ -16,10 +16,10 @@ export function ToolCall({ verb, target }: { verb: string; target: string }) {
   );
 }
 
-export function PermissionCard({ question, command }: { question: string; command: string }) {
+export function PermissionCard({ question, command, fill }: { question: string; command: string; fill?: boolean }) {
   const [answer, setAnswer] = useState<string>();
   return (
-    <div className="w-full max-w-120 rounded-xl bg-muted p-3">
+    <div className={cn("w-full max-w-120 rounded-xl bg-muted p-3", fill && "max-w-none")}>
       <p className="flex items-center gap-2 font-medium">
         <Terminal aria-hidden className="size-4 text-muted-foreground" />
         {question}
@@ -40,10 +40,10 @@ export function PermissionCard({ question, command }: { question: string; comman
   );
 }
 
-export function QuestionCard({ question, options }: { question: string; options: string[] }) {
+export function QuestionCard({ question, options, fill }: { question: string; options: string[]; fill?: boolean }) {
   const [picked, setPicked] = useState(0);
   return (
-    <fieldset className="w-full max-w-120 rounded-xl bg-muted p-3">
+    <fieldset className={cn("w-full max-w-120 rounded-xl bg-muted p-3", fill && "max-w-none")}>
       <legend className="sr-only">{question}</legend>
       <p aria-hidden className="mb-3 px-1 font-medium">{question}</p>
       <div className="flex flex-col gap-0.5">
@@ -64,9 +64,9 @@ export function QuestionCard({ question, options }: { question: string; options:
 }
 
 /** File rows are 56px in every state, so finishing an upload moves nothing. */
-export function Dropzone() {
+export function Dropzone({ fill }: { fill?: boolean }) {
   return (
-    <FileInput multiple aria-label="Attachments" className="flex w-full max-w-96 flex-col gap-2">
+    <FileInput multiple aria-label="Attachments" className={cn("flex w-full max-w-96 flex-col gap-2", fill && "max-w-none")}>
       <FileInputDropzone className="flex flex-col items-center gap-2 rounded-xl bg-muted p-6 data-dragging:bg-card">
         <Upload aria-hidden className="size-4 text-muted-foreground" />
         <p className="font-medium">Drop files here</p>

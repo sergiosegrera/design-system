@@ -26,11 +26,11 @@ export function TypingIndicator() {
   );
 }
 
-export function Composer({ onSend, placeholder = "Ask anything..." }: { onSend?: (text: string) => void; placeholder?: string }) {
+export function Composer({ onSend, placeholder = "Ask anything...", fill }: { onSend?: (text: string) => void; placeholder?: string; fill?: boolean }) {
   const [text, setText] = useState("");
   return (
     <form
-      className="flex w-full max-w-120 items-center gap-2 rounded-xl bg-muted p-2"
+      className={cn("flex w-full max-w-120 items-center gap-2 rounded-xl bg-muted p-2", fill && "max-w-none")}
       onSubmit={(event) => {
         event.preventDefault();
         if (text.trim()) onSend?.(text.trim());

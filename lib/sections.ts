@@ -2,6 +2,9 @@ export const site = "https://design.a5o.dev";
 export const github = "https://github.com/sergiosegrera/design-system";
 
 export const screens = [
+  { name: "agent", title: "Coding agent", width: 1280, height: 800 },
+  { name: "inbox", title: "Inbox", width: 1280, height: 800 },
+  { name: "project", title: "Project board", width: 1280, height: 800 },
   { name: "chat", title: "Chat", width: 1280, height: 800 },
   { name: "settings", title: "Settings", width: 1280, height: 800 },
   { name: "dashboard", title: "Dashboard", width: 1280, height: 900 },

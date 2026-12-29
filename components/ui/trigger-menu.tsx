@@ -43,10 +43,10 @@ export function Suggestions({ triggers }: { triggers: Trigger[] }) {
  * A text box that suggests what to insert after a trigger, like people after "@" and commands after "/".
  * A trigger's `items` can be a list, or a loader that gets the query and an `AbortSignal`.
  */
-export function TriggerMenu({ label, placeholder, triggers, defaultValue, className }: { label: string; placeholder?: string; triggers: Trigger[]; defaultValue?: string; className?: string }) {
+export function TriggerMenu({ label, placeholder, triggers, defaultValue, className, fill }: { label: string; placeholder?: string; triggers: Trigger[]; defaultValue?: string; className?: string; fill?: boolean }) {
   const id = useId();
   return (
-    <div className={cn("flex w-full max-w-96 flex-col gap-1", className)}>
+    <div className={cn("flex w-full max-w-96 flex-col gap-1", fill && "max-w-none", className)}>
       <label htmlFor={id} className="text-sm font-medium">{label}</label>
       <TriggerMenuBase triggers={triggers}>
         <TriggerMenuInput id={id} placeholder={placeholder} defaultValue={defaultValue} className="min-h-24 w-full resize-none rounded-lg bg-muted px-3 py-2 placeholder:text-muted-foreground focus-visible:bg-card" />

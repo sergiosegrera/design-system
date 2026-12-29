@@ -50,7 +50,7 @@ const words = (line: HighlightToken[]) => line.map((token, index) => <span key={
  * With `diff`, every line of `code` starts with "+", "-" or a space, and Copy gives the new version.
  * `lineNumbers` numbers the lines. A diff counts the new version, so removed lines have none.
  */
-export function CodeBlock({ file, code, lang, diff, lineNumbers, className }: { file: string; code: string; lang?: string; diff?: boolean; lineNumbers?: boolean; className?: string }) {
+export function CodeBlock({ file, code, lang, diff, lineNumbers, className, fill }: { file: string; code: string; lang?: string; diff?: boolean; lineNumbers?: boolean; className?: string; fill?: boolean }) {
   const [copied, setCopied] = useState(false);
   const language = lang ?? (file === "Terminal" ? "shell" : file.slice(file.lastIndexOf(".") + 1));
   const source = diff ? code.split("\n") : [];
@@ -58,7 +58,7 @@ export function CodeBlock({ file, code, lang, diff, lineNumbers, className }: { 
   const copy = diff ? source.filter((line) => !line.startsWith("-")).map((line) => line.slice(1)).join("\n") : code;
   let number = 0;
   return (
-    <figure className={cn("w-full max-w-120 rounded-lg bg-muted p-3", className)}>
+    <figure className={cn("w-full max-w-120 rounded-lg bg-muted p-3", fill && "max-w-none", className)}>
       <figcaption className="flex items-center justify-between text-xs text-muted-foreground">
         {file}
         <button type="button" onClick={() => navigator.clipboard.writeText(copy).then(() => setCopied(true))} className="touch-target relative -my-1 flex h-6 items-center gap-1">

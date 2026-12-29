@@ -32,6 +32,19 @@
 
 - **Tap targets are 44px.** On touch screens, small controls take taps across at least 44px without looking bigger (touch-target). Stacked rows and grids grow instead, so their targets don't overlap.
 
+## Gestures
+
+- **Anything you can swipe away follows two fingers too.** Swipe it the way it leaves. Content that can still scroll that way scrolls first. Every swipe has a click or key that does the same.
+- **A handle is a small bar.** 4 by 32px, with a larger area to hit, and only that area is clickable.
+
+## Width
+
+- **Capped on a page, full in a pane.** Components keep a readable width by default. In a panel, column or pane that should be filled, pass fill. Don’t override the cap with a class.
+
+## Pointer
+
+- **Anything clickable shows a pointer.** Options, menu items, tabs and labelled choices as much as buttons and links. Disabled ones don't.
+
 ## Sheets
 
 - **A bottom sheet never shows its end.** It sits flush with the bottom edge, rounds only its top corners and carries on below, even when dragged up.
@@ -50,6 +63,12 @@
 - **Short and eased out.** 150ms for popups, 200ms for things that move or resize, 300ms for toasts.
 - **CSS only.** Transition from ui-sdk's data-starting-style and data-ending-style. No animation library.
 - **Respect reduced motion.** Turn movement off when the person asks for less of it.
+
+## Sound
+
+- **Sound is off until asked for.** Give people a switch and remember the answer. Nothing may depend on hearing it.
+- **Sounds answer actions.** Clicks, choices and results, and the faintest flicker when the pointer moves between choices in a list. Never typing, scrolling or something merely appearing.
+- **Quiet and short.** Under a third of a second. One sound per action.
 
 ## Editing
 

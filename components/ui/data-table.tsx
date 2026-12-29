@@ -45,6 +45,7 @@ export function DataTable<Row extends RowData>({
   rowName,
   search,
   filters,
+  fill,
 }: {
   data: Row[];
   columns: Column<Row>[];
@@ -52,6 +53,8 @@ export function DataTable<Row extends RowData>({
   rowName?: (row: Row) => string;
   search?: string;
   filters?: Filter[];
+  /** Takes all the width it is given. */
+  fill?: boolean;
 }) {
   // A filtered column holds the list of values to keep.
   const table = useTable({
@@ -118,7 +121,7 @@ export function DataTable<Row extends RowData>({
   );
 
   return (
-    <div className="flex w-full max-w-160 flex-col gap-2">
+    <div className={cn("flex w-full max-w-160 flex-col gap-2", fill && "max-w-none")}>
       {(search || filters) && (
         <div className="flex flex-wrap items-center gap-2">
           {filters && (

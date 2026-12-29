@@ -50,14 +50,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </ScrollArea>
       </div>
       <Part title="Installation">
-        <CodeBlock className="max-w-none" file="Terminal" code={`bunx --bun shadcn@latest add @a5o/${item.file}`} />
+        <CodeBlock fill file="Terminal" code={`bunx --bun shadcn@latest add @a5o/${item.file}`} />
       </Part>
       <Part title="Usage">
-        <CodeBlock className="max-w-none" file="tsx" code={`import { ${item.use} } from "@/components/ui/${item.file}"`} />
+        <CodeBlock fill file="tsx" code={`import { ${item.use} } from "@/components/ui/${item.file}"`} />
       </Part>
       <Part title="Source">
         <Collapsible summary={`components/ui/${item.file}.tsx`}>
-          <CodeBlock className="max-w-none" file={`${item.file}.tsx`} code={source.trimEnd()} />
+          <CodeBlock fill file={`${item.file}.tsx`} code={source.trimEnd()} />
         </Collapsible>
       </Part>
       <nav aria-label="Previous and next" className="flex justify-between">

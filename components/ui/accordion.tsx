@@ -5,9 +5,9 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 /** Sections under headings, one open at a time, or any number with `multiple`. */
-export function Accordion({ items, multiple, defaultOpen, className }: { items: { title: string; children: React.ReactNode }[]; multiple?: boolean; defaultOpen?: string[]; className?: string }) {
+export function Accordion({ items, multiple, defaultOpen, className, fill }: { items: { title: string; children: React.ReactNode }[]; multiple?: boolean; defaultOpen?: string[]; className?: string; fill?: boolean }) {
   return (
-    <AccordionBase multiple={multiple} defaultValue={defaultOpen} className={cn("flex w-full max-w-120 flex-col gap-1", className)}>
+    <AccordionBase multiple={multiple} defaultValue={defaultOpen} className={cn("flex w-full max-w-120 flex-col gap-1", fill && "max-w-none", className)}>
       {items.map((item) => (
         <AccordionItem key={item.title} value={item.title} className="rounded-lg bg-muted">
           <AccordionHeader>

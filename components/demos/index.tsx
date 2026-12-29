@@ -20,6 +20,10 @@ import { FilterChip } from "@/components/ui/filter-chip";
 import { type Consent, CookieConsent } from "@/components/ui/consent";
 import { Calendar, DateInput } from "@/components/ui/date";
 import { Accordion } from "@/components/ui/accordion";
+import { Footer, type FooterColumn } from "@/components/ui/footer";
+import { LinkArrow } from "@/components/ui/link-arrow";
+import { SidebarLayout } from "@/components/ui/sidebar-layout";
+import { SidePanel } from "@/components/ui/side-panel";
 import { Empty, Note, ProgressBar, Skeleton, Spinner, toast } from "@/components/ui/feedback";
 import { AsyncSelect, CheckCircle, Checkbox, CodeInput, Field, InlineEdit, Input, RadioGroup, SearchField, SegmentedControl, Select, Switch, Textarea } from "@/components/ui/form";
 import { LevelBars, TranscriptLine } from "@/components/ui/meetings";
@@ -32,6 +36,7 @@ import { rules } from "@/lib/rules";
 import type { Slug } from "@/lib/catalog";
 import { onboarding } from "@/lib/prompt";
 import { CopyPrompt } from "./copy-prompt";
+import { SoundDemo } from "./sound";
 import { site } from "@/lib/sections";
 
 function ConsentDemo() {
@@ -460,6 +465,19 @@ function SidebarDemo() {
   );
 }
 
+function SidePanelDemo() {
+  const [open, setOpen] = useState(true);
+  return (
+    <div className="relative flex h-80 w-full items-start overflow-hidden rounded-xl bg-background p-3">
+      <Button variant="secondary" onClick={() => setOpen(!open)}>{open ? "Close panel" : "Open panel"}</Button>
+      <SidePanel title="Details" open={open} onOpenChange={setOpen} defaultWidth={280} minWidth={220} maxWidth={420}>
+        <p className="text-muted-foreground">Drag the handle to size it. Click it, press Escape or swipe right to close.</p>
+        <DetailList rows={trace} />
+      </SidePanel>
+    </div>
+  );
+}
+
 function ChatDemo() {
   const [sent, setSent] = useState<string[]>([]);
   return (
@@ -470,7 +488,35 @@ function ChatDemo() {
   );
 }
 
+const links = (...titles: string[]) => titles.map((title) => ({ title, href: "#" }));
+
+const footer: FooterColumn[] = [
+  { title: "Company", links: links("About", "Brand", "Mission", "Blog", "Careers") },
+  { title: "Product", links: links("Features", "AI agents", "Integrations", "Roadmap", "Download", "Pricing") },
+  { title: "Who we serve", links: links("Software and AI", "Agencies and services", "Research and education"), more: links("Coding agents", "Agent teams", "Alerts and incidents") },
+  { title: "Compare", links: links("Before and after", "Moving your workspace over", "All comparisons") },
+  { title: "Guides", links: links("Getting a team started on chat and meetings", "All guides") },
+  { title: "Resources", links: links("FAQ", "Support", "Status", "Glossary") },
+];
+
 export const demos: Record<Slug, () => React.ReactNode> = {
+  footer: () => <Footer columns={footer} />,
+  "side-panel": () => <SidePanelDemo />,
+  "sidebar-layout": () => (
+    <SidebarLayout
+      className="h-80 w-full"
+      sidebar={
+        <div className="flex gap-0.5 p-2 md:flex-col">
+          <SidebarItem label="Home" active />
+          <SidebarItem label="Usage" />
+          <SidebarItem label="Activity" />
+        </div>
+      }
+    >
+      <p className="p-3 text-xs leading-5 text-muted-foreground">Click the handle, or swipe sideways with two fingers.</p>
+    </SidebarLayout>
+  ),
+  "link-arrow": () => <LinkArrow href="#">Download</LinkArrow>,
   "action-item": () => (
     <div className="flex w-full max-w-160 flex-col gap-0.5">
       <ActionItem title="Send updated roadmap to all stakeholders" description="Share the revised Q4 roadmap deck with engineering, design and go to market." assignee={{ name: "James Bennett" }} />
@@ -568,10 +614,10 @@ export const demos: Record<Slug, () => React.ReactNode> = {
   ),
   "code-block": () => (
     <div className="flex w-full max-w-140 flex-col gap-4">
-      <CodeBlock className="max-w-none" file="recap.ts" code={recap} />
-      <CodeBlock className="max-w-none" file="recap.ts" code={recap} lineNumbers />
-      <CodeBlock className="max-w-none" file="recap.ts" code={recapDiff} diff />
-      <CodeBlock className="max-w-none" file="recap.ts" code={recapDiff} diff lineNumbers />
+      <CodeBlock fill file="recap.ts" code={recap} />
+      <CodeBlock fill file="recap.ts" code={recap} lineNumbers />
+      <CodeBlock fill file="recap.ts" code={recapDiff} diff />
+      <CodeBlock fill file="recap.ts" code={recapDiff} diff lineNumbers />
     </div>
   ),
   "code-input": () => <CodeInput />,
@@ -634,6 +680,7 @@ export const demos: Record<Slug, () => React.ReactNode> = {
   sidebar: () => <SidebarDemo />,
   skeleton: () => <Skeleton className="h-8 w-56" />,
   sparkline: () => <SparklineDemo />,
+  sound: () => <SoundDemo />,
   spinner: () => <Spinner />,
   "stat-card": () => <StatCard label="Spent" value="$2,138" change="+8% vs November" />,
   "status-tag": () => <Row><StatusTag status="review" /><StatusTag status="reviewing" /><StatusTag status="reviewed" /></Row>,

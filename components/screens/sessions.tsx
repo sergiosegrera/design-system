@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, Asterisk, Blocks, Calendar, ChartColumn, CircleGauge, CreditCard, Dog, House, KeyRound, LayoutGrid, Link2, MessageSquare, MessageSquareText, MessagesSquare, ReceiptText, RefreshCw, Route, Settings, SlidersHorizontal, Sparkles, Timer, Users } from "lucide-react";
+import { Activity, Asterisk, Blocks, Calendar, ChartColumn, CircleGauge, CreditCard, House, KeyRound, LayoutGrid, Link2, MessageSquare, MessageSquareText, MessagesSquare, ReceiptText, RefreshCw, Route, Settings, SlidersHorizontal, Sparkles, Timer, Users } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { DetailList, StatusTag, Timeline, statuses } from "@/components/ui/data";
@@ -49,6 +49,17 @@ const spans = [
   { value: "out", label: "Stream", kind: "OUT", color: "accent-purple", start: 2600, duration: 2010, level: 2 },
 ];
 
+/** Three spans of a trace, one under the other. */
+function Mark() {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className="size-5" fill="currentColor">
+      <rect x="2" y="3" width="11" height="3.5" rx="1.75" />
+      <rect x="6" y="8.25" width="12" height="3.5" rx="1.75" opacity="0.55" />
+      <rect x="4" y="13.5" width="8" height="3.5" rx="1.75" />
+    </svg>
+  );
+}
+
 export function SessionsScreen() {
   const [filter, setFilter] = useState<Status | "all">("all");
   const filters = [["all", "All", 290], ["review", "Needs review", 12], ["reviewing", "In review", 3], ["reviewed", "Reviewed", 41]] as const;
@@ -57,7 +68,7 @@ export function SessionsScreen() {
       <aside className="flex w-56 shrink-0 flex-col">
         <ScrollArea label="Sections" className="flex-1" contentClassName="flex flex-col gap-4 p-2">
         <p className="flex items-center gap-2 px-2 pt-2 font-semibold">
-          <Dog aria-hidden className="size-5" /> My AI app
+          <Mark /> Tracewell
         </p>
         {nav.map((group, index) => (
           <div key={index} className="flex flex-col gap-0.5">

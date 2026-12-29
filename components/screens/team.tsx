@@ -83,7 +83,7 @@ export function TeamScreen() {
         </header>
         <ScrollArea label="Messages" className="flex-1" contentClassName="flex min-h-full flex-col justify-end gap-4 pb-4" stickToEnd>
           {earlier.map(([who, time, text]) => (
-            <Message key={time} who={who} time={time}>
+            <Message key={text} who={who} time={time}>
               <p>{text}</p>
             </Message>
           ))}

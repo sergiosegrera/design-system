@@ -1,6 +1,7 @@
 import { describe, expect, mock, test } from "bun:test";
 import { renderToString } from "react-dom/server";
 import { ComponentDemo, Foundations } from "../components/demos";
+import { Overview } from "../components/demos/overview";
 import { copies } from "../scripts/sync-skill";
 import { catalog, groups } from "../lib/catalog";
 import { registry, serialize } from "../scripts/registry";
@@ -8,6 +9,9 @@ import { registry, serialize } from "../scripts/registry";
 mock.module("next/navigation", () => ({ usePathname: () => "/" }));
 
 describe("every page renders on the server", () => {
+  test("overview", () => {
+    expect(renderToString(<Overview />).length).toBeGreaterThan(200);
+  });
   test("foundations", () => {
     expect(renderToString(<Foundations />).length).toBeGreaterThan(200);
   });

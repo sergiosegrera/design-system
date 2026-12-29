@@ -62,11 +62,11 @@ function useOrder<T>(initial: T, onChange?: (next: T) => void) {
 }
 
 /** One list to put in order. `onChange` gets the new order once it is dropped. */
-export function SortableList<T extends Item>({ items, label, itemLabel, onChange, children }: { items: T[]; label: string; itemLabel: (item: T) => string; onChange?: (items: T[]) => void; children: (item: T) => React.ReactNode }) {
+export function SortableList<T extends Item>({ items, label, itemLabel, onChange, children, fill }: { items: T[]; label: string; itemLabel: (item: T) => string; onChange?: (items: T[]) => void; children: (item: T) => React.ReactNode; fill?: boolean }) {
   const order = useOrder(items, onChange);
   return (
     <DragDropProvider {...order.handlers}>
-      <ul aria-label={label} className="flex w-full max-w-100 flex-col gap-1">
+      <ul aria-label={label} className={cn("flex w-full max-w-100 flex-col gap-1", fill && "max-w-none")}>
         {order.value.map((item, index) => (
           <SortableItem key={item.id} id={item.id} index={index} label={itemLabel(item)} handle>
             {children(item)}
@@ -84,14 +84,14 @@ export function Board<T extends Item>({ columns, itemLabel, onChange, children }
     <DragDropProvider {...order.handlers}>
       <div className="flex w-full gap-3 overflow-x-auto p-1">
         {Object.entries(order.value).map(([name, items]) => (
-          <section key={name} aria-label={name} className="flex min-w-48 flex-1 flex-col gap-2">
-            <h3 className="flex gap-2 px-3 text-xs text-muted-foreground">
+          <section key={name} aria-label={name} className="flex min-w-48 flex-1 flex-col gap-2 rounded-xl bg-muted p-2">
+            <h3 className="flex gap-2 px-2 pt-1 text-xs text-muted-foreground">
               {name}
               <span className="numeric">{items.length}</span>
             </h3>
             <DropList id={name} className="flex-1">
               {items.map((item, index) => (
-                <SortableItem key={item.id} id={item.id} index={index} group={name} label={itemLabel(item)}>
+                <SortableItem key={item.id} id={item.id} index={index} group={name} label={itemLabel(item)} className="bg-sheet">
                   {children(item)}
                 </SortableItem>
               ))}

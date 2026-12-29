@@ -40,6 +40,12 @@ const descriptions: Record<string, string> = {
   meetings: "Transcript line and level bars.",
   nav: "Tabs, pagination, breadcrumbs, navigation menu, file tree, sidebar and bottom navigation.",
   overlay: "Tooltip, menu, dialog, side drawer, bottom sheet, command palette, color picker.",
+  "link-arrow": "A link whose arrow slides in on hover.",
+  footer: "Columns of links for the end of a page.",
+  "side-panel": "A panel over the right of the page, sized by dragging its handle and closed by clicking it.",
+  "sidebar-layout": "A sidebar beside the page that opens and closes, by its handle or a swipe.",
+  "use-swipe": "Two-finger trackpad swipes, for closing what can be dragged away.",
+  sound: "Optional interface sounds, synthesized in code.",
   sparkline: "A small inline trend line, without axes.",
   "scroll-area": "Scroll area with edge fades and no native scrollbar.",
 };
@@ -68,7 +74,9 @@ export async function theme() {
     "radius-sm": "4px",
     "radius-lg": "8px",
     "radius-xl": "12px",
+    "animate-caret": "caret 1s step-end infinite",
     "shadow-float": "0 1px 2px #0000000f, 0 4px 16px #00000014",
+    "shadow-side": "-8px 0 24px #0000000d",
   });
   return { theme: inline, light, dark };
 }
@@ -84,6 +92,7 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
       dependencies: ["tailwindcss"],
       cssVars: await theme(),
       css: {
+        "@keyframes caret": { "50%": { opacity: "0" } },
         "@utility numeric": { "font-variant-numeric": "tabular-nums", "letter-spacing": "0.025em" },
         "@utility touch-target": {
           "@media (pointer: coarse)": {
@@ -95,6 +104,7 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
         "@layer base": {
           "html, body": { "overscroll-behavior": "none" },
           "*": { "scrollbar-width": "none" },
+          ':is(button, summary, select, [role="button"], [role="option"], [role^="menuitem"], [role="tab"], [role="radio"], [role="checkbox"], [role="switch"], [role="treeitem"], label:has([role="radio"], [role="checkbox"], [role="switch"], [type="radio"], [type="checkbox"]), [type="checkbox"], [type="radio"], [type="file"]):not(:disabled, [aria-disabled="true"], [data-disabled])': { cursor: "pointer" },
           ":focus-visible": { outline: "1.5px solid var(--accent-blue)", "outline-offset": "2px" },
           ":where(a:focus-visible)": { "border-radius": "var(--radius-sm)" },
           "::selection": { background: "color-mix(in srgb, var(--accent-blue) 28%, transparent)" },
