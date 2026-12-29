@@ -7,14 +7,14 @@ description: Sergio's hand-drawn monochrome line illustrations and mascots, and 
 
 Monochrome hand-drawn line art with no background, made with GPT Image 2.6 Flare (`gpt-image-2.6-flare`).
 
-## The language
+## Drawing rules
 
-- **One idea.** One subject that reads in a second, seen flat from the front.
-- **Only lines.** No fills, shapes or ground. The page shows through.
-- **One brush.** A heavy black line, a little shaky, with bumpy edges and round ends.
-- **Simple forms, repeated or single.** Nine hands, a row of keys, one tangled line. Literal single objects turn into clip art.
-- **Cute, not childish.** People and characters have two dot eyes and no mouth. Everyday things can be characters, with thin legs and little feet.
-- **One color.** The page colors the drawing with `--foreground`, so it follows light and dark.
+- **Draw one subject.** You should understand it in a second. Draw it flat, seen from the front.
+- **Use lines only.** Do not add fills, shapes or ground, so the page shows through.
+- **Use one brush.** A heavy black line, a little shaky, with bumpy edges and round ends.
+- **Use simple forms, repeated or alone.** Nine hands, a row of keys, one tangled line. Literal single objects turn into clip art.
+- **Make it cute but still fit for business software.** People and characters have two dot eyes and no mouth. Everyday things can be characters, with thin legs and little feet.
+- **Use one color.** The page colors the drawing with `--foreground`, so it follows light and dark.
 
 ## Drawings you already have
 
