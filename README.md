@@ -38,8 +38,6 @@ bunx --bun shadcn@latest add sergiosegrera/design-system/button
 
 `registry.json` is generated: run `bun run registry` after changing components or tokens. `bun run build` also writes `public/r/`. Set `REGISTRY_URL` to build it for another address.
 
-Vercel builds the site from this repository: a push to `main` goes to production, and other branches get preview deployments.
-
 `app/tokens.css` mirrors the Theme variables in the design file. Changing one does not change the other.
 
 Agents can read `https://design.a5o.dev/llms.txt`, which the build generates.
