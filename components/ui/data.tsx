@@ -3,10 +3,10 @@
 import { Avatar as AvatarBase, AvatarFallback, AvatarImage } from "@ui-sdk/react/avatar";
 import { Collapsible as CollapsibleBase, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/react/collapsible";
 import { Waterfall, WaterfallBar, WaterfallRow, WaterfallRowHeader, type WaterfallData } from "@ui-sdk/react/waterfall";
-import { ArrowUp, ChevronDown, CircleAlert, CircleCheck, Ellipsis, Eye, FileText, LoaderCircle, Check } from "lucide-react";
+import { ChevronDown, CircleAlert, CircleCheck, Eye, FileText, Check } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
-import { CheckCircle, Checkbox } from "./form";
+import { CheckCircle } from "./form";
 
 const avatarSizes = { 20: "size-5 rounded-sm text-[8px]", 24: "size-6 rounded-sm text-[9px]", 32: "size-8 rounded-lg text-xs", 40: "size-10 rounded-lg text-sm" };
 
@@ -66,111 +66,6 @@ export function StatCard({ label, value, change, good, className }: { label: str
       <p className="numeric text-3xl leading-9 font-semibold">{value}</p>
       <p className={cn("text-xs", good ? "text-accent-green" : "text-accent-red")}>{change}</p>
     </div>
-  );
-}
-
-export type Task = { title: string; owner: string; status: "Done" | "In progress" | "Blocked"; due: string };
-
-const taskIcons = { Done: Check, "In progress": LoaderCircle, Blocked: CircleAlert };
-
-/** Rows have no fill. Only the header does. */
-export function DataTable({ tasks }: { tasks: Task[] }) {
-  const [selected, setSelected] = useState<string[]>([]);
-  return (
-    <table className="w-full max-w-160 text-left">
-      <thead className="text-xs text-muted-foreground">
-        <tr className="[&>th]:h-8 [&>th]:bg-muted [&>th]:px-2 [&>th]:font-normal [&>th:first-child]:rounded-l-lg [&>th:last-child]:rounded-r-lg [&_label]:flex">
-          <th className="w-8">
-            <Checkbox label={<span className="sr-only">Select all</span>} checked={tasks.length > 0 && selected.length === tasks.length} onCheckedChange={(all) => setSelected(all === true ? tasks.map((task) => task.title) : [])} />
-          </th>
-          <th>
-            Task <ArrowUp aria-hidden className="inline size-3" />
-          </th>
-          <th>Owner</th>
-          <th>Status</th>
-          <th className="text-right">Due</th>
-          <th className="w-8">
-            <span className="sr-only">Actions</span>
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {tasks.map((task) => {
-          const Icon = taskIcons[task.status];
-          return (
-            <tr key={task.title} className="[&>td]:h-8 [&>td]:px-2 pointer-coarse:[&>td]:h-11 [&_label]:flex">
-              <td>
-                <Checkbox
-                  label={<span className="sr-only">Select {task.title}</span>}
-                  checked={selected.includes(task.title)}
-                  onCheckedChange={(on) => setSelected((now) => (on === true ? [...now, task.title] : now.filter((title) => title !== task.title)))}
-                />
-              </td>
-              <td>{task.title}</td>
-              <td>
-                <span className="flex items-center gap-2">
-                  <Avatar size={20} alt={task.owner} initials={task.owner.slice(0, 2).toUpperCase()} />
-                  {task.owner}
-                </span>
-              </td>
-              <td className={task.status === "Blocked" ? "text-destructive" : task.status === "Done" ? "text-muted-foreground" : ""}>
-                <span className="flex items-center gap-2">
-                  <Icon aria-hidden className="size-3.5" />
-                  {task.status}
-                </span>
-              </td>
-              <td className="numeric text-right text-muted-foreground">{task.due}</td>
-              <td>
-                <button type="button" aria-label={`More for ${task.title}`} className="touch-target relative grid size-6 place-items-center rounded-sm text-muted-foreground">
-                  <Ellipsis className="size-4" />
-                </button>
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
-  );
-}
-
-export function BarChart({ title, total, values }: { title: string; total: string; values: number[] }) {
-  const max = Math.max(...values);
-  return (
-    <figure className="w-80 rounded-xl bg-muted p-3">
-      <figcaption>
-        <span className="block text-xs text-muted-foreground">{title}</span>
-        <span className="numeric text-xl font-semibold">{total}</span>
-      </figcaption>
-      <div role="img" aria-label={`${title}: ${values.join(", ")}`} className="mt-3 flex h-24 items-end gap-1">
-        {values.map((value, index) => (
-          <div key={index} className="flex-1 rounded-t-sm bg-accent-purple" style={{ height: `${(value / max) * 100}%` }} />
-        ))}
-      </div>
-    </figure>
-  );
-}
-
-export function LineChart({ title, total, series }: { title: string; total: string; series: { color: string; values: number[] }[] }) {
-  const max = Math.max(...series.flatMap((line) => line.values));
-  return (
-    <figure className="w-80 rounded-xl bg-muted p-3">
-      <figcaption>
-        <span className="block text-xs text-muted-foreground">{title}</span>
-        <span className="numeric text-xl font-semibold">{total}</span>
-      </figcaption>
-      <svg role="img" aria-label={title} viewBox="0 0 100 40" preserveAspectRatio="none" className="mt-3 h-24 w-full">
-        {series.map((line) => (
-          <polyline
-            key={line.color}
-            fill="none"
-            stroke={`var(--${line.color})`}
-            strokeWidth={1.5}
-            vectorEffect="non-scaling-stroke"
-            points={line.values.map((value, i) => `${(i / (line.values.length - 1)) * 100},${40 - (value / max) * 36}`).join(" ")}
-          />
-        ))}
-      </svg>
-    </figure>
   );
 }
 

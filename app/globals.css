@@ -80,6 +80,40 @@ body {
     var(--shadow-float);
 }
 
+/* Chart tooltips, styled like the other tooltips. */
+#vg-tooltip-element {
+  visibility: hidden;
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  border-radius: 8px;
+  background: var(--foreground);
+  color: var(--background);
+  padding: 4px 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+#vg-tooltip-element.visible {
+  visibility: visible;
+}
+
+#vg-tooltip-element td {
+  padding: 0;
+}
+
+#vg-tooltip-element td.key {
+  text-transform: capitalize;
+  padding-right: 12px;
+  opacity: 0.6;
+}
+
+#vg-tooltip-element td.value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Fades only the edges that have more content past them. */
 [data-slot="scroll-area-viewport"].fade {
   --scroll-area-overflow-y-start: inherit;

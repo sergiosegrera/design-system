@@ -163,6 +163,34 @@
           "--scroll-area-overflow-y-end": "inherit",
           "mask-image": "linear-gradient(to bottom, transparent, #000 min(32px, var(--scroll-area-overflow-y-start, 0px)), #000 calc(100% - min(32px, var(--scroll-area-overflow-y-end, 0px))), transparent)"
         },
+        "#vg-tooltip-element": {
+          "visibility": "hidden",
+          "position": "fixed",
+          "z-index": "1000",
+          "pointer-events": "none",
+          "border-radius": "8px",
+          "background": "var(--foreground)",
+          "color": "var(--background)",
+          "padding": "4px 8px",
+          "font-family": "var(--font-sans)",
+          "font-size": "12px",
+          "line-height": "16px"
+        },
+        "#vg-tooltip-element.visible": {
+          "visibility": "visible"
+        },
+        "#vg-tooltip-element td": {
+          "padding": "0"
+        },
+        "#vg-tooltip-element td.key": {
+          "text-transform": "capitalize",
+          "padding-right": "12px",
+          "opacity": "0.6"
+        },
+        "#vg-tooltip-element td.value": {
+          "text-align": "right",
+          "font-variant-numeric": "tabular-nums"
+        },
         "[data-slot=\"drawer-backdrop\"], [data-slot=\"dialog-backdrop\"]": {
           "background": "var(--overlay)"
         },
@@ -243,7 +271,7 @@
       "name": "agent",
       "type": "registry:ui",
       "title": "Agent",
-      "description": "Tool call, code block, permission and question cards, file dropzone.",
+      "description": "Tool call, permission and question cards, file dropzone.",
       "dependencies": [
         "@ui-sdk/core",
         "@ui-sdk/react",
@@ -252,12 +280,31 @@
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
         "sergiosegrera/design-system/cn",
-        "sergiosegrera/design-system/scroll-area",
         "sergiosegrera/design-system/button"
       ],
       "files": [
         {
           "path": "components/ui/agent.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "app-form",
+      "type": "registry:ui",
+      "title": "App Form",
+      "description": "TanStack Form with the house inputs bound to it.",
+      "dependencies": [
+        "@tanstack/react-form"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/button",
+        "sergiosegrera/design-system/form"
+      ],
+      "files": [
+        {
+          "path": "components/ui/app-form.tsx",
           "type": "registry:ui"
         }
       ]
@@ -301,6 +348,28 @@
       ]
     },
     {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Flint charts drawn with Vega-Lite, themed with the design tokens.",
+      "dependencies": [
+        "flint-chart",
+        "vega",
+        "vega-lite",
+        "vega-tooltip"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chat",
       "type": "registry:ui",
       "title": "Chat",
@@ -316,6 +385,27 @@
       "files": [
         {
           "path": "components/ui/chat.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Highlighted code and diffs on TanStack Highlight.",
+      "dependencies": [
+        "@tanstack/highlight",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/scroll-area"
+      ],
+      "files": [
+        {
+          "path": "components/ui/code-block.tsx",
           "type": "registry:ui"
         }
       ]
@@ -339,10 +429,35 @@
       ]
     },
     {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "Sortable, selectable and filterable table on TanStack Table.",
+      "dependencies": [
+        "@tanstack/react-table",
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/button",
+        "sergiosegrera/design-system/filter-chip",
+        "sergiosegrera/design-system/form"
+      ],
+      "files": [
+        {
+          "path": "components/ui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "data",
       "type": "registry:ui",
       "title": "Data",
-      "description": "Avatar, chips, status tags, stat card, data table, charts, timeline, detail list, action item.",
+      "description": "Avatar, chips, status tags, stat card, timeline, detail list, action item.",
       "dependencies": [
         "@ui-sdk/core",
         "@ui-sdk/react",
@@ -382,6 +497,27 @@
       ]
     },
     {
+      "name": "dnd",
+      "type": "registry:ui",
+      "title": "Dnd",
+      "description": "Sortable list and board on dnd kit.",
+      "dependencies": [
+        "@dnd-kit/helpers",
+        "@dnd-kit/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dnd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "feedback",
       "type": "registry:ui",
       "title": "Feedback",
@@ -403,6 +539,42 @@
       ]
     },
     {
+      "name": "files",
+      "type": "registry:ui",
+      "title": "Files",
+      "description": "File cards, and a stack of them that fans out.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/files.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "filter-chip",
+      "type": "registry:ui",
+      "title": "Filter Chip",
+      "description": "A removable chip for a filter in use.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/filter-chip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "form",
       "type": "registry:ui",
       "title": "Form",
@@ -419,6 +591,26 @@
       "files": [
         {
           "path": "components/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "markdown",
+      "type": "registry:ui",
+      "title": "Markdown",
+      "description": "Markdown in the house type, on TanStack Markdown.",
+      "dependencies": [
+        "@tanstack/markdown"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/code-block"
+      ],
+      "files": [
+        {
+          "path": "components/ui/markdown.tsx",
           "type": "registry:ui"
         }
       ]
@@ -506,6 +698,23 @@
       ]
     },
     {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "A small inline trend line, without axes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sparkline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "lint",
       "type": "registry:item",
       "title": "Lint rules",
@@ -557,18 +766,27 @@
         "sergiosegrera/design-system/font-fragment-mono",
         "sergiosegrera/design-system/cn",
         "sergiosegrera/design-system/agent",
+        "sergiosegrera/design-system/app-form",
         "sergiosegrera/design-system/book",
         "sergiosegrera/design-system/button",
+        "sergiosegrera/design-system/chart",
         "sergiosegrera/design-system/chat",
+        "sergiosegrera/design-system/code-block",
         "sergiosegrera/design-system/consent",
+        "sergiosegrera/design-system/data-table",
         "sergiosegrera/design-system/data",
         "sergiosegrera/design-system/date",
+        "sergiosegrera/design-system/dnd",
         "sergiosegrera/design-system/feedback",
+        "sergiosegrera/design-system/files",
+        "sergiosegrera/design-system/filter-chip",
         "sergiosegrera/design-system/form",
+        "sergiosegrera/design-system/markdown",
         "sergiosegrera/design-system/meetings",
         "sergiosegrera/design-system/nav",
         "sergiosegrera/design-system/overlay",
-        "sergiosegrera/design-system/scroll-area"
+        "sergiosegrera/design-system/scroll-area",
+        "sergiosegrera/design-system/sparkline"
       ]
     }
   ]

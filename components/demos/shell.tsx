@@ -11,6 +11,7 @@ import { catalog } from "@/lib/catalog";
 import { github, screens } from "@/lib/sections";
 import { SiteSearch } from "./search";
 import { cn } from "@/lib/cn";
+import { Logo } from "./logo";
 
 function applyTheme(theme: string | null) {
   if (theme) document.documentElement.dataset.theme = theme;
@@ -44,8 +45,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex h-dvh flex-col">
       <header className="flex h-14 shrink-0 items-center gap-1 px-2 md:px-4">
-        <Link href="/" className="mr-4 hidden px-2 font-serif text-xl whitespace-nowrap md:block">
-          a5o
+        <Link href="/" className="mr-4 hidden px-2 md:block">
+          <Logo className="h-8 w-auto" />
         </Link>
         <nav aria-label="Main" className="flex gap-0.5">
           {([["docs", "/", "Docs"], ["components", "/components", "Components"], ["screens", "/screens", "Screens"]] as const).map(([name, href, title]) => (

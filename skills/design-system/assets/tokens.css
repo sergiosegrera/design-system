@@ -18,6 +18,10 @@
   --thumb: light-dark(#ffffff, #8a8a8a);
   --popover: light-dark(#f4f4f5, #1c1c1c);
   --sheet: light-dark(#ffffff, #1c1c1c);
+  --paper: #ffffff;
+  --paper-line: #d4d4d8;
+  --ink: #171717;
+  --ink-soft: #525252;
   --accent-red: light-dark(#e82c2c, #e55561);
   --accent-orange: light-dark(#ee6c00, #ee6c00);
   --accent-yellow: light-dark(#d4a106, #e2b86b);
@@ -45,6 +49,10 @@
   --color-transparent: transparent;
   --color-current: currentColor;
   --color-background: var(--background);
+  --color-paper: var(--paper);
+  --color-paper-line: var(--paper-line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-card: var(--card);

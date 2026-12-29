@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ComponentDemo } from "@/components/demos";
 import { CopyPrompt } from "@/components/demos/copy-prompt";
-import { CodeBlock } from "@/components/ui/agent";
+import { CodeBlock } from "@/components/ui/code-block";
 import { Collapsible } from "@/components/ui/data";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { catalog } from "@/lib/catalog";

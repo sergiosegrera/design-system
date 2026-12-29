@@ -38,7 +38,7 @@ export function CookieConsent({ children, onAnswer, className }: { children: Rea
   return (
     <section
       aria-label="Cookie consent"
-      className={cn("rounded-xl bg-popover p-3 text-foreground shadow-float transition-all duration-300 ease-out starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none", className)}
+      className={cn("rounded-xl bg-sheet p-3 text-foreground shadow-float transition-all duration-300 ease-out starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none", className)}
     >
       <p className="text-xs leading-5">{children}</p>
       <div className="mt-3 flex justify-end gap-2">

@@ -1,12 +1,20 @@
 "use client";
 
-import { Activity, ChartColumn, Code, Coins, Download, Search, House, Link2, MessageSquare, Plus, Route, Settings, Timer } from "lucide-react";
+import { Activity, ChartColumn, Check, CircleAlert, Code, Coins, Download, Ellipsis, Search, House, Link2, LoaderCircle, MessageSquare, Plus, Route, Settings, Timer } from "lucide-react";
 import { useState } from "react";
-import { CodeBlock, Dropzone, PermissionCard, QuestionCard, ToolCall } from "@/components/ui/agent";
+import { Dropzone, PermissionCard, QuestionCard, ToolCall } from "@/components/ui/agent";
+import { CodeBlock } from "@/components/ui/code-block";
+import { CardStack, FileCard } from "@/components/ui/files";
+import { Markdown } from "@/components/ui/markdown";
+import { useAppForm } from "@/components/ui/app-form";
 import { Book } from "@/components/ui/book";
 import { Button, Kbd, buttonVariants } from "@/components/ui/button";
 import { Composer, MessageBubble, TypingIndicator } from "@/components/ui/chat";
-import { ActionItem, Avatar, BarChart, Chip, Collapsible, DataTable, DetailList, LineChart, StatCard, StatusTag, Timeline } from "@/components/ui/data";
+import { ActionItem, Avatar, Chip, Collapsible, DetailList, StatCard, StatusTag, Timeline } from "@/components/ui/data";
+import { BarChart, BumpChart, Chart, ChartCard, LineChart, WaterfallChart } from "@/components/ui/chart";
+import { columnHelper, DataTable } from "@/components/ui/data-table";
+import { Board, SortableList } from "@/components/ui/dnd";
+import { FilterChip } from "@/components/ui/filter-chip";
 import { type Consent, CookieConsent } from "@/components/ui/consent";
 import { Calendar } from "@/components/ui/date";
 import { Empty, Note, ProgressBar, Skeleton, Spinner, toast } from "@/components/ui/feedback";
@@ -15,6 +23,8 @@ import { LevelBars, TranscriptLine } from "@/components/ui/meetings";
 import { BottomNav, Breadcrumbs, FileTree, Pager, SidebarItem, TabBar, TopNav } from "@/components/ui/nav";
 import { ActionMenu, BottomSheet, ColorPicker, CommandPalette, ConfirmDialog, Hint, SideDrawer } from "@/components/ui/overlay";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Sparkline } from "@/components/ui/sparkline";
+import { cn } from "@/lib/cn";
 import { rules } from "@/lib/rules";
 import type { Slug } from "@/lib/catalog";
 import { onboarding } from "@/lib/prompt";
@@ -116,11 +126,293 @@ export function Foundations() {
 
 const Row = ({ children }: { children: React.ReactNode }) => <div className="flex flex-wrap items-center justify-center gap-3">{children}</div>;
 
-const tasks = [
+type Task = { title: string; owner: string; status: "Done" | "In progress" | "Blocked"; due: string };
+
+const tasks: Task[] = [
   { title: "Write release notes", owner: "Sam", status: "Done", due: "Thu" },
   { title: "Fix the upload bug", owner: "Sergio", status: "In progress", due: "Fri" },
   { title: "Send the follow-up", owner: "Alex", status: "Blocked", due: "Fri" },
+  { title: "Draft the pricing page", owner: "Alex", status: "In progress", due: "Mon" },
+  { title: "Review the onboarding", owner: "Sam", status: "In progress", due: "Tue" },
+  { title: "Rotate the API keys", owner: "Sergio", status: "Done", due: "Wed" },
+  { title: "Move the billing job", owner: "Sergio", status: "Blocked", due: "Mon" },
+];
+
+const taskIcons = { Done: Check, "In progress": LoaderCircle, Blocked: CircleAlert };
+
+const taskFilters = [
+  {
+    id: "status",
+    label: "Status",
+    icon: (status: string) => {
+      const Icon = taskIcons[status as Task["status"]];
+      return <Icon aria-hidden className="size-3.5 text-muted-foreground" />;
+    },
+  },
+  { id: "owner", label: "Owner", icon: (owner: string) => <Avatar size={20} alt="" initials={owner.slice(0, 2).toUpperCase()} /> },
+  { id: "due", label: "Due" },
+];
+
+const taskColumn = columnHelper<Task>();
+const taskColumns = [
+  taskColumn.accessor("title", { header: "Task" }),
+  taskColumn.accessor("owner", {
+    header: "Owner",
+    cell: ({ getValue }) => (
+      <span className="flex items-center gap-2">
+        <Avatar size={20} alt="" initials={getValue().slice(0, 2).toUpperCase()} />
+        {getValue()}
+      </span>
+    ),
+  }),
+  taskColumn.accessor("status", {
+    header: "Status",
+    cell: ({ getValue }) => {
+      const status = getValue();
+      const Icon = taskIcons[status];
+      return (
+        <span className={cn("flex items-center gap-2", status === "Blocked" && "text-destructive", status === "Done" && "text-muted-foreground")}>
+          <Icon aria-hidden className="size-3.5" />
+          {status}
+        </span>
+      );
+    },
+  }),
+  taskColumn.accessor("due", { header: "Due", cell: ({ getValue }) => <span className="numeric text-muted-foreground">{getValue()}</span> }),
+  taskColumn.display({
+    id: "actions",
+    header: () => <span className="sr-only">Actions</span>,
+    cell: ({ row }) => (
+      <button type="button" aria-label={`More for ${row.original.title}`} className="touch-target relative ml-auto grid size-6 place-items-center rounded-sm text-muted-foreground">
+        <Ellipsis className="size-4" />
+      </button>
+    ),
+  }),
+];
+
+const spend = [9, 14, 13, 18, 16, 7, 5, 15, 20, 17, 22, 16].map((value, index) => ({ label: String(index + 1), value }));
+
+const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const byDay = (series: Record<string, number[]>) => Object.entries(series).flatMap(([name, values]) => values.map((y, i) => ({ x: days[i]!, y, series: name })));
+const requests = byDay({ "This week": [3, 5, 4, 8, 7, 10, 9], "Last week": [2, 3, 2, 5, 4, 6, 5] });
+const traffic = byDay({ Web: [12, 18, 15, 22, 24, 14, 11], Mobile: [8, 9, 12, 14, 19, 21, 17], API: [5, 6, 7, 6, 9, 4, 3] });
+
+const models = [{ name: "Opus", value: 182 }, { name: "Sonnet", value: 96 }, { name: "Haiku", value: 34 }];
+const latency = Array.from({ length: 40 }, (_, i) => ({ tokens: 200 + i * 110, seconds: Math.round((0.6 + i * 0.09 + ((i * 7) % 11) / 8) * 10) / 10 }));
+
+const sources = byDay({ Web: [12, 18, 15, 22, 24, 14, 11], iOS: [8, 9, 12, 14, 19, 21, 17], Android: [6, 8, 9, 11, 13, 15, 12], API: [5, 6, 7, 6, 9, 4, 3], Slack: [4, 6, 5, 8, 7, 2, 2], Email: [3, 4, 4, 3, 5, 1, 1], Zoom: [2, 3, 5, 4, 4, 1, 0], Other: [2, 2, 3, 2, 3, 2, 1] });
+const teams = [{ name: "Design", value: 48 }, { name: "Product", value: 36 }, { name: "Platform", value: 30 }, { name: "Growth", value: 24 }, { name: "Sales", value: 18 }, { name: "Support", value: 12 }, { name: "Legal", value: 8 }];
+const one = (values: number[]) => byDay({ Total: values });
+
+const revenue = [{ label: "Q3", value: 120 }, { label: "New", value: 45 }, { label: "Upsell", value: 22 }, { label: "Churn", value: -28 }, { label: "Refunds", value: -9 }, { label: "Q4", value: 150 }];
+const cash = [{ label: "Open", value: 80 }, { label: "Jan", value: 14 }, { label: "Feb", value: -22 }, { label: "Mar", value: 31 }, { label: "Apr", value: -8 }, { label: "May", value: 19 }, { label: "Jun", value: -27 }, { label: "Jul", value: 12 }, { label: "Aug", value: 26 }, { label: "Sep", value: -11 }, { label: "Close", value: 114 }];
+
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+const ranks = Object.entries({ Opus: [3, 2, 1, 1, 2, 1], Sonnet: [1, 1, 2, 3, 1, 2], Haiku: [2, 3, 3, 2, 3, 4], Fable: [4, 4, 4, 4, 4, 3] }).flatMap(([series, places]) => places.map((rank, i) => ({ x: months[i]!, series, rank })));
+
+/** The small size, one color each. */
+function SmallCharts() {
+  return (
+    <>
+      <BarChart size="sm" color="accent-green" title="Resolved" total="128" data={[14, 18, 16, 22, 20, 17, 21].map((value, i) => ({ label: days[i]!.slice(0, 2), value }))} />
+      <LineChart size="sm" color="accent-orange" title="Latency" total="1.2 s" data={one([16, 14, 15, 11, 12, 9, 8]).map((row) => ({ ...row, x: row.x.slice(0, 2) }))} />
+      <BarChart size="sm" color="brand" title="Signups" total="342" data={[30, 44, 52, 48, 66, 40, 62].map((value, i) => ({ label: days[i]!.slice(0, 2), value }))} />
+    </>
+  );
+}
+
+/** The large size, with every series color. */
+function LargeCharts() {
+  const x = { field: "x", title: null };
+  const y = { field: "y", title: null };
+  return (
+    <ChartCard title="Requests by source" total="4,218" size="lg">
+      <Chart height={240} label="Requests by source" spec={{ data: { values: sources }, semantic_types: { x: "Category", y: "Quantity", series: "Category" }, chart_spec: { chartType: "Stacked Bar Chart", encodings: { x, y, color: { field: "series" } } } }} />
+    </ChartCard>
+  );
+}
+
+/** One of each kind of chart that `Chart` takes, beyond the two shortcuts. */
+function ChartExamples() {
+  const x = { field: "x", title: null };
+  const y = { field: "y", title: null };
+  const series = { field: "series" };
+  const byDayTypes = { x: "Category", y: "Quantity", series: "Category" };
+  const days = (title: string, chartType: string) => (
+    <ChartCard title={title}>
+      <Chart label={title} spec={{ data: { values: traffic }, semantic_types: byDayTypes, chart_spec: { chartType, encodings: { x, y, color: series } } }} />
+    </ChartCard>
+  );
+  return (
+    <>
+      {days("Stacked bar", "Stacked Bar Chart")}
+      {days("Grouped bar", "Grouped Bar Chart")}
+      {days("Area", "Area Chart")}
+      <ChartCard title="Donut">
+        <Chart label="Spend by model" spec={{ data: { values: models }, semantic_types: { name: "Category", value: "Quantity" }, chart_spec: { chartType: "Donut Chart", encodings: { color: { field: "name" }, size: { field: "value" } } } }} />
+      </ChartCard>
+      <ChartCard title="Scatter">
+        <Chart label="Latency by tokens" spec={{ data: { values: latency }, semantic_types: { tokens: "Quantity", seconds: "Quantity" }, chart_spec: { chartType: "Scatter Plot", encodings: { x: { field: "tokens" }, y: { field: "seconds" } } } }} />
+      </ChartCard>
+      <ChartCard title="Heatmap">
+        <Chart label="Requests by day and source" spec={{ data: { values: traffic }, semantic_types: byDayTypes, chart_spec: { chartType: "Heatmap", encodings: { x, y: { field: "series", title: null }, color: { field: "y" } } } }} />
+      </ChartCard>
+      <ChartCard title="Histogram">
+        <Chart label="Latency spread" spec={{ data: { values: latency }, semantic_types: { seconds: "Quantity" }, chart_spec: { chartType: "Histogram", encodings: { x: { field: "seconds" } } } }} />
+      </ChartCard>
+    </>
+  );
+}
+
+const trends = [
+  { name: "Requests", value: "12,480", color: "blue", values: [3, 5, 4, 8, 7, 10, 9, 13] },
+  { name: "Resolved", value: "128", color: "green", values: [14, 18, 16, 22, 20, 21, 24, 27] },
+  { name: "Latency", value: "1.2 s", color: "orange", values: [16, 14, 15, 11, 12, 9, 10, 8] },
+  { name: "Errors", value: "37", color: "red", values: [4, 3, 6, 5, 9, 7, 12, 11] },
+  { name: "Spend", value: "$312.40", color: "purple", values: [9, 14, 13, 18, 16, 7, 15, 20] },
 ] as const;
+
+function SparklineDemo() {
+  return (
+    <div className="flex w-full max-w-120 flex-col gap-6">
+      <dl className="flex flex-col gap-2">
+        {trends.map(({ name, value, color, values }) => (
+          <div key={name} className="flex items-center gap-4">
+            <dt className="flex-1">{name}</dt>
+            <dd className="numeric text-muted-foreground">{value}</dd>
+            <dd className="flex"><Sparkline label={`${name} trend`} color={color} values={[...values]} /></dd>
+          </div>
+        ))}
+      </dl>
+      <div className="flex flex-wrap items-end justify-center gap-6">
+        <Sparkline label="Default trend" values={[...trends[0].values]} />
+        <Sparkline label="Quiet trend" color="muted" values={[...trends[1].values]} />
+        <Sparkline label="Filled trend" color="cyan" area values={[...trends[4].values]} />
+        <Sparkline label="Large filled trend" color="blue" area className="h-12 w-48" values={[...trends[0].values]} />
+      </div>
+    </div>
+  );
+}
+
+const chips = [
+  { label: "Owner", values: ["Sam"] },
+  { label: "Status", values: ["Blocked", "Done"] },
+  { label: "Due", values: ["Mon", "Tue", "Wed"] },
+];
+
+function FilterChipDemo() {
+  const [shown, setShown] = useState(chips);
+  return (
+    <Row>
+      {shown.map(({ label, values }) => (
+        <FilterChip key={label} label={label} values={values} onRemove={() => setShown(shown.filter((chip) => chip.label !== label))} />
+      ))}
+      {shown.length < chips.length && <Button variant="ghost" size="sm" onClick={() => setShown(chips)}>Reset</Button>}
+    </Row>
+  );
+}
+
+const card = (id: string, owner: string) => ({ id, owner });
+const boardColumns = {
+  Todo: [card("Draft the pricing page", "AL"), card("Review the onboarding", "SA"), card("Rotate the API keys", "SE")],
+  "In progress": [card("Fix the upload bug", "SE")],
+  Done: [card("Write release notes", "SA")],
+};
+const agenda = ["Last week", "Pricing", "Onboarding", "Open questions"].map((id) => ({ id }));
+
+function DragAndDropDemo() {
+  return (
+    <div className="flex w-full flex-col items-center gap-8">
+      <SortableList label="Agenda" items={agenda} itemLabel={(item) => item.id}>
+        {(item) => <span>{item.id}</span>}
+      </SortableList>
+      <Board columns={boardColumns} itemLabel={(item) => item.id}>
+        {(item) => (
+          <>
+            <span className="flex-1">{item.id}</span>
+            <Avatar size={20} alt="" initials={item.owner} />
+          </>
+        )}
+      </Board>
+    </div>
+  );
+}
+
+const recap = `// Send everyone what they owe.
+const recap = await summarize(meeting)
+for (const task of recap.tasks) {
+  await notify(task.owner, "Recap is ready")
+}`;
+
+const recapDiff = ` const recap = await summarize(meeting)
+-for (const task of recap.tasks) {
+-  notify(task.owner, "Done")
++const open = recap.tasks.filter((task) => !task.done)
++for (const task of open) {
++  await notify(task.owner, "Recap is ready")
+ }`;
+
+const notes = `# Weekly sync
+
+We agreed to ship on **Friday**. The full notes are in [the recap](#recap).
+
+## Action items
+
+- Sam writes the release notes
+- Sergio fixes the upload bug in \`upload.ts\`
+
+## Numbers
+
+| Metric | This week | Last week |
+| --- | ---: | ---: |
+| Requests | 12,480 | 9,310 |
+| Errors | 37 | 52 |
+
+> Ship small, and ship often.
+
+\`\`\`ts
+const recap = await summarize(meeting)
+\`\`\``;
+
+function FormDemo() {
+  const form = useAppForm({
+    defaultValues: { name: "", about: "", role: "", plan: "Free", updates: true, terms: false },
+    onSubmit: async () => {
+      await new Promise((done) => setTimeout(done, 1000));
+      toast("Saved");
+    },
+  });
+  return (
+    <form
+      noValidate
+      className="flex w-full max-w-80 flex-col gap-3"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void form.handleSubmit();
+      }}
+    >
+      <form.AppField name="name" validators={{ onChange: ({ value }) => (value.trim() ? undefined : "Enter your name") }}>
+        {(field) => <field.TextField label="Name" />}
+      </form.AppField>
+      <form.AppField name="role" validators={{ onChange: ({ value }) => (value ? undefined : "Choose a role") }}>
+        {(field) => <field.SelectField label="Role" items={["Design", "Engineering", "Product"]} placeholder="Choose one" />}
+      </form.AppField>
+      <form.AppField name="about">{(field) => <field.TextareaField label="About" help="A line or two." />}</form.AppField>
+      <form.AppField name="plan">{(field) => <field.SegmentedField label="Plan" items={["Free", "Pro", "Team"]} />}</form.AppField>
+      <form.AppField name="updates">{(field) => <field.SwitchField label="Send me updates" />}</form.AppField>
+      <form.AppField name="terms" validators={{ onChange: ({ value }) => (value ? undefined : "Accept the terms to continue") }}>
+        {(field) => <field.CheckboxField label="I accept the terms" />}
+      </form.AppField>
+      <form.AppForm>
+        <form.SubmitButton>Save</form.SubmitButton>
+      </form.AppForm>
+    </form>
+  );
+}
+
+// A stand-in for a real thumbnail.
+const picture = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 92"><rect width="140" height="92" fill="#bfd7ea"/><circle cx="108" cy="24" r="10" fill="#fff3c4"/><ellipse cx="35" cy="97" rx="65" ry="45" fill="#6e8f72"/><ellipse cx="125" cy="107" rx="70" ry="45" fill="#4f7358"/></svg>')}`;
+const files = [{ name: "Offsite.jpg", src: picture }, { name: "Dashboard.png", src: picture }, { name: "Notes.md" }, { name: "recap.ts" }, { name: "Contract.pdf" }, { name: "Budget.xlsx" }, { name: "Deck.pptx" }, { name: "Team.jpg", src: picture }];
 
 function SidebarDemo() {
   const [page, setPage] = useState("Home");
@@ -192,17 +484,50 @@ export const demos: Record<Slug, () => React.ReactNode> = {
   ),
   calendar: () => <div className="flex flex-wrap items-start justify-center gap-4"><Calendar /><Calendar range /></div>,
   charts: () => (
-    <Row>
-      <BarChart title="Spend by day" total="$312.40" values={[9, 14, 13, 18, 16, 7, 5, 15, 20, 17, 22, 16]} />
-      <LineChart title="Requests" total="12,480" series={[{ color: "accent-blue", values: [3, 5, 4, 8, 7, 10, 9, 13] }, { color: "muted-foreground", values: [2, 3, 2, 5, 4, 6, 5, 8] }]} />
-    </Row>
+    <div className="flex w-full flex-wrap items-center justify-center gap-3">
+      <BarChart title="Spend by day" total="$312.40" data={spend} />
+      <LineChart title="Requests" total="12,480" data={requests} />
+      <SmallCharts />
+      <LargeCharts />
+      <WaterfallChart title="Revenue bridge" total="$150k" data={revenue} />
+      <WaterfallChart size="lg" title="Cash over the year" total="$114k" data={cash} />
+      <BumpChart title="Model rank by usage" data={ranks} />
+      <BumpChart size="lg" title="Model rank by usage" data={ranks} />
+      <ChartExamples />
+      <ChartCard title="Seats by team">
+        <Chart label="Seats by team" spec={{ data: { values: teams }, semantic_types: { name: "Category", value: "Quantity" }, chart_spec: { chartType: "Donut Chart", encodings: { color: { field: "name" }, size: { field: "value" } } } }} />
+      </ChartCard>
+    </div>
   ),
   "check-circle": () => <Row><CheckCircle label="Not done" /><CheckCircle label="Done" defaultChecked /><CheckCircle label="Unavailable" disabled /></Row>,
   checkbox: () => <Checkbox label="Send me a recap" defaultChecked />,
   chip: () => <Row><Chip>report.pdf</Chip><Chip tone="error">report.pdf</Chip></Row>,
+  "card-stack": () => (
+    <div className="flex w-full flex-col items-center gap-6">
+      <CardStack files={files} label="8 files" />
+      <CardStack files={files} label="8 files" defaultOpen />
+      <CardStack files={files} label="Viewed 8 files" read />
+    </div>
+  ),
+  "file-card": () => (
+    <div className="flex w-full flex-col items-center gap-6">
+      <Row>
+        {files.slice(0, 7).map((file) => <FileCard key={file.name} {...file} />)}
+        <FileCard {...files[0]!} more={3} />
+      </Row>
+      <Row>
+        {files.slice(0, 7).map((file) => <FileCard key={file.name} {...file} size="sm" />)}
+      </Row>
+    </div>
+  ),
+  form: () => <FormDemo />,
+  markdown: () => <Markdown>{notes}</Markdown>,
   "code-block": () => (
-    <div className="w-full max-w-140">
-      <CodeBlock file="src/recap.ts" code={'const recap = await summarize(meeting)\nfor (const task of recap.tasks) {\n  await notify(task.owner, "Recap is ready")\n}'} />
+    <div className="flex w-full max-w-140 flex-col gap-4">
+      <CodeBlock className="max-w-none" file="recap.ts" code={recap} />
+      <CodeBlock className="max-w-none" file="recap.ts" code={recap} lineNumbers />
+      <CodeBlock className="max-w-none" file="recap.ts" code={recapDiff} diff />
+      <CodeBlock className="max-w-none" file="recap.ts" code={recapDiff} diff lineNumbers />
     </div>
   ),
   "code-input": () => <CodeInput />,
@@ -211,13 +536,15 @@ export const demos: Record<Slug, () => React.ReactNode> = {
   command: () => <CommandPalette groups={[{ label: "Actions", items: [{ label: "New chat", shortcut: "⌘N" }, { label: "Search files", shortcut: "⌘P" }, { label: "Settings", shortcut: "⌘," }] }]} />,
   composer: () => <ChatDemo />,
   "cookie-consent": () => <ConsentDemo />,
-  "data-table": () => <div className="w-full"><DataTable tasks={[...tasks]} /></div>,
+  "data-table": () => <div className="w-full"><DataTable search="Search tasks" filters={taskFilters} data={tasks} columns={taskColumns} getRowId={(task) => task.title} rowName={(task) => task.title} /></div>,
   "detail-list": () => <DetailList rows={trace} />,
   dialog: () => <ConfirmDialog trigger="Delete chat" title="Delete this chat?" description="This removes the chat and its files. You can’t undo it." />,
+  "drag-and-drop": () => <DragAndDropDemo />,
   "dropdown-menu": () => <ActionMenu trigger="Open menu" items={[{ label: "Rename" }, { label: "Duplicate" }, { label: "Delete", destructive: true }]} />,
   dropzone: () => <Dropzone />,
   empty: () => <Empty title="No tasks yet" detail="Action items from your meetings show up here." />,
   "file-tree": () => <FileTree label="Project files" nodes={[{ name: "design-system", children: [{ name: "app", children: [{ name: "page.tsx" }] }, { name: "design-system.fig" }] }]} />,
+  "filter-chip": () => <FilterChipDemo />,
   "inline-edit": () => <InlineEdit label="Speaker name" defaultValue="Speaker 2" />,
   input: () => (
     <Row>
@@ -252,6 +579,7 @@ export const demos: Record<Slug, () => React.ReactNode> = {
   "side-drawer": () => <SideDrawer trigger="Open side drawer" title="Details"><Timeline label="Trace" spans={spans} /></SideDrawer>,
   sidebar: () => <SidebarDemo />,
   skeleton: () => <Skeleton className="h-8 w-56" />,
+  sparkline: () => <SparklineDemo />,
   spinner: () => <Spinner />,
   "stat-card": () => <StatCard label="Spent" value="$2,138" change="+8% vs November" />,
   "status-tag": () => <Row><StatusTag status="review" /><StatusTag status="reviewing" /><StatusTag status="reviewed" /></Row>,

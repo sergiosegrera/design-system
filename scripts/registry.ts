@@ -17,18 +17,27 @@ type Item = {
 };
 
 const descriptions: Record<string, string> = {
-  agent: "Tool call, code block, permission and question cards, file dropzone.",
+  "app-form": "TanStack Form with the house inputs bound to it.",
+  markdown: "Markdown in the house type, on TanStack Markdown.",
+  agent: "Tool call, permission and question cards, file dropzone.",
+  "code-block": "Highlighted code and diffs on TanStack Highlight.",
+  files: "File cards, and a stack of them that fans out.",
   book: "A 3D book that turns on hover, in the house colors.",
   button: "Button with loading state, and Kbd.",
   chat: "Message bubble with reaction, typing indicator, composer.",
+  chart: "Flint charts drawn with Vega-Lite, themed with the design tokens.",
   consent: "Cookie consent card, and a hook that remembers the answer.",
-  data: "Avatar, chips, status tags, stat card, data table, charts, timeline, detail list, action item.",
+  data: "Avatar, chips, status tags, stat card, timeline, detail list, action item.",
+  "filter-chip": "A removable chip for a filter in use.",
+  dnd: "Sortable list and board on dnd kit.",
+  "data-table": "Sortable, selectable and filterable table on TanStack Table.",
   date: "Calendar for a day or a range.",
   feedback: "Note, toast, spinner, progress, skeleton, empty state.",
   form: "Field with errors, inputs, choices, select, segmented control, code input, edit in place.",
   meetings: "Transcript line and level bars.",
   nav: "Tabs, pagination, breadcrumbs, navigation menu, file tree, sidebar and bottom navigation.",
   overlay: "Tooltip, menu, dialog, side drawer, bottom sheet, command palette, color picker.",
+  sparkline: "A small inline trend line, without axes.",
   "scroll-area": "Scroll area with edge fades and no native scrollbar.",
 };
 
@@ -93,6 +102,11 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
           "mask-image":
             "linear-gradient(to bottom, transparent, #000 min(32px, var(--scroll-area-overflow-y-start, 0px)), #000 calc(100% - min(32px, var(--scroll-area-overflow-y-end, 0px))), transparent)",
         },
+        "#vg-tooltip-element": { visibility: "hidden", position: "fixed", "z-index": "1000", "pointer-events": "none", "border-radius": "8px", background: "var(--foreground)", color: "var(--background)", padding: "4px 8px", "font-family": "var(--font-sans)", "font-size": "12px", "line-height": "16px" },
+        "#vg-tooltip-element.visible": { visibility: "visible" },
+        "#vg-tooltip-element td": { padding: "0" },
+        "#vg-tooltip-element td.key": { "text-transform": "capitalize", "padding-right": "12px", opacity: "0.6" },
+        "#vg-tooltip-element td.value": { "text-align": "right", "font-variant-numeric": "tabular-nums" },
         '[data-slot="drawer-backdrop"], [data-slot="dialog-backdrop"]': { background: "var(--overlay)" },
         '[data-slot="dialog-backdrop"]': { transition: "opacity 150ms ease-out" },
         '[data-slot="dialog-backdrop"]:is([data-starting-style], [data-ending-style])': { opacity: "0" },
@@ -107,7 +121,7 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
     const name = file.replace(".tsx", "");
     const path = `components/ui/${file}`;
     const imports = transpiler.scanImports(await Bun.file(path).text()).map((found) => found.path);
-    const packages = imports.filter((from) => from.startsWith("@ui-sdk/") || from === "lucide-react").map((from) => from.split("/").slice(0, from.startsWith("@") ? 2 : 1).join("/"));
+    const packages = imports.filter((from) => from.startsWith("@ui-sdk/") || from.startsWith("@tanstack/") || from.startsWith("@dnd-kit/") || from.startsWith("flint-chart") || from.startsWith("vega") || from === "lucide-react").map((from) => from.split("/").slice(0, from.startsWith("@") ? 2 : 1).join("/"));
     // Both packages together, so the two betas never drift apart.
     if (packages.includes("@ui-sdk/react")) packages.push("@ui-sdk/core");
     const local = imports.flatMap((from) => (from === "@/lib/cn" ? ["cn"] : from.startsWith("./") ? [from.slice(2)] : []));

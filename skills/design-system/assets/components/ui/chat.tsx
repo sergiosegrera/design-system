@@ -2,7 +2,7 @@
 
 import { ArrowUp, Plus } from "lucide-react";
 import { useState } from "react";
-import { cn } from "@/lib/cn";
+import { blurOnEscape, cn } from "@/lib/cn";
 import { Button } from "./button";
 
 export function MessageBubble({ from = "them", reaction, children }: { from?: "me" | "them"; reaction?: string; children: React.ReactNode }) {
@@ -40,7 +40,7 @@ export function Composer({ onSend, placeholder = "Ask anything..." }: { onSend?:
       <Button type="button" variant="ghost" size="icon-sm" aria-label="Attach">
         <Plus className="size-4" />
       </Button>
-      <input aria-label="Message" placeholder={placeholder} value={text} onChange={(event) => setText(event.target.value)} className="h-7 flex-1 bg-transparent outline-none pointer-coarse:h-9 placeholder:text-muted-foreground" />
+      <input aria-label="Message" onKeyDown={blurOnEscape} placeholder={placeholder} value={text} onChange={(event) => setText(event.target.value)} className="h-7 flex-1 bg-transparent outline-none pointer-coarse:h-9 placeholder:text-muted-foreground" />
       <Button type="submit" size="icon-sm" aria-label="Send">
         <ArrowUp className="size-4" />
       </Button>

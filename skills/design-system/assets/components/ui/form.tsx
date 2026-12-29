@@ -11,17 +11,17 @@ import { Switch as SwitchBase, SwitchThumb } from "@ui-sdk/react/switch";
 import { Textarea as TextareaBase } from "@ui-sdk/react/textarea";
 import { Check, ChevronDown, CircleAlert, Search, X } from "lucide-react";
 import { type ComponentProps, useId, useRef, useState } from "react";
-import { cn, controlSizes, popupMotion, type ControlSize } from "@/lib/cn";
+import { blurOnEscape, cn, controlSizes, popupMotion, type ControlSize } from "@/lib/cn";
 
 const control =
   "w-full rounded-lg bg-muted px-3 text-foreground placeholder:text-muted-foreground focus-visible:bg-card disabled:opacity-40 aria-invalid:bg-tint data-invalid:bg-tint";
 
-export function Input({ size = "md", className, ...props }: Omit<ComponentProps<typeof InputBase>, "size"> & { size?: ControlSize }) {
-  return <InputBase className={cn(control, controlSizes[size], "pointer-coarse:h-11", className as string)} {...props} />;
+export function Input({ size = "md", className, onKeyDown, ...props }: Omit<ComponentProps<typeof InputBase>, "size"> & { size?: ControlSize }) {
+  return <InputBase className={cn(control, controlSizes[size], "pointer-coarse:h-11", className as string)} onKeyDown={(event) => { onKeyDown?.(event); blurOnEscape(event); }} {...props} />;
 }
 
-export function Textarea({ className, ...props }: ComponentProps<typeof TextareaBase>) {
-  return <TextareaBase className={cn(control, "min-h-24 resize-none py-2 text-sm", className as string)} {...props} />;
+export function Textarea({ className, onKeyDown, ...props }: ComponentProps<typeof TextareaBase>) {
+  return <TextareaBase className={cn(control, "min-h-24 resize-none py-2 text-sm", className as string)} onKeyDown={(event) => { onKeyDown?.(event); blurOnEscape(event); }} {...props} />;
 }
 
 /** The line under the control is always reserved, so an error never moves what follows. */
@@ -100,20 +100,41 @@ export function Switch(props: ComponentProps<typeof SwitchBase>) {
   );
 }
 
+/** In an open list Tab walks the options, and Shift+Tab walks back, instead of leaving the field. */
+function tabThroughOptions(event: React.KeyboardEvent) {
+  if (event.key !== "Tab") return;
+  event.preventDefault();
+  event.stopPropagation();
+  // The list already knows how to move its highlight with the arrows.
+  event.target.dispatchEvent(new KeyboardEvent("keydown", { key: event.shiftKey ? "ArrowUp" : "ArrowDown", bubbles: true, cancelable: true }));
+}
+
 export function Select({
   items,
   label,
   placeholder,
   defaultValue,
   size = "md",
-}: { items: string[]; label: string; placeholder?: string; defaultValue?: string; size?: ControlSize }) {
+  value,
+  onValueChange,
+  onClose,
+  name,
+}: { items: string[]; label: string; placeholder?: string; defaultValue?: string; size?: ControlSize; value?: string; onValueChange?: (value: string) => void; onClose?: () => void; name?: string }) {
   return (
-    <SelectBase defaultValue={defaultValue}>
-      <SelectTrigger aria-label={label} className={cn(control, controlSizes[size], "flex items-center justify-between gap-2 text-left data-open:bg-border pointer-coarse:h-11")}>
+    <SelectBase
+      name={name}
+      defaultValue={defaultValue}
+      // An empty string means nothing is chosen, so the placeholder shows.
+      value={value === undefined ? undefined : value || null}
+      onValueChange={(next) => onValueChange?.(String(next ?? ""))}
+      onOpenChange={(open) => !open && onClose?.()}
+    >
+      <SelectTrigger aria-label={label} onKeyDown={blurOnEscape} className={cn(control, controlSizes[size], "group flex items-center justify-between gap-2 text-left data-open:bg-border pointer-coarse:h-11")}>
         <SelectValue placeholder={placeholder} />
-        <ChevronDown aria-hidden className="size-4 text-muted-foreground" />
+        {/* The error icon of a `Field` takes this spot. */}
+        <ChevronDown aria-hidden className="size-4 text-muted-foreground group-data-invalid:invisible" />
       </SelectTrigger>
-      <SelectContent className={cn(popupMotion, "min-w-(--anchor-width) rounded-xl bg-popover p-1 text-foreground shadow-float")}>
+      <SelectContent onKeyDownCapture={tabThroughOptions} className={cn(popupMotion, "min-w-(--anchor-width) rounded-xl bg-popover p-1 text-foreground shadow-float")}>
         {items.map((item) => (
           <SelectItem key={item} value={item} className="flex h-8 items-center rounded-lg px-2 data-highlighted:bg-border data-selected:font-medium pointer-coarse:h-11">
             {item}
@@ -128,8 +149,9 @@ export function SegmentedControl({ items, label, size = "md", ...props }: Compon
   return (
     <SegmentedBase aria-label={label} className={cn("group relative inline-flex gap-0.5 rounded-lg bg-muted p-0.5", controlSizes[size])} {...props}>
       <SegmentedControlIndicator className="absolute top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) rounded-sm bg-border transition-all duration-200 ease-out not-data-visible:hidden data-[activation-direction=none]:transition-none motion-reduce:transition-none" />
+      {/* The items grow, so a control stretched to a column's width is filled by them. */}
       {items.map((item) => (
-        <SegmentedControlItem key={item} value={item} className="touch-target relative h-full rounded-sm px-3 text-muted-foreground data-checked:bg-border data-checked:text-foreground group-has-data-visible:data-checked:bg-transparent">
+        <SegmentedControlItem key={item} value={item} className="touch-target relative h-full grow rounded-sm px-3 text-muted-foreground data-checked:bg-border data-checked:text-foreground group-has-data-visible:data-checked:bg-transparent">
           {item}
         </SegmentedControlItem>
       ))}
@@ -137,8 +159,13 @@ export function SegmentedControl({ items, label, size = "md", ...props }: Compon
   );
 }
 
-export function SearchField({ label }: { label: string }) {
-  const [value, setValue] = useState("");
+export function SearchField({ label, value: given, onValueChange }: { label: string; value?: string; onValueChange?: (value: string) => void }) {
+  const [own, setOwn] = useState("");
+  const value = given ?? own;
+  const setValue = (next: string) => {
+    setOwn(next);
+    onValueChange?.(next);
+  };
   return (
     <div className="relative w-56">
       <Search aria-hidden className="pointer-events-none absolute inset-y-0 left-2.5 my-auto size-4 text-muted-foreground" />
@@ -152,15 +179,15 @@ export function SearchField({ label }: { label: string }) {
   );
 }
 
-export function CodeInput({ length = 6, invalid }: { length?: number; invalid?: boolean }) {
+export function CodeInput({ length = 6, invalid, ...props }: Omit<ComponentProps<typeof OTPInput>, "children" | "maxLength"> & { length?: number; invalid?: boolean }) {
   return (
-    <OTPInput maxLength={length} aria-label="Verification code" aria-invalid={invalid || undefined}>
+    <OTPInput {...props} maxLength={length} onKeyDown={blurOnEscape} aria-label="Verification code" aria-invalid={invalid || undefined}>
       <OTPInputGroup className="flex gap-2">
         {Array.from({ length }, (_, index) => (
           <OTPInputSlot
             key={index}
             index={index}
-            className={cn("numeric grid h-12 w-11 place-items-center rounded-lg text-xl font-medium data-active:bg-card", invalid ? "bg-tint text-destructive" : "bg-muted")}
+            className={cn("numeric grid h-12 w-11 place-items-center rounded-lg text-xl font-medium data-active:bg-card data-active:outline-2 data-active:outline-offset-2 data-active:outline-accent-blue data-active:outline-solid", invalid ? "bg-tint text-destructive" : "bg-muted")}
           />
         ))}
       </OTPInputGroup>
@@ -169,7 +196,7 @@ export function CodeInput({ length = 6, invalid }: { length?: number; invalid?: 
 }
 
 /** For one short value already on screen. Saves on Enter or blur, Escape cancels, empty restores the default. */
-export function InlineEdit({ defaultValue, label }: { defaultValue: string; label: string }) {
+export function InlineEdit({ defaultValue, label, onValueChange }: { defaultValue: string; label: string; onValueChange?: (value: string) => void }) {
   const [saved, setSaved] = useState(defaultValue);
   const cancelled = useRef(false);
   const id = useId();
@@ -195,6 +222,7 @@ export function InlineEdit({ defaultValue, label }: { defaultValue: string; labe
           cancelled.current = false;
           event.currentTarget.value = next;
           setSaved(next);
+          if (next !== saved) onValueChange?.(next);
         }}
         onKeyDown={(event) => {
           if (event.key === "Escape") cancelled.current = true;

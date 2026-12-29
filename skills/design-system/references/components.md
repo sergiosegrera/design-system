@@ -13,9 +13,18 @@ All are in `assets/components/ui/`.
 | `nav.tsx` | `TabBar`, `Pager`, `Breadcrumbs`, `TopNav`, `FileTree`, `SidebarItem`, `BottomNav` |
 | `overlay.tsx` | `Hint` (tooltip), `ActionMenu`, `ConfirmDialog`, `SideDrawer`, `BottomSheet`, `CommandPalette`, `ColorPicker` |
 | `scroll-area.tsx` | `ScrollArea` with edge fades |
-| `data.tsx` | `Avatar`, `Chip`, `StatusTag`, `Collapsible`, `StatCard`, `DataTable`, `BarChart`, `LineChart`, `Timeline`, `DetailList`, `ActionItem` |
+| `data.tsx` | `Avatar`, `Chip`, `StatusTag`, `Collapsible`, `StatCard`, `Timeline`, `DetailList`, `ActionItem` |
+| `filter-chip.tsx` | `FilterChip`, a filter in use with a remove button |
+| `dnd.tsx` | `SortableList`, `Board` on dnd kit; `SortableItem` and `DropList` to build others |
+| `data-table.tsx` | `DataTable` on TanStack Table (sorting, selection, `search`, `filters` menu with chips; define columns with `columnHelper`) |
+| `chart.tsx` | `Chart` (any Flint chart spec, in the house theme), `ChartCard`, `BarChart`, `LineChart`, `WaterfallChart`, `BumpChart` |
+| `sparkline.tsx` | `Sparkline`, a small inline trend line |
 | `chat.tsx` | `MessageBubble`, `TypingIndicator`, `Composer` |
-| `agent.tsx` | `ToolCall`, `CodeBlock`, `PermissionCard`, `QuestionCard`, `Dropzone` |
+| `agent.tsx` | `ToolCall`, `PermissionCard`, `QuestionCard`, `Dropzone` |
+| `code-block.tsx` | `CodeBlock` on TanStack Highlight (`lang`, `diff`, `lineNumbers`) |
+| `markdown.tsx` | `Markdown` in the house type, on TanStack Markdown |
+| `app-form.tsx` | `useAppForm`, `withForm`: TanStack Form with the house inputs bound |
+| `files.tsx` | `FileCard`, `CardStack` |
 | `meetings.tsx` | `TranscriptLine`, `LevelBars` |
 
-Some of these carry sample shapes (`DataTable` takes tasks, `BottomNav` has five fixed tabs). Change the props to fit the project rather than copying the sample data.
+Some of these carry sample shapes (`BottomNav` has five fixed tabs). Change the props to fit the project rather than copying the sample data.
