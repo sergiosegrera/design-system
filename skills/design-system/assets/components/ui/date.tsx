@@ -19,7 +19,7 @@ export function Calendar({ range }: { range?: boolean }) {
     <CalendarBase
       {...(range ? { mode: "range" as const, defaultValue: ["2026-12-01", "2026-12-28"] as [string, string] } : { defaultValue: "2026-12-28" })}
       today="2026-12-28"
-      className="numeric grid w-64 grid-cols-[28px_1fr_28px] items-center gap-y-2 rounded-xl bg-popover p-3 shadow-float"
+      className="numeric grid w-64 pointer-coarse:w-76 grid-cols-[28px_1fr_28px] items-center gap-y-2 rounded-xl bg-popover p-3 shadow-float"
     >
       <CalendarPrevious className={buttonClass("ghost", "icon-sm")}>
         <ChevronLeft className="size-4" />
@@ -34,7 +34,7 @@ export function Calendar({ range }: { range?: boolean }) {
           {(cell) => (
             <CalendarDay
               value={cell.date}
-              className="size-8 rounded-lg hover:bg-hover data-outside:invisible data-range-middle:rounded-none data-range-middle:bg-border data-range-middle:text-foreground data-selected:not-data-range-middle:bg-foreground data-selected:not-data-range-middle:text-background"
+              className="size-8 pointer-coarse:size-10 rounded-lg hover:bg-hover data-outside:invisible data-range-middle:rounded-none data-range-middle:bg-border data-range-middle:text-foreground data-selected:not-data-range-middle:bg-foreground data-selected:not-data-range-middle:text-background"
             />
           )}
         </CalendarWeeks>

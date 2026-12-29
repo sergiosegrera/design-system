@@ -5,19 +5,19 @@ import { Field as FieldBase, FieldDescription, FieldError, FieldLabel } from "@u
 import { Input as InputBase } from "@ui-sdk/react/input";
 import { OTPInput, OTPInputGroup, OTPInputSlot } from "@ui-sdk/react/otp-input";
 import { Radio, RadioGroup as RadioGroupBase, RadioIndicator } from "@ui-sdk/react/radio";
-import { SegmentedControl as SegmentedBase, SegmentedControlItem } from "@ui-sdk/react/segmented-control";
+import { SegmentedControl as SegmentedBase, SegmentedControlIndicator, SegmentedControlItem } from "@ui-sdk/react/segmented-control";
 import { Select as SelectBase, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ui-sdk/react/select";
 import { Switch as SwitchBase, SwitchThumb } from "@ui-sdk/react/switch";
 import { Textarea as TextareaBase } from "@ui-sdk/react/textarea";
 import { Check, ChevronDown, CircleAlert, Search, X } from "lucide-react";
 import { type ComponentProps, useId, useRef, useState } from "react";
-import { cn, controlSizes, type ControlSize } from "@/lib/cn";
+import { cn, controlSizes, popupMotion, type ControlSize } from "@/lib/cn";
 
 const control =
   "w-full rounded-lg bg-muted px-3 text-foreground placeholder:text-muted-foreground focus-visible:bg-card disabled:opacity-40 aria-invalid:bg-tint data-invalid:bg-tint";
 
 export function Input({ size = "md", className, ...props }: Omit<ComponentProps<typeof InputBase>, "size"> & { size?: ControlSize }) {
-  return <InputBase className={cn(control, controlSizes[size], className as string)} {...props} />;
+  return <InputBase className={cn(control, controlSizes[size], "pointer-coarse:h-11", className as string)} {...props} />;
 }
 
 export function Textarea({ className, ...props }: ComponentProps<typeof TextareaBase>) {
@@ -31,7 +31,7 @@ export function Field({ label, help, error, children }: { label: string; help?: 
       <FieldLabel className="text-sm font-medium">{label}</FieldLabel>
       <div className="relative">
         {children}
-        {error && <CircleAlert aria-hidden className="pointer-events-none absolute top-2 right-3 size-4 text-destructive" />}
+        {error && <CircleAlert aria-hidden className="pointer-events-none absolute inset-y-0 right-3 my-auto size-4 text-destructive" />}
       </div>
       <div className="h-4 text-xs leading-4">
         {error ? (
@@ -48,7 +48,7 @@ export function Field({ label, help, error, children }: { label: string; help?: 
 
 export function Checkbox({ label, ...props }: ComponentProps<typeof CheckboxBase> & { label: React.ReactNode }) {
   return (
-    <label className="inline-flex items-center gap-2">
+    <label className="touch-target relative inline-flex items-center gap-2">
       <CheckboxBase
         className="grid size-4 place-items-center rounded-sm bg-border data-checked:bg-foreground data-checked:text-background data-invalid:bg-tint"
         {...props}
@@ -66,7 +66,7 @@ export function RadioGroup({ options, label, ...props }: ComponentProps<typeof R
   return (
     <RadioGroupBase aria-label={label} className="flex gap-4" {...props}>
       {options.map((option) => (
-        <label key={option} className="inline-flex items-center gap-2">
+        <label key={option} className="touch-target relative inline-flex items-center gap-2">
           <Radio value={option} className="grid size-4 place-items-center rounded-full bg-border data-checked:bg-foreground">
             <RadioIndicator className="size-1.5 rounded-full bg-background" />
           </Radio>
@@ -79,7 +79,7 @@ export function RadioGroup({ options, label, ...props }: ComponentProps<typeof R
 
 export function Switch(props: ComponentProps<typeof SwitchBase>) {
   return (
-    <SwitchBase className="flex h-5 w-8 rounded-full bg-border p-0.5 data-checked:bg-foreground" {...props}>
+    <SwitchBase className="touch-target relative flex h-5 w-8 rounded-full bg-border p-0.5 data-checked:bg-foreground" {...props}>
       <SwitchThumb className="size-4 rounded-full bg-thumb transition-transform data-checked:translate-x-3 data-checked:bg-background" />
     </SwitchBase>
   );
@@ -94,13 +94,13 @@ export function Select({
 }: { items: string[]; label: string; placeholder?: string; defaultValue?: string; size?: ControlSize }) {
   return (
     <SelectBase defaultValue={defaultValue}>
-      <SelectTrigger aria-label={label} className={cn(control, controlSizes[size], "flex items-center justify-between gap-2 text-left")}>
+      <SelectTrigger aria-label={label} className={cn(control, controlSizes[size], "flex items-center justify-between gap-2 text-left data-open:bg-border pointer-coarse:h-11")}>
         <SelectValue placeholder={placeholder} />
         <ChevronDown aria-hidden className="size-4 text-muted-foreground" />
       </SelectTrigger>
-      <SelectContent className="min-w-(--anchor-width) rounded-xl bg-popover p-1 text-foreground shadow-float">
+      <SelectContent className={cn(popupMotion, "min-w-(--anchor-width) rounded-xl bg-popover p-1 text-foreground shadow-float")}>
         {items.map((item) => (
-          <SelectItem key={item} value={item} className="flex h-8 items-center rounded-lg px-2 data-highlighted:bg-border data-selected:font-medium">
+          <SelectItem key={item} value={item} className="flex h-8 items-center rounded-lg px-2 data-highlighted:bg-border data-selected:font-medium pointer-coarse:h-11">
             {item}
           </SelectItem>
         ))}
@@ -111,9 +111,10 @@ export function Select({
 
 export function SegmentedControl({ items, label, size = "md", ...props }: ComponentProps<typeof SegmentedBase> & { items: string[]; label: string; size?: ControlSize }) {
   return (
-    <SegmentedBase aria-label={label} className={cn("inline-flex gap-0.5 rounded-lg bg-muted p-0.5", controlSizes[size])} {...props}>
+    <SegmentedBase aria-label={label} className={cn("group relative inline-flex gap-0.5 rounded-lg bg-muted p-0.5", controlSizes[size])} {...props}>
+      <SegmentedControlIndicator className="absolute top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) rounded-sm bg-border transition-all duration-200 ease-out not-data-visible:hidden data-[activation-direction=none]:transition-none motion-reduce:transition-none" />
       {items.map((item) => (
-        <SegmentedControlItem key={item} value={item} className="h-full rounded-sm px-3 text-muted-foreground data-checked:bg-border data-checked:text-foreground">
+        <SegmentedControlItem key={item} value={item} className="touch-target relative h-full rounded-sm px-3 text-muted-foreground data-checked:bg-border data-checked:text-foreground group-has-data-visible:data-checked:bg-transparent">
           {item}
         </SegmentedControlItem>
       ))}
@@ -125,10 +126,10 @@ export function SearchField({ label }: { label: string }) {
   const [value, setValue] = useState("");
   return (
     <div className="relative w-56">
-      <Search aria-hidden className="pointer-events-none absolute top-2 left-2.5 size-4 text-muted-foreground" />
+      <Search aria-hidden className="pointer-events-none absolute inset-y-0 left-2.5 my-auto size-4 text-muted-foreground" />
       <Input aria-label={label} placeholder={label} value={value} onValueChange={setValue} className="px-8" />
       {value && (
-        <button type="button" aria-label="Clear search" onClick={() => setValue("")} className="absolute top-1.5 right-1.5 grid size-5 place-items-center rounded-sm text-muted-foreground">
+        <button type="button" aria-label="Clear search" onClick={() => setValue("")} className="touch-target absolute inset-y-0 right-1.5 my-auto grid size-5 place-items-center rounded-sm text-muted-foreground">
           <X className="size-3.5" />
         </button>
       )}
@@ -174,7 +175,7 @@ export function InlineEdit({ defaultValue, label }: { defaultValue: string; labe
         if (event.key === "Escape") cancelled.current = true;
         if (event.key === "Enter" || event.key === "Escape") event.currentTarget.blur();
       }}
-      className="h-7 w-40 rounded-lg bg-transparent px-2 font-medium hover:bg-muted focus:bg-card"
+      className="h-7 w-40 rounded-lg bg-transparent px-2 font-medium hover:bg-muted focus:bg-card pointer-coarse:h-11"
     />
   );
 }

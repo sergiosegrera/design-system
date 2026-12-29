@@ -72,6 +72,13 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
       cssVars: await theme(),
       css: {
         "@utility numeric": { "font-variant-numeric": "tabular-nums", "letter-spacing": "0.025em" },
+        "@utility touch-target": {
+          "@media (pointer: coarse)": {
+            "&::after": { content: '""', position: "absolute", inset: "min(0px, calc(50% - 22px))" },
+          },
+        },
+        "@utility sheet-bleed": { "box-shadow": "0 48px 0 var(--sheet), 0 96px 0 var(--sheet), 0 144px 0 var(--sheet), 0 192px 0 var(--sheet), 0 240px 0 var(--sheet), 0 288px 0 var(--sheet), 0 336px 0 var(--sheet), 0 384px 0 var(--sheet), var(--shadow-float)" },
+        "@media (pointer: coarse)": { "[data-hold]": { "user-select": "none", "-webkit-touch-callout": "none" } },
         "@layer base": {
           "html, body": { "overscroll-behavior": "none" },
           "*": { "scrollbar-width": "none" },
@@ -86,6 +93,8 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
             "linear-gradient(to bottom, transparent, #000 min(32px, var(--scroll-area-overflow-y-start, 0px)), #000 calc(100% - min(32px, var(--scroll-area-overflow-y-end, 0px))), transparent)",
         },
         '[data-slot="drawer-backdrop"], [data-slot="dialog-backdrop"]': { background: "var(--overlay)" },
+        '[data-slot="dialog-backdrop"]': { transition: "opacity 150ms ease-out" },
+        '[data-slot="dialog-backdrop"]:is([data-starting-style], [data-ending-style])': { opacity: "0" },
       },
     },
     ...fonts,

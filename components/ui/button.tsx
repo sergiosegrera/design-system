@@ -7,8 +7,8 @@ import { cn } from "@/lib/cn";
 
 export const buttonVariants = {
   primary: "bg-foreground text-background",
-  secondary: "bg-card text-foreground",
-  ghost: "text-foreground hover:bg-hover",
+  secondary: "bg-card text-foreground data-open:bg-border",
+  ghost: "text-foreground hover:bg-hover data-open:bg-hover",
   destructive: "bg-tint text-destructive",
   link: "text-foreground underline underline-offset-4",
   brand: "bg-brand text-on-brand",
@@ -41,7 +41,7 @@ const textSizes = { xs: "h-6 text-xs", sm: "h-7 text-xs", md: "h-8 text-sm", lg:
 const spacing = ({ even, edge, shortcut }: { even?: boolean; edge?: boolean; shortcut?: string }) =>
   edge ? "w-36 justify-between gap-2 px-3" : shortcut ? "justify-center gap-2 pl-3 pr-2" : even ? "justify-center gap-2 px-3" : "justify-center gap-1 pl-2 pr-3";
 
-const base = "relative inline-flex shrink-0 items-center rounded-lg font-medium disabled:opacity-40 aria-disabled:opacity-40 data-pending:opacity-100";
+const base = "touch-target relative inline-flex shrink-0 items-center rounded-lg font-medium disabled:opacity-40 aria-disabled:opacity-40 data-pending:opacity-100";
 
 export const buttonClass = (variant: keyof typeof buttonVariants = "primary", size: keyof typeof buttonSizes = "md") =>
   cn(base, "justify-center gap-1.5", buttonVariants[variant], buttonSizes[size]);

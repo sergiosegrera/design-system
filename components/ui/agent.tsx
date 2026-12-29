@@ -27,7 +27,7 @@ export function CodeBlock({ file, code, className }: { file: string; code: strin
     <figure className={cn("w-full max-w-120 rounded-lg bg-muted p-3", className)}>
       <figcaption className="flex items-center justify-between text-xs text-muted-foreground">
         {file}
-        <button type="button" onClick={() => navigator.clipboard.writeText(code).then(() => setCopied(true))} className="-my-1 flex h-6 items-center gap-1">
+        <button type="button" onClick={() => navigator.clipboard.writeText(code).then(() => setCopied(true))} className="touch-target relative -my-1 flex h-6 items-center gap-1">
           <Copy aria-hidden className="size-3" />
           {copied ? "Copied" : "Copy"}
         </button>
@@ -73,7 +73,7 @@ export function QuestionCard({ question, options }: { question: string; options:
       <p aria-hidden className="mb-3 px-1 font-medium">{question}</p>
       <div className="flex flex-col gap-0.5">
         {options.map((option, index) => (
-          <label key={option} className="flex h-8 cursor-pointer items-center gap-2 rounded-lg bg-sheet px-2 has-focus-visible:outline-2">
+          <label key={option} className="flex h-8 cursor-pointer items-center gap-2 rounded-lg bg-sheet px-2 has-focus-visible:outline-2 pointer-coarse:h-11">
             <input type="radio" name={question} checked={picked === index} onChange={() => setPicked(index)} className="sr-only" />
             <span className={cn("numeric grid size-5 place-items-center rounded-sm text-xs", picked === index ? "bg-foreground text-background" : "bg-card text-muted-foreground")}>{index + 1}</span>
             {option}

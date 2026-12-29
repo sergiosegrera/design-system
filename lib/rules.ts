@@ -24,6 +24,16 @@ export const rules = {
     ["No borders", "Separate with fill and space."],
     ["Only floating layers have a shadow", "Menus, dialogs and toasts get one light shadow. Cards, rows and tables stay flat."],
   ],
+  Touch: [["Tap targets are 44px", "On touch screens, small controls take taps across at least 44px without looking bigger (touch-target). Stacked rows and grids grow instead, so their targets don't overlap."]],
+  Sheets: [["A bottom sheet never shows its end", "It sits flush with the bottom edge, rounds only its top corners and carries on below, even when dragged up."]],
+  Tooltips: [["Hold to read on touch", "Hovering shows a tip with a mouse. On a touch screen, holding the control shows it without pressing."]],
+  States: [["An open control stays selected", "A select, menu or popover trigger keeps a selected fill for as long as what it opened is showing."]],
+  Motion: [
+    ["Motion shows where something came from", "Popups grow from their trigger, toasts rise from the edge, and a selection slides to the new choice. Nothing moves just for decoration."],
+    ["Short and eased out", "150ms for popups, 200ms for things that move or resize, 300ms for toasts."],
+    ["CSS only", "Transition from ui-sdk's data-starting-style and data-ending-style. No animation library."],
+    ["Respect reduced motion", "Turn movement off when the person asks for less of it."],
+  ],
   Editing: [
     ["Edit in place", "One short value already on screen, easy to undo, that saves by itself."],
     ["Use an input field", "Creating something new, filling several values, needing a label or help text, or when a mistake is costly."],
