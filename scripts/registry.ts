@@ -12,6 +12,7 @@ type Item = {
   registryDependencies?: string[];
   files?: { path: string; type: string; target?: string }[];
   cssVars?: Record<string, Record<string, string>>;
+  font?: { family: string; provider: "google"; import: string; variable: string; subsets: string[]; weight?: string[]; selector?: string; dependency: string };
   css?: Record<string, unknown>;
 };
 
@@ -29,6 +30,14 @@ const descriptions: Record<string, string> = {
   overlay: "Tooltip, menu, dialog, side drawer, bottom sheet, command palette, color picker.",
   "scroll-area": "Scroll area with edge fades and no native scrollbar.",
 };
+
+// Installed with the theme: next/font in Next.js, Fontsource elsewhere.
+// Without a selector, shadcn applies each font to <html> and the last one wins.
+const fonts: Item[] = [
+  { name: "font-inter", type: "registry:font", title: "Inter", description: "The interface font.", font: { family: "'Inter Variable', system-ui, sans-serif", provider: "google", import: "Inter", variable: "--font-sans", subsets: ["latin"], dependency: "@fontsource-variable/inter" } },
+  { name: "font-newsreader", type: "registry:font", title: "Newsreader", description: "The heading font.", font: { family: "'Newsreader Variable', Georgia, serif", provider: "google", import: "Newsreader", variable: "--font-serif", selector: "[data-font=serif]", subsets: ["latin"], dependency: "@fontsource-variable/newsreader" } },
+  { name: "font-fragment-mono", type: "registry:font", title: "Fragment Mono", description: "The code font.", font: { family: "'Fragment Mono', ui-monospace, monospace", provider: "google", import: "Fragment_Mono", variable: "--font-mono", selector: "code, kbd, pre, samp", subsets: ["latin"], weight: ["400"], dependency: "@fontsource/fragment-mono" } },
+];
 
 export async function theme() {
   const tokens = await Bun.file("app/tokens.css").text();
@@ -57,7 +66,8 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
       name: "theme",
       type: "registry:theme",
       title: "Theme",
-      description: "Colors for light and dark, corner sizes, the floating shadow and the base styles.",
+      description: "Colors for light and dark, fonts, corner sizes, the floating shadow and the base styles.",
+      registryDependencies: fonts.map((font) => address(font.name)),
       dependencies: ["tailwindcss"],
       cssVars: await theme(),
       css: {
@@ -78,6 +88,7 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
         '[data-slot="drawer-backdrop"], [data-slot="dialog-backdrop"]': { background: "var(--overlay)" },
       },
     },
+    ...fonts,
     { name: "cn", type: "registry:lib", title: "cn", description: "Joins class names.", files: [{ path: "lib/cn.ts", type: "registry:lib" }] },
   ];
 

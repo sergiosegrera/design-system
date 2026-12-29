@@ -7,7 +7,12 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "Theme",
-      "description": "Colors for light and dark, corner sizes, the floating shadow and the base styles.",
+      "description": "Colors for light and dark, fonts, corner sizes, the floating shadow and the base styles.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/font-inter",
+        "sergiosegrera/design-system/font-newsreader",
+        "sergiosegrera/design-system/font-fragment-mono"
+      ],
       "dependencies": [
         "tailwindcss"
       ],
@@ -67,14 +72,14 @@
           "thumb": "#ffffff",
           "popover": "#f4f4f5",
           "sheet": "#ffffff",
-          "accent-red": "#e45649",
-          "accent-orange": "#c18401",
-          "accent-yellow": "#986801",
+          "accent-red": "#e82c2c",
+          "accent-orange": "#ee6c00",
+          "accent-yellow": "#d4a106",
           "accent-green": "#50a14f",
           "accent-cyan": "#0184bc",
           "accent-blue": "#4078f2",
           "accent-purple": "#a626a4",
-          "tint-orange": "#c184011f",
+          "tint-orange": "#ee6c001f",
           "tint-blue": "#4078f21f",
           "tint-green": "#50a14f1f",
           "tint-purple": "#a626a41f",
@@ -99,13 +104,13 @@
           "popover": "#1c1c1c",
           "sheet": "#1c1c1c",
           "accent-red": "#e55561",
-          "accent-orange": "#cc9057",
+          "accent-orange": "#ee6c00",
           "accent-yellow": "#e2b86b",
           "accent-green": "#8ebd6b",
           "accent-cyan": "#48b0bd",
           "accent-blue": "#4fa6ed",
           "accent-purple": "#bf68d9",
-          "tint-orange": "#cc90572e",
+          "tint-orange": "#ee6c002e",
           "tint-blue": "#4fa6ed2e",
           "tint-green": "#8ebd6b2e",
           "tint-purple": "#bf68d92e",
@@ -143,6 +148,59 @@
         "[data-slot=\"drawer-backdrop\"], [data-slot=\"dialog-backdrop\"]": {
           "background": "var(--overlay)"
         }
+      }
+    },
+    {
+      "name": "font-inter",
+      "type": "registry:font",
+      "title": "Inter",
+      "description": "The interface font.",
+      "font": {
+        "family": "'Inter Variable', system-ui, sans-serif",
+        "provider": "google",
+        "import": "Inter",
+        "variable": "--font-sans",
+        "subsets": [
+          "latin"
+        ],
+        "dependency": "@fontsource-variable/inter"
+      }
+    },
+    {
+      "name": "font-newsreader",
+      "type": "registry:font",
+      "title": "Newsreader",
+      "description": "The heading font.",
+      "font": {
+        "family": "'Newsreader Variable', Georgia, serif",
+        "provider": "google",
+        "import": "Newsreader",
+        "variable": "--font-serif",
+        "selector": "[data-font=serif]",
+        "subsets": [
+          "latin"
+        ],
+        "dependency": "@fontsource-variable/newsreader"
+      }
+    },
+    {
+      "name": "font-fragment-mono",
+      "type": "registry:font",
+      "title": "Fragment Mono",
+      "description": "The code font.",
+      "font": {
+        "family": "'Fragment Mono', ui-monospace, monospace",
+        "provider": "google",
+        "import": "Fragment_Mono",
+        "variable": "--font-mono",
+        "selector": "code, kbd, pre, samp",
+        "subsets": [
+          "latin"
+        ],
+        "weight": [
+          "400"
+        ],
+        "dependency": "@fontsource/fragment-mono"
       }
     },
     {
@@ -451,6 +509,9 @@
       "description": "The theme and every component.",
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/font-inter",
+        "sergiosegrera/design-system/font-newsreader",
+        "sergiosegrera/design-system/font-fragment-mono",
         "sergiosegrera/design-system/cn",
         "sergiosegrera/design-system/agent",
         "sergiosegrera/design-system/book",

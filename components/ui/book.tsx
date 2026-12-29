@@ -8,9 +8,9 @@ export const bookColors = {
   purple: "#a626a4",
   cyan: "#0184bc",
   green: "#50a14f",
-  yellow: "#986801",
-  orange: "#c18401",
-  red: "#e45649",
+  yellow: "#d4a106",
+  orange: "#ee6c00",
+  red: "#e82c2c",
 };
 
 const binding =

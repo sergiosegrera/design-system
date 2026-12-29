@@ -18,14 +18,14 @@
   --thumb: light-dark(#ffffff, #8a8a8a);
   --popover: light-dark(#f4f4f5, #1c1c1c);
   --sheet: light-dark(#ffffff, #1c1c1c);
-  --accent-red: light-dark(#e45649, #e55561);
-  --accent-orange: light-dark(#c18401, #cc9057);
-  --accent-yellow: light-dark(#986801, #e2b86b);
+  --accent-red: light-dark(#e82c2c, #e55561);
+  --accent-orange: light-dark(#ee6c00, #ee6c00);
+  --accent-yellow: light-dark(#d4a106, #e2b86b);
   --accent-green: light-dark(#50a14f, #8ebd6b);
   --accent-cyan: light-dark(#0184bc, #48b0bd);
   --accent-blue: light-dark(#4078f2, #4fa6ed);
   --accent-purple: light-dark(#a626a4, #bf68d9);
-  --tint-orange: light-dark(#c184011f, #cc90572e);
+  --tint-orange: light-dark(#ee6c001f, #ee6c002e);
   --tint-blue: light-dark(#4078f21f, #4fa6ed2e);
   --tint-green: light-dark(#50a14f1f, #8ebd6b2e);
   --tint-purple: light-dark(#a626a41f, #bf68d92e);
