@@ -34,7 +34,7 @@ function ConsentDemo() {
   }
   return (
     <CookieConsent onAnswer={setAnswer} className="w-full max-w-96">
-      Can we count your visit? It helps us see which pages get used.
+      We use cookies to see which pages get used. Is that okay?
     </CookieConsent>
   );
 }
