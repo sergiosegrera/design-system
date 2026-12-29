@@ -2,7 +2,8 @@
 
 import { Analytics } from "@vercel/analytics/next";
 import Link from "next/link";
-import { Volume2, VolumeX } from "lucide-react";
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@ui-sdk/react/menu";
+import { Check, ChevronDown, Volume2, VolumeX } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -15,8 +16,16 @@ import { play, setSound, Sounds, useSound } from "@/components/ui/sound";
 import { groups, ordered } from "@/lib/catalog";
 import { github, screens } from "@/lib/sections";
 import { SiteSearch } from "./search";
-import { cn } from "@/lib/cn";
+import { cn, popupMotion } from "@/lib/cn";
 import { Logo } from "./logo";
+
+const sections = [
+  { name: "overview", href: "/", title: "Overview" },
+  { name: "docs", href: "/docs", title: "Docs" },
+  { name: "components", href: "/components", title: "Components" },
+  { name: "screens", href: "/screens", title: "Screens" },
+  { name: "illustrations", href: "/illustrations", title: "Illustrations" },
+];
 
 function applyTheme(theme: string | null) {
   if (theme) document.documentElement.dataset.theme = theme;
@@ -42,7 +51,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   // A full screen has no site around it.
   if (path.startsWith("/view/")) return <><Sounds />{children}</>;
 
-  const area = path.startsWith("/components") ? "components" : path.startsWith("/screens") ? "screens" : path.startsWith("/docs") ? "docs" : "overview";
+  const area = path.startsWith("/components") ? "components" : path.startsWith("/screens") ? "screens" : path.startsWith("/docs") ? "docs" : path === "/illustrations" ? "illustrations" : path === "/" ? "overview" : undefined;
   const items =
     area === "components" ? ordered.map((item) => ({ href: `/components/${item.slug}`, title: item.title }))
     : area === "screens" ? screens.map((screen) => ({ href: `/screens/${screen.name}`, title: screen.title }))
@@ -60,13 +69,28 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <Link href="/" aria-label="Overview" className="shrink-0 px-1 md:mr-4 md:px-2">
           <Logo className="h-8 w-auto" />
         </Link>
-        <nav aria-label="Main" className="flex gap-0.5">
-          {([["overview", "/", "Overview"], ["docs", "/docs", "Docs"], ["components", "/components", "Components"], ["screens", "/screens", "Screens"]] as const).map(([name, href, title]) => (
-            <Link key={name} href={href} aria-current={area === name ? "page" : undefined} className={cn(link, name === "overview" && "max-md:hidden")}>
+        <nav aria-label="Main" className="flex gap-0.5 max-lg:hidden">
+          {sections.map(({ name, href, title }) => (
+            <Link key={name} href={href} aria-current={area === name ? "page" : undefined} className={link}>
               {title}
             </Link>
           ))}
         </nav>
+        {/* Narrow windows have no room for tabs, so one menu names where you are and holds the rest. */}
+        <Menu>
+          <MenuTrigger className="touch-target relative flex h-8 items-center gap-1 rounded-lg px-2 font-medium hover:bg-hover data-open:bg-muted lg:hidden">
+            {sections.find((item) => item.name === area)?.title ?? "Menu"}
+            <ChevronDown aria-hidden className="size-4 text-muted-foreground" />
+          </MenuTrigger>
+          <MenuContent className={cn(popupMotion, "w-44 rounded-xl bg-popover p-1 text-foreground shadow-float")}>
+            {sections.map(({ name, href, title }) => (
+              <MenuItem key={name} value={name} render={<Link href={href} />} className="flex h-8 items-center justify-between rounded-lg px-2 data-highlighted:bg-border pointer-coarse:h-11">
+                {title}
+                {area === name && <Check aria-hidden className="size-4" />}
+              </MenuItem>
+            ))}
+          </MenuContent>
+        </Menu>
         <div className="ml-auto pl-2">
           <SiteSearch />
         </div>

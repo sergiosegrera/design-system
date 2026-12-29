@@ -8,7 +8,8 @@ description: Sergio's UI design system - flat, borderless, monochrome with One L
 ## Before you write UI
 
 1. Read [references/rules.md](references/rules.md). The rules decide layout questions that the components alone don't.
-2. Reuse a component from `assets/components/ui/` before writing one. [references/components.md](references/components.md) lists them.
+2. For illustrations, use the `illustrations` skill: `npx skills add sergiosegrera/design-system --skill illustrations`.
+3. Reuse a component from `assets/components/ui/` before writing one. [references/components.md](references/components.md) lists them.
 
 ## The look in five lines
 

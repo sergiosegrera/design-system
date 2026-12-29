@@ -5,12 +5,14 @@ Flat, borderless, monochrome, with One Light and One Dark accents.
 - `design-system.fig`: the design, made in [OpenPencil](https://openpencil.dev).
 - `app/`, `components/`: the website, in Next.js and Tailwind on [ui-sdk](https://ui-sdk.dev). `components/ui/` is the part meant for reuse.
 - `skills/design-system/`: an agent skill with the rules, tokens and components.
+- `skills/illustrations/`: an agent skill with the drawing style, its prompt and the full-size drawings.
 
 ```sh
 bun install
 bun run dev      # http://127.0.0.1:3000
 bun run check    # types, tests, build
 bun run skill    # refresh the skill after changing components, tokens or rules
+bun run illustrations  # remake the served drawings after changing the full-size ones
 ```
 
 To install the skill in another project or agent:

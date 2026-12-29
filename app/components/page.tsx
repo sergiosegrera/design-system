@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Illustration } from "@/components/ui/feedback";
 import { catalog } from "@/lib/catalog";
 
 export const metadata: Metadata = {
@@ -11,7 +12,10 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="flex max-w-200 flex-col gap-6">
-      <h1 className="font-serif text-3xl leading-9">Components</h1>
+      <div className="flex items-end justify-between gap-4">
+        <h1 className="font-serif text-3xl leading-9">Components</h1>
+        <Illustration src="/illustrations/shapes.png" size="sm" />
+      </div>
       <ul className="grid gap-x-4 sm:grid-cols-3">
         {catalog.map((item) => (
           <li key={item.slug}>

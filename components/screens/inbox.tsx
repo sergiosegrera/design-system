@@ -98,7 +98,7 @@ export function InboxScreen() {
                 </span>
               </button>
             ))}
-            {!shown.length && <Empty title="Nothing here" detail="Messages you move here show up in this list." />}
+            {!shown.length && <Empty art="/illustrations/folders.png" title="Nothing here" detail="Messages you move here show up in this list." />}
           </ScrollArea>
         </section>
         <main className="flex min-h-0 min-w-0 flex-1 flex-col p-2">
@@ -151,7 +151,7 @@ export function InboxScreen() {
               </form>
             </>
           ) : (
-            <Empty title="No message open" detail="Pick one from the list to read it." />
+            <Empty art="/illustrations/envelopes.png" title="No message open" detail="Pick one from the list to read it." />
           )}
         </main>
       </div>

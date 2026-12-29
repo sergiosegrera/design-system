@@ -35,6 +35,7 @@ ${list(items.map((item) => `- [${item.name}](${site}/r/${item.name}.json): ${ite
 
 - [Overview](${site}/): the components and screens at a glance
 - [Foundations](${site}/docs): tokens and rules
+- [Illustrations](${site}/illustrations): line drawings and the image prompt that makes them
 ${list(catalog.map((item) => `- [${item.title}](${site}/components/${item.slug}): ${item.about}`))}
 ${list(screens.map((screen) => `- [${screen.title} screen](${site}/screens/${screen.name}): a full sample screen`))}
 

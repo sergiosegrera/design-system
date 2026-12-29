@@ -9,6 +9,7 @@ import { Calendar } from "@/components/ui/date";
 import { ActionItem, Chip, StatCard, StatusTag } from "@/components/ui/data";
 import { Footer } from "@/components/ui/footer";
 import { SegmentedControl, Switch } from "@/components/ui/form";
+import { Illustration } from "@/components/ui/feedback";
 import { LinkArrow } from "@/components/ui/link-arrow";
 import { play, setSound, useSound } from "@/components/ui/sound";
 import { catalog, type Slug } from "@/lib/catalog";
@@ -56,6 +57,7 @@ export function Overview() {
     <div className="flex flex-col">
       {/* Stops short of the window, so the first components peek in and invite a scroll. */}
       <header className="hero-height flex flex-col items-center justify-center gap-4 text-center">
+        <Illustration src="/illustrations/hands.png" />
         <h1 className="max-w-160 font-serif text-3xl leading-9 text-balance">A flat, monochrome design system for apps people work in all day</h1>
         <p className="max-w-140 text-muted-foreground text-balance">
           {catalog.length} components in React and Tailwind, with charts, chat and agent pieces, optional sounds and trackpad gestures. Copy them into your project with shadcn.

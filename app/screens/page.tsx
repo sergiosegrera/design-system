@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Illustration } from "@/components/ui/feedback";
 import { screens } from "@/lib/sections";
 
 export const metadata: Metadata = {
@@ -11,7 +12,10 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="flex max-w-200 flex-col gap-6">
-      <h1 className="font-serif text-3xl leading-9">Screens</h1>
+      <div className="flex items-end justify-between gap-4">
+        <h1 className="font-serif text-3xl leading-9">Screens</h1>
+        <Illustration src="/illustrations/screens.png" size="sm" />
+      </div>
       <ul className="grid gap-2 sm:grid-cols-2">
         {screens.map((screen) => (
           <li key={screen.name}>
