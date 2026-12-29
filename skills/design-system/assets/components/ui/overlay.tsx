@@ -146,8 +146,8 @@ export function ColorPicker() {
             </button>
           ))}
         </div>
-        <Button variant="ghost" className="mt-2 w-full" onClick={() => setColor(null)}>
-          <Ban className="size-4" /> Reset color
+        <Button variant="ghost" className="mt-2 w-full" icon={<Ban aria-hidden className="size-4" />} onClick={() => setColor(null)}>
+          Reset color
         </Button>
       </PopoverContent>
     </Popover>

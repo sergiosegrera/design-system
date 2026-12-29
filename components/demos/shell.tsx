@@ -43,7 +43,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <div className="flex h-dvh flex-col">
       <header className="flex h-14 shrink-0 items-center gap-1 px-2 md:px-4">
         <Link href="/" className="mr-4 hidden px-2 font-serif text-xl whitespace-nowrap md:block">
-          Design system
+          a5o
         </Link>
         <nav aria-label="Main" className="flex gap-0.5">
           {([["docs", "/", "Docs"], ["components", "/components", "Components"], ["screens", "/screens", "Screens"]] as const).map(([name, href, title]) => (

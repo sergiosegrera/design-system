@@ -59,8 +59,8 @@ export function DashboardScreen() {
         <ScrollArea label="Dashboard" className="flex-1" contentClassName="p-8">
         <div className="flex items-center justify-between">
           <h1 className="font-serif text-3xl leading-9">Dashboard</h1>
-          <Button variant="brand">
-            <Plus className="size-4" /> Connect account
+          <Button variant="brand" icon={<Plus aria-hidden className="size-4" />}>
+            Connect account
           </Button>
         </div>
         <div className="mt-6 grid grid-cols-3 gap-4">

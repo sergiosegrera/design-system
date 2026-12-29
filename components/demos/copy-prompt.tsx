@@ -11,6 +11,7 @@ export function CopyPrompt({ prompt, label = "Copy prompt" }: { prompt: string; 
     <Button
       variant="secondary"
       className="min-w-36 shrink-0"
+      icon={<Icon aria-hidden className="size-4" />}
       onClick={() => {
         navigator.clipboard.writeText(prompt).then(() => {
           setCopied(true);
@@ -18,7 +19,6 @@ export function CopyPrompt({ prompt, label = "Copy prompt" }: { prompt: string; 
         });
       }}
     >
-      <Icon aria-hidden className="size-4" />
       <span role="status">{copied ? "Copied" : label}</span>
     </Button>
   );

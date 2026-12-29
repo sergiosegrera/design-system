@@ -71,8 +71,8 @@ export function SessionsScreen() {
       <main className="flex min-w-0 flex-1 flex-col gap-3 p-4">
         <div className="flex items-center gap-2">
           <h1 className="flex-1 text-xl font-semibold">Sessions</h1>
-          <Button variant="secondary">
-            <Calendar className="size-4" /> 30d
+          <Button variant="secondary" icon={<Calendar aria-hidden className="size-4" />}>
+            30d
           </Button>
           <Button variant="secondary" size="icon" aria-label="Columns">
             <SlidersHorizontal className="size-4" />
