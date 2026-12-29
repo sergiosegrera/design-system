@@ -5,7 +5,7 @@ export const catalog = [
   { slug: "bottom-navigation", title: "Bottom navigation", file: "nav", use: "BottomNav", about: "The floating bar on phone screens." },
   { slug: "bottom-sheet", title: "Bottom sheet", file: "overlay", use: "BottomSheet", about: "A sheet that rises from the bottom of a phone screen." },
   { slug: "breadcrumbs", title: "Breadcrumbs", file: "nav", use: "Breadcrumbs", about: "Where you are, as a path." },
-  { slug: "button", title: "Button", file: "button", use: "Button", about: "Variants, sizes, disabled and loading. A loading button keeps its width." },
+  { slug: "button", title: "Button", file: "button", use: "Button", about: "Variants, sizes, icons, disabled and loading. A loading button keeps its width." },
   { slug: "calendar", title: "Calendar", file: "date", use: "Calendar", about: "Pick a day or a range." },
   { slug: "charts", title: "Charts", file: "data", use: "BarChart, LineChart", about: "Flat bar and line charts without gridlines." },
   { slug: "checkbox", title: "Checkbox", file: "form", use: "Checkbox", about: "A labelled yes or no." },

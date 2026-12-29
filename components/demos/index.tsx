@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, ChartColumn, Code, Coins, House, Link2, MessageSquare, Plus, Route, Settings, Timer } from "lucide-react";
+import { Activity, ChartColumn, Code, Coins, Download, Search, House, Link2, MessageSquare, Plus, Route, Settings, Timer } from "lucide-react";
 import { useState } from "react";
 import { CodeBlock, Dropzone, PermissionCard, QuestionCard, ToolCall } from "@/components/ui/agent";
 import { Book } from "@/components/ui/book";
@@ -149,6 +149,12 @@ export const demos: Record<Slug, () => React.ReactNode> = {
           {(Object.keys(buttonVariants) as (keyof typeof buttonVariants)[]).map((variant) => <Button key={variant} variant={variant} size={size}>{variant}</Button>)}
         </Row>
       ))}
+      <Row>
+        <Button icon={<Plus aria-hidden className="size-4" />} even>New chat</Button>
+        <Button variant="secondary" icon={<Plus aria-hidden className="size-4" />}>New chat</Button>
+        <Button variant="secondary" icon={<Download aria-hidden className="size-4" />} edge>Export</Button>
+        <Button variant="secondary" icon={<Search aria-hidden className="size-4" />} shortcut="⌘K">Search</Button>
+      </Row>
       <Row>
         <Button disabled>Disabled</Button>
         <Button loading>Loading</Button>
