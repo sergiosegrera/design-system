@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { catalog } from "@/lib/catalog";
+import { cn, popupMotion } from "@/lib/cn";
 import { screens } from "@/lib/sections";
 
 const groups = [
@@ -41,7 +42,7 @@ export function SiteSearch() {
         <DialogShortcut className="hidden rounded-sm bg-card px-1 font-sans text-xs leading-5 sm:block" />
       </DialogTrigger>
       <DialogBackdrop />
-      <DialogContent onKeyDownCapture={tabMovesHighlight} className="fixed inset-x-0 top-[12dvh] z-50 mx-auto h-fit w-120 max-w-[calc(100vw-32px)] rounded-xl bg-popover p-1 text-foreground shadow-float">
+      <DialogContent onKeyDownCapture={tabMovesHighlight} className={cn(popupMotion, "fixed inset-x-0 top-[12dvh] z-50 mx-auto h-fit w-120 max-w-[calc(100vw-32px)] rounded-xl bg-popover p-1 text-foreground shadow-float")}>
         <DialogTitle className="sr-only">Search components and screens</DialogTitle>
         <Command
           onAction={(href) => {

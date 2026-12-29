@@ -2,7 +2,7 @@
 
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, NavigationMenuViewport } from "@ui-sdk/react/navigation-menu";
 import { Pagination, PaginationEllipsis, PaginationItem, PaginationLink, PaginationList, PaginationNext, PaginationPrevious } from "@ui-sdk/react/pagination";
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import { Tree, TreeGroup, TreeItem, TreeItemIndicator, TreeItemLabel } from "@ui-sdk/react/tree";
 import { ChevronDown, ChevronLeft, ChevronRight, Ellipsis, FileText, Folder, LayoutDashboard, MessageCircle, ReceiptText, Wallet } from "lucide-react";
 import { Fragment, useState } from "react";
@@ -11,9 +11,10 @@ import { cn, controlSizes, type ControlSize } from "@/lib/cn";
 export function TabBar({ tabs, label, size = "md" }: { tabs: { value: string; content: React.ReactNode }[]; label: string; size?: ControlSize }) {
   return (
     <Tabs defaultValue={tabs[0]?.value}>
-      <TabsList aria-label={label} className="flex gap-1">
+      <TabsList aria-label={label} className="group relative flex gap-1">
+        <TabsIndicator className="absolute top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-lg bg-card transition-all duration-200 ease-out not-data-visible:hidden data-[activation-direction=none]:transition-none motion-reduce:transition-none" />
         {tabs.map((tab) => (
-          <TabsTab key={tab.value} value={tab.value} className={cn(controlSizes[size], "rounded-lg px-3 text-muted-foreground data-selected:bg-card data-selected:text-foreground")}>
+          <TabsTab key={tab.value} value={tab.value} className={cn(controlSizes[size], "relative rounded-lg px-3 text-muted-foreground data-selected:bg-card data-selected:text-foreground group-has-data-visible:data-selected:bg-transparent")}>
             {tab.value}
           </TabsTab>
         ))}
@@ -76,6 +77,13 @@ export function Breadcrumbs({ path }: { path: string[] }) {
   );
 }
 
+// One panel resizes between menus while their contents slide past each other.
+const slide = cn(
+  "absolute top-0 left-0 w-70 p-1 transition-all duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-reduce:transition-none",
+  "data-[motion=from-end]:data-starting-style:translate-x-12 data-[motion=to-end]:data-ending-style:translate-x-12",
+  "data-[motion=from-start]:data-starting-style:-translate-x-12 data-[motion=to-start]:data-ending-style:-translate-x-12",
+);
+
 export function TopNav({ items }: { items: { label: string; links: { title: string; detail: string }[] }[] }) {
   return (
     <NavigationMenu aria-label="Main">
@@ -84,9 +92,9 @@ export function TopNav({ items }: { items: { label: string; links: { title: stri
           <NavigationMenuItem key={item.label} value={item.label}>
             <NavigationMenuTrigger className="group flex h-8 items-center gap-1 rounded-lg px-3 font-medium text-muted-foreground data-popup-open:bg-card data-popup-open:text-foreground">
               {item.label}
-              <ChevronDown aria-hidden className="size-3.5 group-data-popup-open:rotate-180" />
+              <ChevronDown aria-hidden className="size-3.5 transition-transform group-data-popup-open:rotate-180 motion-reduce:transition-none" />
             </NavigationMenuTrigger>
-            <NavigationMenuContent className="w-70 p-1">
+            <NavigationMenuContent className={slide}>
               {item.links.map((link) => (
                 <NavigationMenuLink key={link.title} href="#" className="block rounded-lg px-3 py-2 hover:bg-border focus:bg-border">
                   <span className="block font-medium">{link.title}</span>
@@ -97,7 +105,7 @@ export function TopNav({ items }: { items: { label: string; links: { title: stri
           </NavigationMenuItem>
         ))}
       </NavigationMenuList>
-      <NavigationMenuViewport className="rounded-xl bg-popover shadow-float" />
+      <NavigationMenuViewport className="h-(--viewport-height) w-(--viewport-width) origin-(--transform-origin) overflow-hidden rounded-xl bg-popover shadow-float transition-all duration-200 ease-out data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0 motion-reduce:transition-none" />
     </NavigationMenu>
   );
 }
@@ -114,7 +122,7 @@ export function FileTree({ nodes, label }: { nodes: Node[]; label: string }) {
           <TreeItemLabel className="group flex h-8 items-center gap-2 rounded-lg px-2 text-muted-foreground hover:bg-muted data-selected:bg-card data-selected:text-foreground">
             {node.children ? (
               <TreeItemIndicator>
-                <ChevronRight className="size-3.5 group-data-expanded:rotate-90" />
+                <ChevronRight className="size-3.5 transition-transform group-data-expanded:rotate-90 motion-reduce:transition-none" />
               </TreeItemIndicator>
             ) : (
               <span className="size-3.5" />

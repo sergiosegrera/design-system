@@ -86,6 +86,8 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
             "linear-gradient(to bottom, transparent, #000 min(32px, var(--scroll-area-overflow-y-start, 0px)), #000 calc(100% - min(32px, var(--scroll-area-overflow-y-end, 0px))), transparent)",
         },
         '[data-slot="drawer-backdrop"], [data-slot="dialog-backdrop"]': { background: "var(--overlay)" },
+        '[data-slot="dialog-backdrop"]': { transition: "opacity 150ms ease-out" },
+        '[data-slot="dialog-backdrop"]:is([data-starting-style], [data-ending-style])': { opacity: "0" },
       },
     },
     ...fonts,

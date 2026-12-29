@@ -49,9 +49,12 @@ export function Collapsible({ summary, children }: { summary: string; children: 
     <CollapsibleBase>
       <CollapsibleTrigger className="group -my-1 flex h-6 items-center gap-1 text-xs text-muted-foreground">
         {summary}
-        <ChevronDown aria-hidden className="size-3 group-data-panel-open:rotate-180" />
+        <ChevronDown aria-hidden className="size-3 transition-transform group-data-panel-open:rotate-180 motion-reduce:transition-none" />
       </CollapsibleTrigger>
-      <CollapsiblePanel className="pt-1 pl-2 text-xs text-muted-foreground">{children}</CollapsiblePanel>
+      <CollapsiblePanel className="h-(--collapsible-panel-height) overflow-hidden text-xs text-muted-foreground transition-all duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none">
+        {/* Padding sits inside, so the panel can close to nothing. */}
+        <div className="pt-1 pl-2">{children}</div>
+      </CollapsiblePanel>
     </CollapsibleBase>
   );
 }

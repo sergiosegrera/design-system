@@ -5,13 +5,13 @@ import { Field as FieldBase, FieldDescription, FieldError, FieldLabel } from "@u
 import { Input as InputBase } from "@ui-sdk/react/input";
 import { OTPInput, OTPInputGroup, OTPInputSlot } from "@ui-sdk/react/otp-input";
 import { Radio, RadioGroup as RadioGroupBase, RadioIndicator } from "@ui-sdk/react/radio";
-import { SegmentedControl as SegmentedBase, SegmentedControlItem } from "@ui-sdk/react/segmented-control";
+import { SegmentedControl as SegmentedBase, SegmentedControlIndicator, SegmentedControlItem } from "@ui-sdk/react/segmented-control";
 import { Select as SelectBase, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ui-sdk/react/select";
 import { Switch as SwitchBase, SwitchThumb } from "@ui-sdk/react/switch";
 import { Textarea as TextareaBase } from "@ui-sdk/react/textarea";
 import { Check, ChevronDown, CircleAlert, Search, X } from "lucide-react";
 import { type ComponentProps, useId, useRef, useState } from "react";
-import { cn, controlSizes, type ControlSize } from "@/lib/cn";
+import { cn, controlSizes, popupMotion, type ControlSize } from "@/lib/cn";
 
 const control =
   "w-full rounded-lg bg-muted px-3 text-foreground placeholder:text-muted-foreground focus-visible:bg-card disabled:opacity-40 aria-invalid:bg-tint data-invalid:bg-tint";
@@ -98,7 +98,7 @@ export function Select({
         <SelectValue placeholder={placeholder} />
         <ChevronDown aria-hidden className="size-4 text-muted-foreground" />
       </SelectTrigger>
-      <SelectContent className="min-w-(--anchor-width) rounded-xl bg-popover p-1 text-foreground shadow-float">
+      <SelectContent className={cn(popupMotion, "min-w-(--anchor-width) rounded-xl bg-popover p-1 text-foreground shadow-float")}>
         {items.map((item) => (
           <SelectItem key={item} value={item} className="flex h-8 items-center rounded-lg px-2 data-highlighted:bg-border data-selected:font-medium">
             {item}
@@ -111,9 +111,10 @@ export function Select({
 
 export function SegmentedControl({ items, label, size = "md", ...props }: ComponentProps<typeof SegmentedBase> & { items: string[]; label: string; size?: ControlSize }) {
   return (
-    <SegmentedBase aria-label={label} className={cn("inline-flex gap-0.5 rounded-lg bg-muted p-0.5", controlSizes[size])} {...props}>
+    <SegmentedBase aria-label={label} className={cn("group relative inline-flex gap-0.5 rounded-lg bg-muted p-0.5", controlSizes[size])} {...props}>
+      <SegmentedControlIndicator className="absolute top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) rounded-sm bg-border transition-all duration-200 ease-out not-data-visible:hidden data-[activation-direction=none]:transition-none motion-reduce:transition-none" />
       {items.map((item) => (
-        <SegmentedControlItem key={item} value={item} className="h-full rounded-sm px-3 text-muted-foreground data-checked:bg-border data-checked:text-foreground">
+        <SegmentedControlItem key={item} value={item} className="relative h-full rounded-sm px-3 text-muted-foreground data-checked:bg-border data-checked:text-foreground group-has-data-visible:data-checked:bg-transparent">
           {item}
         </SegmentedControlItem>
       ))}

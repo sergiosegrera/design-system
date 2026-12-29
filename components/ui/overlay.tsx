@@ -8,18 +8,19 @@ import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
 import { Tooltip, TooltipContent, TooltipShortcut, TooltipTrigger } from "@ui-sdk/react/tooltip";
 import { Ban, Check, Maximize2, Share, X } from "lucide-react";
 import { useState } from "react";
-import { cn } from "@/lib/cn";
+import { cn, popupMotion } from "@/lib/cn";
 import { ScrollArea } from "./scroll-area";
 import { Button, buttonClass } from "./button";
 
 const floating = "rounded-xl bg-popover text-foreground shadow-float";
+const popup = cn(floating, popupMotion);
 const row = "flex h-8 items-center justify-between gap-4 rounded-lg px-2 data-highlighted:bg-border";
 
 export function Hint({ label, shortcut, children }: { label: string; shortcut?: string; children: React.ReactElement }) {
   return (
     <Tooltip>
       <TooltipTrigger render={children} />
-      <TooltipContent className="flex items-center gap-2 rounded-lg bg-foreground px-2 py-1 text-xs text-background">
+      <TooltipContent className={cn(popupMotion, "flex items-center gap-2 rounded-lg bg-foreground px-2 py-1 text-xs text-background data-instant:transition-none")}>
         {label}
         {shortcut && <TooltipShortcut className="opacity-60">{shortcut}</TooltipShortcut>}
       </TooltipContent>
@@ -31,7 +32,7 @@ export function ActionMenu({ trigger, items }: { trigger: string; items: { label
   return (
     <Menu>
       <MenuTrigger className={buttonClass("secondary")}>{trigger}</MenuTrigger>
-      <MenuContent className={cn(floating, "w-44 p-1")}>
+      <MenuContent className={cn(popup, "w-44 p-1")}>
         {items.map((item) => (
           <MenuItem key={item.label} value={item.label} className={cn(row, item.destructive && "text-destructive")}>
             {item.label}
@@ -47,7 +48,7 @@ export function ConfirmDialog({ trigger, title, description, variant = "secondar
     <Dialog>
       <DialogTrigger className={buttonClass(variant)}>{trigger}</DialogTrigger>
       <DialogBackdrop />
-      <DialogContent className={cn(floating, "fixed inset-0 z-50 m-auto h-fit w-105 max-w-[calc(100vw-32px)] p-4")}>
+      <DialogContent className={cn(popup, "fixed inset-0 z-50 m-auto h-fit w-105 max-w-[calc(100vw-32px)] p-4")}>
         <DialogTitle className="font-medium">{title}</DialogTitle>
         <DialogDescription className="mt-2 text-muted-foreground">{description}</DialogDescription>
         <div className="mt-4 flex justify-end gap-2">
@@ -130,7 +131,7 @@ export function ColorPicker() {
         <span className="size-3 rounded-full" style={{ background: color ? `var(--${color})` : "var(--border)" }} />
         Color
       </PopoverTrigger>
-      <PopoverContent aria-label="Pick a color" className={cn(floating, "p-3")}>
+      <PopoverContent aria-label="Pick a color" className={cn(popup, "p-3")}>
         <div className="flex gap-2">
           {swatches.map((name) => (
             <button

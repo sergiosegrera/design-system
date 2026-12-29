@@ -3,6 +3,7 @@
 import { Progress, ProgressIndicator, ProgressTrack } from "@ui-sdk/react/progress";
 import { Toast, ToastDescription, ToastRegion, ToastTitle, toast } from "@ui-sdk/react/toast";
 import { Info, LoaderCircle } from "lucide-react";
+import { cn } from "@/lib/cn";
 
 export function Note({ children }: { children: React.ReactNode }) {
   return (
@@ -15,11 +16,22 @@ export function Note({ children }: { children: React.ReactNode }) {
 
 export { toast };
 
+// Newest in front, older ones peeking out above it. Hover or focus spreads the stack out, 8px apart.
+const stack = "m-4 h-(--toast-front-height) w-80 max-w-[calc(100vw-32px)] data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*8px)]";
+
+const card = cn(
+  "absolute inset-x-0 bottom-0 z-[calc(100-var(--toast-index))] h-(--toast-height) overflow-hidden rounded-xl bg-popover p-3 text-foreground shadow-float select-none",
+  "[--y:calc(var(--toast-index)*-8px)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] [scale:calc(1-var(--toast-index)*0.05)]",
+  "not-data-front:not-data-expanded:h-(--toast-front-height) data-expanded:[--y:calc((var(--toast-offset)+var(--toast-index)*8px)*-1)] data-expanded:[scale:1]",
+  "transition-all duration-300 ease-out data-starting-style:transition-none data-swiping:transition-none motion-reduce:transition-opacity",
+  "data-starting-style:data-front:[--y:100%] data-starting-style:not-data-front:opacity-0 data-ending-style:opacity-0",
+);
+
 export function Toaster() {
   return (
-    <ToastRegion>
+    <ToastRegion className={stack}>
       {() => (
-        <Toast className="w-80 rounded-xl bg-popover p-3 text-foreground shadow-float">
+        <Toast className={card}>
           <ToastTitle className="font-medium" />
           <ToastDescription className="text-muted-foreground" />
         </Toast>
@@ -36,7 +48,7 @@ export function ProgressBar({ value, label, color = "foreground" }: { value: num
   return (
     <Progress value={value} aria-label={label} className="w-full">
       <ProgressTrack className="h-1 overflow-hidden rounded-full bg-border">
-        <ProgressIndicator className="h-full" style={{ background: `var(--${color})` }} />
+        <ProgressIndicator className="h-full transition-all duration-300 ease-out motion-reduce:transition-none" style={{ background: `var(--${color})` }} />
       </ProgressTrack>
     </Progress>
   );

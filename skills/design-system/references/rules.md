@@ -28,6 +28,13 @@
 - **No borders.** Separate with fill and space.
 - **Only floating layers have a shadow.** Menus, dialogs and toasts get one light shadow. Cards, rows and tables stay flat.
 
+## Motion
+
+- **Motion shows where something came from.** Popups grow from their trigger, toasts rise from the edge, and a selection slides to the new choice. Nothing moves just for decoration.
+- **Short and eased out.** 150ms for popups, 200ms for things that move or resize, 300ms for toasts.
+- **CSS only.** Transition from ui-sdk's data-starting-style and data-ending-style. No animation library.
+- **Respect reduced motion.** Turn movement off when the person asks for less of it.
+
 ## Editing
 
 - **Edit in place.** One short value already on screen, easy to undo, that saves by itself.
