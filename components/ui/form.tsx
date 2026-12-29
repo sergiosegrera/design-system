@@ -48,7 +48,7 @@ export function Field({ label, help, error, children }: { label: string; help?: 
 
 export function Checkbox({ label, ...props }: ComponentProps<typeof CheckboxBase> & { label: React.ReactNode }) {
   return (
-    <label className="touch-target relative inline-flex items-center gap-2">
+    <label className="touch-target relative inline-flex items-center gap-2 align-middle">
       <CheckboxBase
         className="grid size-4 place-items-center rounded-sm bg-border data-checked:bg-foreground data-checked:text-background data-invalid:bg-tint"
         {...props}
@@ -66,7 +66,7 @@ export function RadioGroup({ options, label, ...props }: ComponentProps<typeof R
   return (
     <RadioGroupBase aria-label={label} className="flex gap-4" {...props}>
       {options.map((option) => (
-        <label key={option} className="touch-target relative inline-flex items-center gap-2">
+        <label key={option} className="touch-target relative inline-flex items-center gap-2 align-middle">
           <Radio value={option} className="grid size-4 place-items-center rounded-full bg-border data-checked:bg-foreground">
             <RadioIndicator className="size-1.5 rounded-full bg-background" />
           </Radio>

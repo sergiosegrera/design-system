@@ -30,7 +30,7 @@ export function Composer({ onSend, placeholder = "Ask anything..." }: { onSend?:
   const [text, setText] = useState("");
   return (
     <form
-      className="flex w-full max-w-120 items-end gap-2 rounded-xl bg-muted p-2"
+      className="flex w-full max-w-120 items-center gap-2 rounded-xl bg-muted p-2"
       onSubmit={(event) => {
         event.preventDefault();
         if (text.trim()) onSend?.(text.trim());

@@ -4,7 +4,7 @@ import { InlineEdit } from "./form";
 export function TranscriptLine({ time, speaker, children }: { time: string; speaker: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-3">
-      <span className="numeric w-12 shrink-0 pt-1 text-xs text-muted-foreground">{time}</span>
+      <span className="numeric w-12 shrink-0 pt-1 text-xs text-muted-foreground pointer-coarse:pt-3">{time}</span>
       <div>
         <div className="-ml-2">
           <InlineEdit label={`Speaker at ${time}`} defaultValue={speaker} />
