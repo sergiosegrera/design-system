@@ -1,12 +1,14 @@
 "use client";
 
-import { Activity, ChartColumn, Check, CircleAlert, Code, Coins, Download, Ellipsis, Search, House, Link2, LoaderCircle, MessageSquare, Plus, Route, Settings, Timer } from "lucide-react";
+import { Activity, ChartColumn, Check, CircleAlert, Code, Coins, Download, Ellipsis, Search, House, Link2, LoaderCircle, MessageSquare, Plus, Route, Settings, Timer, FileCode, FileSpreadsheet, FileText, Terminal } from "lucide-react";
 import { useState } from "react";
 import { Dropzone, PermissionCard, QuestionCard, ToolCall } from "@/components/ui/agent";
 import { CodeBlock } from "@/components/ui/code-block";
 import { CardStack, FileCard } from "@/components/ui/files";
 import { Markdown } from "@/components/ui/markdown";
 import { useAppForm } from "@/components/ui/app-form";
+import { TokenInput } from "@/components/ui/token-input";
+import { TriggerMenu } from "@/components/ui/trigger-menu";
 import { Book } from "@/components/ui/book";
 import { Button, Kbd, buttonVariants } from "@/components/ui/button";
 import { Composer, MessageBubble, TypingIndicator } from "@/components/ui/chat";
@@ -16,12 +18,13 @@ import { columnHelper, DataTable } from "@/components/ui/data-table";
 import { Board, SortableList } from "@/components/ui/dnd";
 import { FilterChip } from "@/components/ui/filter-chip";
 import { type Consent, CookieConsent } from "@/components/ui/consent";
-import { Calendar } from "@/components/ui/date";
+import { Calendar, DateInput } from "@/components/ui/date";
+import { Accordion } from "@/components/ui/accordion";
 import { Empty, Note, ProgressBar, Skeleton, Spinner, toast } from "@/components/ui/feedback";
-import { CheckCircle, Checkbox, CodeInput, Field, InlineEdit, Input, RadioGroup, SearchField, SegmentedControl, Select, Switch, Textarea } from "@/components/ui/form";
+import { AsyncSelect, CheckCircle, Checkbox, CodeInput, Field, InlineEdit, Input, RadioGroup, SearchField, SegmentedControl, Select, Switch, Textarea } from "@/components/ui/form";
 import { LevelBars, TranscriptLine } from "@/components/ui/meetings";
-import { BottomNav, Breadcrumbs, FileTree, Pager, SidebarItem, TabBar, TopNav } from "@/components/ui/nav";
-import { ActionMenu, BottomSheet, ColorPicker, CommandPalette, ConfirmDialog, Hint, SideDrawer } from "@/components/ui/overlay";
+import { BottomNav, Breadcrumbs, FileTree, Pager, SidebarItem, SidebarSection, TabBar, TopNav } from "@/components/ui/nav";
+import { ActionMenu, BottomSheet, ColorPicker, AsyncCommandPalette, CommandPalette, ConfirmDialog, Hint, SideDrawer } from "@/components/ui/overlay";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Sparkline } from "@/components/ui/sparkline";
 import { cn } from "@/lib/cn";
@@ -374,9 +377,40 @@ We agreed to ship on **Friday**. The full notes are in [the recap](#recap).
 const recap = await summarize(meeting)
 \`\`\``;
 
+const cities = ["Amsterdam", "Berlin", "Bogotá", "Lisbon", "London", "Madrid", "Mexico City", "Montreal", "New York", "Paris", "Tokyo", "Toronto"];
+const people = ["Alex", "Sam", "Sergio", "Noor", "Priya"].map((name) => ({ value: name.toLowerCase(), label: name, avatar: { initials: name[0] } }));
+const commands = ["recap", "remind", "search", "summarize"].map((name) => ({ value: name, label: name }));
+
+// Stands in for a request to a server, which is slow and can be cancelled.
+function later<T>(value: T, signal: AbortSignal) {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => resolve(value), 500);
+    signal.addEventListener("abort", () => {
+      clearTimeout(timer);
+      reject(signal.reason);
+    });
+  });
+}
+const searchCities = (query: string, { signal }: { signal: AbortSignal }) => later(cities.filter((city) => city.toLowerCase().includes(query.trim().toLowerCase())), signal);
+const searchFiles = (query: string, { signal }: { signal: AbortSignal }) => later(["notes.md", "recap.ts", "budget.xlsx", "contract.pdf"].filter((file) => file.includes(query.toLowerCase())).map((file) => ({ value: file, label: file })), signal);
+
+const fileIcon = ({ label }: { label: string }) => (label.endsWith(".ts") ? FileCode : label.endsWith(".xlsx") ? FileSpreadsheet : FileText);
+const mentions = [{ char: "@", type: "mention", items: people }, { char: "#", type: "file", items: searchFiles, icon: fileIcon }];
+
+const questions = [
+  { title: "What happens to my recordings?", children: "They stay in your workspace and are deleted after 90 days unless you keep them." },
+  { title: "Can I change who sees a recap?", children: "Yes. Open the recap, choose Share and pick the people or teams." },
+  { title: "How do I cancel?", children: "Go to Settings, then Billing. Your plan runs until the end of the month." },
+];
+
+const searchCommands = (query: string, { signal }: { signal: AbortSignal }) => {
+  const found = ["Q3 planning recap", "Design review", "Budget sync", "Hiring panel"].filter((title) => title.toLowerCase().includes(query.trim().toLowerCase()));
+  return later(found.length ? [{ label: "Meetings", items: found.map((label) => ({ label })) }] : [], signal);
+};
+
 function FormDemo() {
   const form = useAppForm({
-    defaultValues: { name: "", about: "", role: "", plan: "Free", updates: true, terms: false },
+    defaultValues: { name: "", start: "", about: "", role: "", plan: "Free", updates: true, terms: false },
     onSubmit: async () => {
       await new Promise((done) => setTimeout(done, 1000));
       toast("Saved");
@@ -397,6 +431,7 @@ function FormDemo() {
       <form.AppField name="role" validators={{ onChange: ({ value }) => (value ? undefined : "Choose a role") }}>
         {(field) => <field.SelectField label="Role" items={["Design", "Engineering", "Product"]} placeholder="Choose one" />}
       </form.AppField>
+      <form.AppField name="start">{(field) => <field.DateField label="Start date" />}</form.AppField>
       <form.AppField name="about">{(field) => <field.TextareaField label="About" help="A line or two." />}</form.AppField>
       <form.AppField name="plan">{(field) => <field.SegmentedField label="Plan" items={["Free", "Pro", "Team"]} />}</form.AppField>
       <form.AppField name="updates">{(field) => <field.SwitchField label="Send me updates" />}</form.AppField>
@@ -416,11 +451,11 @@ const files = [{ name: "Offsite.jpg", src: picture }, { name: "Dashboard.png", s
 
 function SidebarDemo() {
   const [page, setPage] = useState("Home");
+  const item = ([label, icon]: readonly [string, typeof House]) => <SidebarItem key={label} icon={icon} label={label} active={page === label} onClick={() => setPage(label)} />;
   return (
-    <div className="flex w-56 flex-col gap-0.5">
-      {([["Home", House], ["Usage", ChartColumn], ["Activity", Activity], ["Settings", Settings]] as const).map(([label, icon]) => (
-        <SidebarItem key={label} icon={icon} label={label} active={page === label} onClick={() => setPage(label)} />
-      ))}
+    <div className="flex w-52 flex-col gap-2">
+      <SidebarSection title="Workspace">{([["Home", House], ["Usage", ChartColumn], ["Activity", Activity]] as const).map(item)}</SidebarSection>
+      <SidebarSection title="Account" collapsible>{([["Settings", Settings]] as const).map(item)}</SidebarSection>
     </div>
   );
 }
@@ -522,6 +557,15 @@ export const demos: Record<Slug, () => React.ReactNode> = {
   ),
   form: () => <FormDemo />,
   markdown: () => <Markdown>{notes}</Markdown>,
+  "token-input": () => <TokenInput label="Message" placeholder="Type @ for people or # for files" triggers={mentions} defaultValue={["Ask ", { type: "mention", value: "sam", label: "Sam", data: { avatar: { initials: "S" } } }, " about ", { type: "file", value: "recap.ts", label: "recap.ts" }]} />,
+  "trigger-menu": () => <TriggerMenu label="Note" placeholder="Type @ for people, # for files or / for commands" triggers={[...mentions, { char: "/", boundary: "start" as const, items: commands, icon: () => Terminal }]} />,
+  accordion: () => <Accordion items={questions} defaultOpen={[questions[0]!.title]} />,
+  "date-input": () => (
+    <div className="flex w-full max-w-60 flex-col gap-3">
+      <DateInput label="Start date" defaultValue="2026-11-02" />
+      <DateInput label="End date" />
+    </div>
+  ),
   "code-block": () => (
     <div className="flex w-full max-w-140 flex-col gap-4">
       <CodeBlock className="max-w-none" file="recap.ts" code={recap} />
@@ -533,7 +577,12 @@ export const demos: Record<Slug, () => React.ReactNode> = {
   "code-input": () => <CodeInput />,
   collapsible: () => <Collapsible summary="Worked for 12s">Read two files and wrote a draft.</Collapsible>,
   "color-picker": () => <ColorPicker />,
-  command: () => <CommandPalette groups={[{ label: "Actions", items: [{ label: "New chat", shortcut: "⌘N" }, { label: "Search files", shortcut: "⌘P" }, { label: "Settings", shortcut: "⌘," }] }]} />,
+  command: () => (
+    <div className="flex w-full max-w-105 flex-col gap-3">
+      <CommandPalette groups={[{ label: "Actions", items: [{ label: "New chat", shortcut: "⌘N" }, { label: "Search files", shortcut: "⌘P" }, { label: "Settings", shortcut: "⌘," }] }]} />
+      <AsyncCommandPalette load={searchCommands} />
+    </div>
+  ),
   composer: () => <ChatDemo />,
   "cookie-consent": () => <ConsentDemo />,
   "data-table": () => <div className="w-full"><DataTable search="Search tasks" filters={taskFilters} data={tasks} columns={taskColumns} getRowId={(task) => task.title} rowName={(task) => task.title} /></div>,
@@ -575,7 +624,12 @@ export const demos: Record<Slug, () => React.ReactNode> = {
   ),
   "search-field": () => <SearchField label="Search tasks" />,
   "segmented-control": () => <SegmentedControl label="Filter" items={["All", "Spending", "Income"]} defaultValue="All" />,
-  select: () => <div className="w-56"><Select label="How often" items={["Every meeting", "Daily", "Weekly"]} defaultValue="Every meeting" /></div>,
+  select: () => (
+    <div className="flex w-full max-w-56 flex-col gap-3">
+      <Select label="How often" items={["Every meeting", "Daily", "Weekly"]} defaultValue="Every meeting" />
+      <AsyncSelect label="City" placeholder="Search for a city" searchLabel="Search cities" load={searchCities} />
+    </div>
+  ),
   "side-drawer": () => <SideDrawer trigger="Open side drawer" title="Details"><Timeline label="Trace" spans={spans} /></SideDrawer>,
   sidebar: () => <SidebarDemo />,
   skeleton: () => <Skeleton className="h-8 w-56" />,

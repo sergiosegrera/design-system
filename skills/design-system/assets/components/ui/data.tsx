@@ -8,7 +8,7 @@ import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { CheckCircle } from "./form";
 
-const avatarSizes = { 20: "size-5 rounded-sm text-[8px]", 24: "size-6 rounded-sm text-[9px]", 32: "size-8 rounded-lg text-xs", 40: "size-10 rounded-lg text-sm" };
+const avatarSizes = { 16: "size-4 rounded-sm text-[9px]/4", 20: "size-5 rounded-sm text-[8px]/5", 24: "size-6 rounded-sm text-[9px]", 32: "size-8 rounded-lg text-xs", 40: "size-10 rounded-lg text-sm" };
 
 export function Avatar({ initials = "SS", src, size = 32, alt }: { initials?: string; src?: string; size?: keyof typeof avatarSizes; alt: string }) {
   return (

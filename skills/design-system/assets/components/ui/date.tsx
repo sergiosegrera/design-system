@@ -1,5 +1,8 @@
 "use client";
 
+import { blurOnEscape, cn } from "@/lib/cn";
+import type { ComponentProps } from "react";
+import { DateInput as DateInputBase, DateInputSegment } from "@ui-sdk/react/date-input";
 import {
   Calendar as CalendarBase,
   CalendarDay,
@@ -40,5 +43,32 @@ export function Calendar({ range }: { range?: boolean }) {
         </CalendarWeeks>
       </CalendarGrid>
     </CalendarBase>
+  );
+}
+
+/**
+ * A date typed one part at a time, in the order the reader's language writes it.
+ * It is only as wide as the date; give it `w-full` in a column of fields.
+ * The value is an ISO date like "2026-11-02", and `null` until every part is filled.
+ */
+export function DateInput({ label, className, ...props }: Omit<ComponentProps<typeof DateInputBase>, "children"> & { label: string }) {
+  return (
+    <DateInputBase aria-label={label} className={cn("flex h-8 items-center rounded-lg bg-muted px-3 focus-within:bg-card data-disabled:opacity-40 data-invalid:bg-tint pointer-coarse:h-11", (className as string | undefined) ?? "w-fit")} {...props}>
+      {({ segments }) =>
+        segments.map((segment) =>
+          // Space alone sets the parts apart, in place of the language's slashes or dots.
+          !segment.editable ? (
+            <DateInputSegment key={segment.key} segment={segment} className="w-2">{" "}</DateInputSegment>
+          ) : (
+          <DateInputSegment
+            key={segment.key}
+            segment={segment}
+            onKeyDown={blurOnEscape}
+            className="numeric rounded-sm text-center caret-transparent outline-none data-empty:text-muted-foreground data-[type=day]:w-6 data-[type=month]:w-7 data-[type=year]:w-10 focus:bg-border"
+          />
+          ),
+        )
+      }
+    </DateInputBase>
   );
 }

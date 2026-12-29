@@ -2,7 +2,7 @@ import { describe, expect, mock, test } from "bun:test";
 import { renderToString } from "react-dom/server";
 import { ComponentDemo, Foundations } from "../components/demos";
 import { copies } from "../scripts/sync-skill";
-import { catalog } from "../lib/catalog";
+import { catalog, groups } from "../lib/catalog";
 import { registry, serialize } from "../scripts/registry";
 
 mock.module("next/navigation", () => ({ usePathname: () => "/" }));
@@ -19,6 +19,10 @@ describe("every page renders on the server", () => {
       for (const name of use.split(", ")) expect(module[name], name).toBeDefined();
     });
   }
+});
+
+test("every component is in one sidebar group", () => {
+  expect(groups.flatMap((group) => group.slugs).sort()).toEqual(catalog.map((item) => item.slug).sort());
 });
 
 describe("house rules", () => {

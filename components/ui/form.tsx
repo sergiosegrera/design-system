@@ -1,12 +1,13 @@
 "use client";
 
+import { useAsyncOptions } from "@ui-sdk/react/async-options";
 import { Checkbox as CheckboxBase, CheckboxIndicator } from "@ui-sdk/react/checkbox";
 import { Field as FieldBase, FieldDescription, FieldError, FieldLabel } from "@ui-sdk/react/field";
 import { Input as InputBase } from "@ui-sdk/react/input";
 import { OTPInput, OTPInputGroup, OTPInputSlot } from "@ui-sdk/react/otp-input";
 import { Radio, RadioGroup as RadioGroupBase, RadioIndicator } from "@ui-sdk/react/radio";
 import { SegmentedControl as SegmentedBase, SegmentedControlIndicator, SegmentedControlItem } from "@ui-sdk/react/segmented-control";
-import { Select as SelectBase, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ui-sdk/react/select";
+import { Select as SelectBase, SelectContent, SelectEmpty, SelectInput, SelectItem, SelectList, SelectTrigger, SelectValue } from "@ui-sdk/react/select";
 import { Switch as SwitchBase, SwitchThumb } from "@ui-sdk/react/switch";
 import { Textarea as TextareaBase } from "@ui-sdk/react/textarea";
 import { Check, ChevronDown, CircleAlert, Search, X } from "lucide-react";
@@ -140,6 +141,61 @@ export function Select({
             {item}
           </SelectItem>
         ))}
+      </SelectContent>
+    </SelectBase>
+  );
+}
+
+/**
+ * A select whose choices come from a search. `load` runs once typing pauses, and a newer search cancels the last one.
+ * The last results stay, faded, while the next ones load.
+ */
+export function AsyncSelect({
+  load,
+  label,
+  placeholder,
+  searchLabel = "Search",
+  size = "md",
+  value,
+  onValueChange,
+  name,
+}: { load: (query: string, options: { signal: AbortSignal }) => Promise<string[]>; label: string; placeholder?: string; searchLabel?: string; size?: ControlSize; value?: string; onValueChange?: (value: string) => void; name?: string }) {
+  const [query, setQuery] = useState("");
+  const results = useAsyncOptions(load, { immediate: true });
+  const busy = results.status === "loading";
+  return (
+    <SelectBase
+      name={name}
+      items={results.items}
+      filter={false}
+      status={results.status}
+      value={value === undefined ? undefined : value || null}
+      onValueChange={(next) => onValueChange?.(String(next ?? ""))}
+      query={query}
+      onQueryChange={(next) => {
+        setQuery(next);
+        results.setQuery(next);
+      }}
+    >
+      <SelectTrigger aria-label={label} onKeyDown={blurOnEscape} className={cn(control, controlSizes[size], "flex items-center justify-between gap-2 text-left data-open:bg-border pointer-coarse:h-11")}>
+        <SelectValue placeholder={placeholder} />
+        <ChevronDown aria-hidden className="size-4 text-muted-foreground" />
+      </SelectTrigger>
+      <SelectContent onKeyDownCapture={tabThroughOptions} className={cn(popupMotion, "min-w-(--anchor-width) rounded-xl bg-popover p-1 text-foreground shadow-float")}>
+        <SelectInput aria-label={searchLabel} placeholder={searchLabel} className={cn(control, controlSizes.md, "mb-1")} />
+        <p role="status" className="px-2 py-1.5 text-muted-foreground empty:hidden">
+          {results.status === "error" ? "Couldn’t load the list" : busy && !results.items.length ? "Searching…" : ""}
+        </p>
+        <SelectEmpty className="px-2 py-1.5 text-muted-foreground empty:hidden">{(state) => (state.empty && !state.loading ? "No matches" : null)}</SelectEmpty>
+        <SelectList className={cn("max-h-64 overflow-y-auto", busy && "opacity-40")}>
+          {(state) =>
+            (state.items as string[]).map((item) => (
+              <SelectItem key={item} value={item} className="flex h-8 items-center rounded-lg px-2 data-highlighted:bg-border data-selected:font-medium pointer-coarse:h-11">
+                {item}
+              </SelectItem>
+            ))
+          }
+        </SelectList>
       </SelectContent>
     </SelectBase>
   );

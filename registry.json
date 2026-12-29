@@ -268,6 +268,27 @@
       ]
     },
     {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Sections that open from their headings.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "agent",
       "type": "registry:ui",
       "title": "Agent",
@@ -300,6 +321,7 @@
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
         "sergiosegrera/design-system/button",
+        "sergiosegrera/design-system/date",
         "sergiosegrera/design-system/form"
       ],
       "files": [
@@ -479,7 +501,7 @@
       "name": "date",
       "type": "registry:ui",
       "title": "Date",
-      "description": "Calendar for a day or a range.",
+      "description": "Calendar for a day or a range, and a typed date input.",
       "dependencies": [
         "@ui-sdk/core",
         "@ui-sdk/react",
@@ -487,6 +509,7 @@
       ],
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
         "sergiosegrera/design-system/button"
       ],
       "files": [
@@ -715,6 +738,50 @@
       ]
     },
     {
+      "name": "token-input",
+      "type": "registry:ui",
+      "title": "Token Input",
+      "description": "Text with tokens in it, suggested after a trigger.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/data",
+        "sergiosegrera/design-system/trigger-menu"
+      ],
+      "files": [
+        {
+          "path": "components/ui/token-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "trigger-menu",
+      "type": "registry:ui",
+      "title": "Trigger Menu",
+      "description": "Suggestions at the caret after a trigger.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/data"
+      ],
+      "files": [
+        {
+          "path": "components/ui/trigger-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "lint",
       "type": "registry:item",
       "title": "Lint rules",
@@ -765,6 +832,7 @@
         "sergiosegrera/design-system/font-newsreader",
         "sergiosegrera/design-system/font-fragment-mono",
         "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/accordion",
         "sergiosegrera/design-system/agent",
         "sergiosegrera/design-system/app-form",
         "sergiosegrera/design-system/book",
@@ -786,7 +854,9 @@
         "sergiosegrera/design-system/nav",
         "sergiosegrera/design-system/overlay",
         "sergiosegrera/design-system/scroll-area",
-        "sergiosegrera/design-system/sparkline"
+        "sergiosegrera/design-system/sparkline",
+        "sergiosegrera/design-system/token-input",
+        "sergiosegrera/design-system/trigger-menu"
       ]
     }
   ]

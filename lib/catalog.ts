@@ -1,5 +1,6 @@
 // Every component with a page of its own. `file` is its source in components/ui and its registry item.
 export const catalog = [
+  { slug: "accordion", title: "Accordion", file: "accordion", use: "Accordion", about: "Sections that open from their headings." },
   { slug: "action-item", title: "Action item", file: "data", use: "ActionItem", about: "Something to get done, with who has it." },
   { slug: "avatar", title: "Avatar", file: "data", use: "Avatar", about: "A rounded square with an image or initials." },
   { slug: "book", title: "Book", file: "book", use: "Book", about: "A 3D book that turns on hover, in the house colors." },
@@ -17,10 +18,11 @@ export const catalog = [
   { slug: "code-input", title: "Code input", file: "form", use: "CodeInput", about: "A one-time code, one box per digit." },
   { slug: "collapsible", title: "Collapsible", file: "data", use: "Collapsible", about: "A summary line that opens." },
   { slug: "color-picker", title: "Color picker", file: "overlay", use: "ColorPicker", about: "The house colors as swatches." },
-  { slug: "command", title: "Command", file: "overlay", use: "CommandPalette", about: "Search and run actions from the keyboard." },
+  { slug: "command", title: "Command", file: "overlay", use: "CommandPalette, AsyncCommandPalette", about: "Search and run actions from the keyboard." },
   { slug: "composer", title: "Composer", file: "chat", use: "Composer", about: "The message box." },
   { slug: "cookie-consent", title: "Cookie consent", file: "consent", use: "CookieConsent, useConsent", about: "Asks before tracking, and remembers the answer." },
   { slug: "data-table", title: "Data table", file: "data-table", use: "DataTable", about: "Sortable rows under a muted header, with search and filters, on TanStack Table." },
+  { slug: "date-input", title: "Date input", file: "date", use: "DateInput", about: "A date typed one part at a time." },
   { slug: "detail-list", title: "Detail list", file: "data", use: "DetailList", about: "Facts about one record, each with an icon." },
   { slug: "dialog", title: "Dialog", file: "overlay", use: "ConfirmDialog", about: "A confirmation over a light scrim." },
   { slug: "drag-and-drop", title: "Drag and drop", file: "dnd", use: "SortableList, Board, SortableItem, DropList", about: "Put a list in order, or move cards between columns, on dnd kit." },
@@ -46,9 +48,9 @@ export const catalog = [
   { slug: "scroll-area", title: "Scroll area", file: "scroll-area", use: "ScrollArea", about: "Fades at the edges that have more, with no native scrollbar." },
   { slug: "search-field", title: "Search field", file: "form", use: "SearchField", about: "A search box with a clear button." },
   { slug: "segmented-control", title: "Segmented control", file: "form", use: "SegmentedControl", about: "Switch between a few views in place." },
-  { slug: "select", title: "Select", file: "form", use: "Select", about: "Pick one from a list." },
+  { slug: "select", title: "Select", file: "form", use: "Select, AsyncSelect", about: "Pick one from a list." },
   { slug: "side-drawer", title: "Side drawer", file: "overlay", use: "SideDrawer", about: "Details that slide over the page." },
-  { slug: "sidebar", title: "Sidebar", file: "nav", use: "SidebarItem", about: "The items of a side navigation." },
+  { slug: "sidebar", title: "Sidebar", file: "nav", use: "SidebarItem, SidebarSection", about: "The items of a side navigation, grouped under titles." },
   { slug: "skeleton", title: "Skeleton", file: "feedback", use: "Skeleton", about: "A placeholder the size of what is coming." },
   { slug: "sparkline", title: "Sparkline", file: "sparkline", use: "Sparkline", about: "A trend small enough to sit beside a number." },
   { slug: "spinner", title: "Spinner", file: "feedback", use: "Spinner", about: "Something is happening." },
@@ -58,11 +60,27 @@ export const catalog = [
   { slug: "tabs", title: "Tabs", file: "nav", use: "TabBar", about: "Panels that share one place." },
   { slug: "textarea", title: "Textarea", file: "form", use: "Textarea", about: "Longer text." },
   { slug: "timeline", title: "Timeline", file: "data", use: "Timeline", about: "Spans of a trace against time." },
+  { slug: "token-input", title: "Token input", file: "token-input", use: "TokenInput", about: "Text with people, files and tags in it." },
   { slug: "toast", title: "Toast", file: "feedback", use: "toast, Toaster", about: "A passing confirmation." },
   { slug: "tool-call", title: "Tool call", file: "agent", use: "ToolCall", about: "One line for something an agent did." },
+  { slug: "trigger-menu", title: "Trigger menu", file: "trigger-menu", use: "TriggerMenu", about: "Suggestions at the caret after @ or /." },
   { slug: "tooltip", title: "Tooltip", file: "overlay", use: "Hint", about: "A label and shortcut on hover." },
   { slug: "transcript", title: "Transcript", file: "meetings", use: "TranscriptLine", about: "Who said what, and when." },
   { slug: "typing-indicator", title: "Typing indicator", file: "chat", use: "TypingIndicator", about: "Someone is writing." },
 ] as const;
 
 export type Slug = (typeof catalog)[number]["slug"];
+
+/** How the components are grouped in the site's sidebar. Each is in exactly one group. */
+export const groups: { title: string; slugs: Slug[] }[] = [
+  { title: "Forms", slugs: ["button", "check-circle", "checkbox", "code-input", "color-picker", "date-input", "calendar", "dropzone", "form", "inline-edit", "input", "radio-group", "search-field", "segmented-control", "select", "switch", "textarea", "token-input", "trigger-menu"] },
+  { title: "Navigation", slugs: ["bottom-navigation", "breadcrumbs", "file-tree", "navigation-menu", "pagination", "sidebar", "tabs"] },
+  { title: "Overlays", slugs: ["bottom-sheet", "command", "cookie-consent", "dialog", "dropdown-menu", "side-drawer", "tooltip"] },
+  { title: "Data", slugs: ["action-item", "avatar", "charts", "chip", "data-table", "detail-list", "drag-and-drop", "filter-chip", "sparkline", "stat-card", "status-tag", "timeline"] },
+  { title: "Feedback", slugs: ["empty", "level-bars", "note", "progress", "skeleton", "spinner", "toast"] },
+  { title: "Content", slugs: ["accordion", "book", "card-stack", "code-block", "collapsible", "file-card", "markdown", "scroll-area"] },
+  { title: "Chat and agents", slugs: ["composer", "message-bubble", "permission-card", "question-card", "tool-call", "transcript", "typing-indicator"] },
+];
+
+/** Every component in the order the sidebar lists it. */
+export const ordered = groups.flatMap((group) => group.slugs.map((slug) => catalog.find((item) => item.slug === slug)!));

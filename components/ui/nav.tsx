@@ -1,5 +1,6 @@
 "use client";
 
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/react/collapsible";
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, NavigationMenuViewport } from "@ui-sdk/react/navigation-menu";
 import { Pagination, PaginationEllipsis, PaginationItem, PaginationLink, PaginationList, PaginationNext, PaginationPrevious } from "@ui-sdk/react/pagination";
 import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
@@ -141,12 +142,38 @@ export function FileTree({ nodes, label }: { nodes: Node[]; label: string }) {
   );
 }
 
+// Sidebar rows sit close and fold inside a clipping panel, so the focus ring is drawn inside them.
 export function SidebarItem({ icon: Icon, label, active, onClick }: { icon?: typeof Folder; label: string; active?: boolean; onClick?: () => void }) {
   return (
-    <button type="button" onClick={onClick} aria-current={active ? "page" : undefined} className={cn("flex h-8 pointer-coarse:h-11 w-52 items-center gap-2 rounded-lg px-2 font-medium", active ? "bg-muted text-foreground" : "text-muted-foreground")}>
+    <button type="button" onClick={onClick} aria-current={active ? "page" : undefined} className={cn("flex h-8 pointer-coarse:h-11 w-52 shrink-0 items-center gap-2 rounded-lg px-2 font-medium focus-visible:-outline-offset-2", active ? "bg-muted text-foreground" : "text-muted-foreground")}>
       {Icon && <Icon aria-hidden className="size-4" />}
       {label}
     </button>
+  );
+}
+
+/** A title over a group of sidebar items. With `collapsible`, the title folds the group away. */
+export function SidebarSection({ title, collapsible, defaultOpen = true, children }: { title: string; collapsible?: boolean; defaultOpen?: boolean; children: React.ReactNode }) {
+  const heading = "flex h-8 w-full items-center gap-1 rounded-lg px-2 text-xs text-muted-foreground/70 focus-visible:-outline-offset-2";
+  const items = "flex flex-col gap-0.5";
+  if (!collapsible) {
+    return (
+      <div role="group" aria-label={title}>
+        <p aria-hidden className={heading}>{title}</p>
+        <div className={items}>{children}</div>
+      </div>
+    );
+  }
+  return (
+    <Collapsible defaultOpen={defaultOpen}>
+      <CollapsibleTrigger className={cn(heading, "group pointer-coarse:h-11 hover:text-foreground")}>
+        {title}
+        <ChevronRight aria-hidden className="size-3 transition-transform group-data-open:rotate-90 motion-reduce:transition-none" />
+      </CollapsibleTrigger>
+      <CollapsiblePanel className="h-(--collapsible-panel-height) overflow-hidden transition-all duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none">
+        <div className={items}>{children}</div>
+      </CollapsiblePanel>
+    </Collapsible>
   );
 }
 

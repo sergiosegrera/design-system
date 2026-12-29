@@ -1,5 +1,6 @@
 "use client";
 
+import { useAsyncOptions } from "@ui-sdk/react/async-options";
 import { Command, CommandEmpty, CommandGroup, CommandGroupLabel, CommandInput, CommandItem, CommandList } from "@ui-sdk/react/command";
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@ui-sdk/react/dialog";
 import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerTitle, DrawerTrigger } from "@ui-sdk/react/drawer";
@@ -155,23 +156,51 @@ export function BottomSheet({ trigger, title, children }: { trigger: string; tit
   );
 }
 
-export function CommandPalette({ groups }: { groups: { label: string; items: { label: string; shortcut?: string }[] }[] }) {
+type CommandGroups = { label: string; items: { label: string; shortcut?: string }[] }[];
+
+function CommandGroupList({ groups }: { groups: CommandGroups }) {
+  return groups.map((group) => (
+    <CommandGroup key={group.label}>
+      <CommandGroupLabel className="block px-2 py-1 text-xs text-muted-foreground">{group.label}</CommandGroupLabel>
+      {group.items.map((item) => (
+        <CommandItem key={item.label} value={item.label} className={row}>
+          {item.label}
+          <span className="text-xs text-muted-foreground">{item.shortcut}</span>
+        </CommandItem>
+      ))}
+    </CommandGroup>
+  ));
+}
+
+const commandInput = "h-10 w-full bg-transparent px-2 outline-none placeholder:text-muted-foreground";
+
+export function CommandPalette({ groups }: { groups: CommandGroups }) {
   return (
     <Command className={cn(floating, "w-105 max-w-full p-1")}>
-      <CommandInput aria-label="Search" placeholder="Search..." className="h-10 w-full bg-transparent px-2 outline-none placeholder:text-muted-foreground" />
+      <CommandInput aria-label="Search" placeholder="Search..." className={commandInput} />
       <CommandEmpty className="px-2 text-muted-foreground not-empty:py-3">Nothing matches.</CommandEmpty>
       <CommandList>
-        {groups.map((group) => (
-          <CommandGroup key={group.label}>
-            <CommandGroupLabel className="block px-2 py-1 text-xs text-muted-foreground">{group.label}</CommandGroupLabel>
-            {group.items.map((item) => (
-              <CommandItem key={item.label} value={item.label} className={row}>
-                {item.label}
-                <span className="text-xs text-muted-foreground">{item.shortcut}</span>
-              </CommandItem>
-            ))}
-          </CommandGroup>
-        ))}
+        <CommandGroupList groups={groups} />
+      </CommandList>
+    </Command>
+  );
+}
+
+/**
+ * A command menu whose results come from a search. `load` runs once typing pauses, and a newer search cancels
+ * the last one. The last results stay, faded, while the next ones load.
+ */
+export function AsyncCommandPalette({ load }: { load: (query: string, options: { signal: AbortSignal }) => Promise<CommandGroups> }) {
+  const results = useAsyncOptions(load, { immediate: true });
+  const busy = results.status === "loading";
+  return (
+    <Command filter={false} status={results.status} onQueryChange={(query) => results.setQuery(query)} className={cn(floating, "w-105 max-w-full p-1")}>
+      <CommandInput aria-label="Search" placeholder="Search..." className={commandInput} />
+      <p role="status" className="px-2 text-muted-foreground not-empty:py-3">
+        {results.status === "error" ? "Couldn’t load the results" : busy && !results.items.length ? "Searching…" : !busy && !results.items.length ? "Nothing matches." : ""}
+      </p>
+      <CommandList className={cn(busy && "opacity-40")}>
+        <CommandGroupList groups={results.items} />
       </CommandList>
     </Command>
   );

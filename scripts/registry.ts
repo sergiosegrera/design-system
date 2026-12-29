@@ -17,6 +17,8 @@ type Item = {
 };
 
 const descriptions: Record<string, string> = {
+  "token-input": "Text with tokens in it, suggested after a trigger.",
+  "trigger-menu": "Suggestions at the caret after a trigger.",
   "app-form": "TanStack Form with the house inputs bound to it.",
   markdown: "Markdown in the house type, on TanStack Markdown.",
   agent: "Tool call, permission and question cards, file dropzone.",
@@ -31,7 +33,8 @@ const descriptions: Record<string, string> = {
   "filter-chip": "A removable chip for a filter in use.",
   dnd: "Sortable list and board on dnd kit.",
   "data-table": "Sortable, selectable and filterable table on TanStack Table.",
-  date: "Calendar for a day or a range.",
+  accordion: "Sections that open from their headings.",
+  date: "Calendar for a day or a range, and a typed date input.",
   feedback: "Note, toast, spinner, progress, skeleton, empty state.",
   form: "Field with errors, inputs, choices, select, segmented control, code input, edit in place.",
   meetings: "Transcript line and level bars.",

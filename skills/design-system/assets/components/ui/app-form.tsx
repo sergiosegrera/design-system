@@ -3,6 +3,7 @@
 import { createFormHook, createFormHookContexts, useSelector } from "@tanstack/react-form";
 import { type ComponentProps } from "react";
 import { Button } from "./button";
+import { DateInput } from "./date";
 import { Checkbox, CodeInput, Field, Input, RadioGroup, SegmentedControl, Select, Switch, Textarea } from "./form";
 
 const { fieldContext, formContext, useFieldContext, useFormContext } = createFormHookContexts();
@@ -53,6 +54,15 @@ function CodeField({ label, help, length }: Labelled & { length?: number }) {
   return (
     <Field label={label} help={help} error={error}>
       <CodeInput name={field.name} length={length} invalid={!!error} value={field.state.value} onValueChange={(value) => field.handleChange(value)} onBlur={field.handleBlur} />
+    </Field>
+  );
+}
+
+function DateField({ label, help }: Labelled) {
+  const { field, error } = useBound<string>();
+  return (
+    <Field label={label} help={help} error={error}>
+      <DateInput className="w-full" label={label} name={field.name} value={field.state.value || null} onValueChange={(value) => field.handleChange(value ?? "")} onBlur={field.handleBlur} />
     </Field>
   );
 }
@@ -124,6 +134,6 @@ function SubmitButton({ children }: { children: React.ReactNode }) {
 export const { useAppForm, withForm } = createFormHook({
   fieldContext,
   formContext,
-  fieldComponents: { TextField, TextareaField, SelectField, CodeField, CheckboxField, SwitchField, RadioField, SegmentedField },
+  fieldComponents: { TextField, TextareaField, SelectField, DateField, CodeField, CheckboxField, SwitchField, RadioField, SegmentedField },
   formComponents: { SubmitButton },
 });

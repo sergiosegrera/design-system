@@ -7,7 +7,8 @@ import { useEffect, useState } from "react";
 import { Toaster } from "@/components/ui/feedback";
 import { SegmentedControl } from "@/components/ui/form";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { catalog } from "@/lib/catalog";
+import { SidebarSection } from "@/components/ui/nav";
+import { groups, ordered } from "@/lib/catalog";
 import { github, screens } from "@/lib/sections";
 import { SiteSearch } from "./search";
 import { cn } from "@/lib/cn";
@@ -18,7 +19,7 @@ function applyTheme(theme: string | null) {
   else delete document.documentElement.dataset.theme;
 }
 
-const link = "touch-target relative flex h-8 shrink-0 items-center rounded-lg px-2 font-medium whitespace-nowrap text-muted-foreground aria-[current]:bg-muted aria-[current]:text-foreground";
+const link = "touch-target relative flex h-8 shrink-0 items-center rounded-lg px-2 font-medium whitespace-nowrap text-muted-foreground aria-[current]:bg-muted aria-[current]:text-foreground focus-visible:-outline-offset-2";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
@@ -38,9 +39,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   const area = path.startsWith("/components") ? "components" : path.startsWith("/screens") ? "screens" : "docs";
   const items =
-    area === "components" ? catalog.map((item) => ({ href: `/components/${item.slug}`, title: item.title }))
+    area === "components" ? ordered.map((item) => ({ href: `/components/${item.slug}`, title: item.title }))
     : area === "screens" ? screens.map((screen) => ({ href: `/screens/${screen.name}`, title: screen.title }))
     : [];
+
+  const navLink = (item: { href: string; title: string }) => (
+    <Link key={item.href} href={item.href} aria-current={path === item.href ? "page" : undefined} className={link}>
+      {item.title}
+    </Link>
+  );
 
   return (
     <div className="flex h-dvh flex-col">
@@ -82,11 +89,21 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-0 min-w-0 flex-1 flex-col md:flex-row">
         {items.length > 0 && (
           <ScrollArea label={area === "components" ? "Components" : "Screens"} className="shrink-0 md:w-56" contentClassName="flex gap-0.5 p-2 md:flex-col md:px-4">
-            {items.map((item) => (
-              <Link key={item.href} href={item.href} aria-current={path === item.href ? "page" : undefined} className={link}>
-                {item.title}
-              </Link>
-            ))}
+            {area === "components" ? (
+              <>
+                {/* The strip on small screens stays flat. */}
+                <div className="contents md:hidden">{items.map(navLink)}</div>
+                <div className="hidden md:flex md:flex-col md:gap-2">
+                  {groups.map((group) => (
+                    <SidebarSection key={group.title} title={group.title} collapsible>
+                      {items.filter((item) => group.slugs.some((slug) => item.href === `/components/${slug}`)).map(navLink)}
+                    </SidebarSection>
+                  ))}
+                </div>
+              </>
+            ) : (
+              items.map(navLink)
+            )}
           </ScrollArea>
         )}
         <main className="flex min-h-0 min-w-0 flex-1 flex-col">

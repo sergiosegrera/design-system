@@ -8,7 +8,7 @@ import { CopyPrompt } from "@/components/demos/copy-prompt";
 import { CodeBlock } from "@/components/ui/code-block";
 import { Collapsible } from "@/components/ui/data";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { catalog } from "@/lib/catalog";
+import { catalog, ordered } from "@/lib/catalog";
 import { componentPrompt } from "@/lib/prompt";
 
 export const dynamicParams = false;
@@ -28,12 +28,12 @@ function Part({ title, children }: { title: string; children: React.ReactNode })
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const index = catalog.findIndex((item) => item.slug === slug);
-  const item = catalog[index];
+  const index = ordered.findIndex((item) => item.slug === slug);
+  const item = ordered[index];
   if (!item) notFound();
   const source = await readFile(join(process.cwd(), "components/ui", `${item.file}.tsx`), "utf8");
-  const previous = catalog[index - 1];
-  const next = catalog[index + 1];
+  const previous = ordered[index - 1];
+  const next = ordered[index + 1];
   return (
     // Keyed so a demo's state does not carry over to the next component.
     <article key={item.slug} className="mx-auto flex max-w-200 flex-col gap-8">
