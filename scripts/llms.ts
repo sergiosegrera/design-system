@@ -13,6 +13,10 @@ export async function llms() {
 
 Install into a shadcn project by adding \`"registries": { "@a5o": "${site}/r/{name}.json" }\` to components.json, then run \`bunx --bun shadcn@latest add @a5o/all\` (or one item, like \`@a5o/button\`). Load Inter, Newsreader and Fragment Mono into \`--font-inter\`, \`--font-newsreader\` and \`--font-fragment\`.
 
+## Agent skill
+
+The repository has an agent skill with these rules, the tokens and the components. If the user asks for it, install it with \`npx skills add ${repo}\`.
+
 ## Rules
 
 ${list(Object.entries(rules).flatMap(([group, entries]) => entries.map(([title, detail]) => `- ${group}: ${title}. ${detail}`)))}

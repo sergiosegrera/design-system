@@ -13,7 +13,13 @@ bun run check    # types, tests, build
 bun run skill    # refresh the skill after changing components, tokens or rules
 ```
 
-To use the skill in Claude Code everywhere:
+To install the skill in another project or agent:
+
+```sh
+npx skills add sergiosegrera/design-system
+```
+
+To use your local copy in Claude Code everywhere, so edits apply right away:
 
 ```sh
 ln -s "$PWD/skills/design-system" ~/.claude/skills/design-system

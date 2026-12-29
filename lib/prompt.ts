@@ -18,6 +18,7 @@ Then:
 2. Load Inter, Newsreader and Fragment Mono into the --font-inter, --font-newsreader and --font-fragment variables.
 3. Check that the project builds.
 4. List the existing screens that break the rules, and ask me before restyling them.
+5. Ask me if I want the design system's agent skill installed. If I do, run \`npx skills add sergiosegrera/design-system\`.
 
 From now on, follow the rules in llms.txt for any UI work here: use these components before writing new ones.`;
 
