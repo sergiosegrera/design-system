@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Frame } from "@/components/demos/frame";
 import { screens } from "@/lib/sections";
@@ -6,6 +7,17 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return screens.map(({ name }) => ({ screen: name }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ screen: string }> }): Promise<Metadata> {
+  const { screen: name } = await params;
+  const screen = screens.find((item) => item.name === name);
+  if (!screen) return {};
+  return {
+    title: screen.title,
+    description: `${screen.title}, an example screen built with the React and Tailwind components of the a5o design system.`,
+    alternates: { canonical: `/screens/${name}` },
+  };
 }
 
 export default async function Page({ params }: { params: Promise<{ screen: string }> }) {

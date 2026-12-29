@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AgentScreen } from "@/components/screens/agent";
 import { InboxScreen } from "@/components/screens/inbox";
@@ -29,6 +30,12 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return screens.map(({ name }) => ({ screen: name }));
+}
+
+// Demo content, and the same screen as /screens, so it stays out of search.
+export async function generateMetadata({ params }: { params: Promise<{ screen: string }> }): Promise<Metadata> {
+  const { screen: name } = await params;
+  return { title: screens.find((item) => item.name === name)?.title, robots: { index: false } };
 }
 
 export default async function Page({ params }: { params: Promise<{ screen: string }> }) {

@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { catalog } from "@/lib/catalog";
+
+export const metadata: Metadata = {
+  title: "Components",
+  description: "Every component in the a5o design system, built in React and Tailwind, with source and install commands.",
+  alternates: { canonical: "/components" },
+};
 
 export default function Page() {
   return (

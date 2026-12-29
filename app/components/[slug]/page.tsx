@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,6 +16,17 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return catalog.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const item = catalog.find((entry) => entry.slug === slug);
+  if (!item) return {};
+  return {
+    title: item.title,
+    description: `${item.about} A React and Tailwind component from the a5o design system, with source and install command.`,
+    alternates: { canonical: `/components/${slug}` },
+  };
 }
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {

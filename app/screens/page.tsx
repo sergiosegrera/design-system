@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { screens } from "@/lib/sections";
+
+export const metadata: Metadata = {
+  title: "Screens",
+  description: "Example app screens built with the a5o design system: coding agent, inbox, project board, dashboard and more.",
+  alternates: { canonical: "/screens" },
+};
 
 export default function Page() {
   return (
