@@ -817,9 +817,14 @@
       "type": "registry:ui",
       "title": "Sound",
       "description": "Optional interface sounds, synthesized in code.",
-      "dependencies": [],
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ],
       "registryDependencies": [
-        "sergiosegrera/design-system/theme"
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/button"
       ],
       "files": [
         {

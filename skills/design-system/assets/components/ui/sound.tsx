@@ -2,7 +2,10 @@
 
 // Short interface sounds, synthesized with the Web Audio API so there are no audio files.
 // Silent until a person turns them on with setSound(true).
-import { useEffect, useSyncExternalStore } from "react";
+import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@ui-sdk/react/dialog";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { cn, popupMotion } from "@/lib/cn";
+import { buttonClass } from "./button";
 
 type Note = {
   /** Pitch in Hz at the start, and where it slides to. */
@@ -50,6 +53,7 @@ export type SoundName = keyof typeof sounds;
 
 const key = "sound";
 const change = "soundchange";
+const notice = "soundnotice";
 let unsaved: boolean | undefined;
 
 export function soundOn() {
@@ -71,6 +75,45 @@ export function setSound(on: boolean) {
     unsaved = on;
   }
   window.dispatchEvent(new Event(change));
+  if (on) askForNotice();
+}
+
+// iPadOS says it is a Mac, and is told apart by its touch screen.
+const onIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.userAgent.includes("Macintosh") && navigator.maxTouchPoints > 1);
+
+/** iOS mutes these sounds in Silent Mode and a page can't tell, so say so the first time they are turned on. */
+function askForNotice() {
+  if (!onIOS()) return;
+  try {
+    if (localStorage.getItem(notice)) return;
+    localStorage.setItem(notice, "seen");
+  } catch {
+    // Storage is blocked, so it shows each time.
+  }
+  window.dispatchEvent(new Event(notice));
+}
+
+function SilentModeNotice() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const show = () => setOpen(true);
+    window.addEventListener(notice, show);
+    return () => window.removeEventListener(notice, show);
+  }, []);
+  return (
+    <Dialog open={open} onOpenChange={(next: boolean) => setOpen(next)}>
+      <DialogBackdrop />
+      <DialogContent className={cn(popupMotion, "fixed inset-0 z-50 m-auto h-fit w-105 max-w-[calc(100vw-32px)] rounded-xl bg-popover p-4 text-foreground shadow-float")}>
+        <DialogTitle className="font-medium">Turn off Silent Mode to hear sounds</DialogTitle>
+        <DialogDescription className="mt-2 text-muted-foreground">
+          Your device mutes these sounds while Silent Mode is on. You can turn it off with the button or switch on the side, or in Control Center.
+        </DialogDescription>
+        <div className="mt-4 flex justify-end">
+          <DialogClose className={buttonClass()}>Got it</DialogClose>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
 }
 
 function subscribe(notify: () => void) {
@@ -146,6 +189,8 @@ const choices = '[data-sound-hover], nav a, nav button, [role^="menuitem"], [rol
  * another click sound, or `data-sound="none"` to silence
  * the control. Call play("success"), play("error") or play("message")
  * yourself.
+ *
+ * It also holds the dialog that tells people on iPhone and iPad about Silent Mode.
  */
 export function Sounds() {
   useEffect(() => {
@@ -173,5 +218,5 @@ export function Sounds() {
       document.body.removeEventListener("click", click, true);
     };
   }, []);
-  return null;
+  return <SilentModeNotice />;
 }

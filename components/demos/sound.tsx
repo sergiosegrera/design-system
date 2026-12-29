@@ -33,7 +33,7 @@ export function SoundDemo() {
       </label>
       <ul className="flex flex-col gap-0.5">
         {Object.entries(uses).map(([name, use]) => (
-          <li key={name} className="flex h-14 items-center justify-between gap-4 rounded-xl bg-muted px-3">
+          <li key={name} className="flex min-h-14 items-center justify-between gap-4 rounded-xl bg-muted px-3 py-2">
             <div>
               <p className="font-mono">{name}</p>
               <p className="text-xs leading-5 text-muted-foreground">{use}</p>
