@@ -128,7 +128,7 @@ export function ColorPicker() {
   return (
     <Popover>
       <PopoverTrigger className={buttonClass("secondary")}>
-        <span className="size-3 rounded-full" style={{ background: color ? `var(--${color})` : "var(--border)" }} />
+        <span className="size-3 rounded-full" style={{ background: color ? `var(--${color})` : "var(--background)" }} />
         Color
       </PopoverTrigger>
       <PopoverContent aria-label="Pick a color" className={cn(popup, "p-3")}>

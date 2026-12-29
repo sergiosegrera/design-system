@@ -28,6 +28,10 @@
 - **No borders.** Separate with fill and space.
 - **Only floating layers have a shadow.** Menus, dialogs and toasts get one light shadow. Cards, rows and tables stay flat.
 
+## States
+
+- **An open control stays selected.** A select, menu or popover trigger keeps a selected fill for as long as what it opened is showing.
+
 ## Motion
 
 - **Motion shows where something came from.** Popups grow from their trigger, toasts rise from the edge, and a selection slides to the new choice. Nothing moves just for decoration.

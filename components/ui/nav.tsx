@@ -90,9 +90,9 @@ export function TopNav({ items }: { items: { label: string; links: { title: stri
       <NavigationMenuList className="flex gap-1">
         {items.map((item) => (
           <NavigationMenuItem key={item.label} value={item.label}>
-            <NavigationMenuTrigger className="group flex h-8 items-center gap-1 rounded-lg px-3 font-medium text-muted-foreground data-popup-open:bg-card data-popup-open:text-foreground">
+            <NavigationMenuTrigger className="group flex h-8 items-center gap-1 rounded-lg px-3 font-medium text-muted-foreground data-open:bg-card data-open:text-foreground">
               {item.label}
-              <ChevronDown aria-hidden className="size-3.5 transition-transform group-data-popup-open:rotate-180 motion-reduce:transition-none" />
+              <ChevronDown aria-hidden className="size-3.5 transition-transform group-data-open:rotate-180 motion-reduce:transition-none" />
             </NavigationMenuTrigger>
             <NavigationMenuContent className={slide}>
               {item.links.map((link) => (

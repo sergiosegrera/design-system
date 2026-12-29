@@ -94,7 +94,7 @@ export function Select({
 }: { items: string[]; label: string; placeholder?: string; defaultValue?: string; size?: ControlSize }) {
   return (
     <SelectBase defaultValue={defaultValue}>
-      <SelectTrigger aria-label={label} className={cn(control, controlSizes[size], "flex items-center justify-between gap-2 text-left")}>
+      <SelectTrigger aria-label={label} className={cn(control, controlSizes[size], "flex items-center justify-between gap-2 text-left data-open:bg-card")}>
         <SelectValue placeholder={placeholder} />
         <ChevronDown aria-hidden className="size-4 text-muted-foreground" />
       </SelectTrigger>

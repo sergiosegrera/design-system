@@ -7,8 +7,8 @@ import { cn } from "@/lib/cn";
 
 export const buttonVariants = {
   primary: "bg-foreground text-background",
-  secondary: "bg-card text-foreground",
-  ghost: "text-foreground hover:bg-hover",
+  secondary: "bg-card text-foreground data-open:bg-border",
+  ghost: "text-foreground hover:bg-hover data-open:bg-hover",
   destructive: "bg-tint text-destructive",
   link: "text-foreground underline underline-offset-4",
   brand: "bg-brand text-on-brand",
