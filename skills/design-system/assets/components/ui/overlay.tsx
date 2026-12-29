@@ -7,19 +7,75 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "@ui-sdk/react/menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
 import { Tooltip, TooltipContent, TooltipShortcut, TooltipTrigger } from "@ui-sdk/react/tooltip";
 import { Ban, Check, Maximize2, Share, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn, popupMotion } from "@/lib/cn";
 import { ScrollArea } from "./scroll-area";
 import { Button, buttonClass } from "./button";
 
 const floating = "rounded-xl bg-popover text-foreground shadow-float";
 const popup = cn(floating, popupMotion);
-const row = "flex h-8 items-center justify-between gap-4 rounded-lg px-2 data-highlighted:bg-border";
+const row = "flex h-8 items-center justify-between gap-4 rounded-lg px-2 data-highlighted:bg-border pointer-coarse:h-11";
 
+/** Touch has no hover, so holding a finger on a control shows its tip and doesn't press it. */
+function useLongPress(show: () => void, hide: () => void) {
+  const held = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const end = () => {
+    clearTimeout(timer.current);
+    if (!held.current) return;
+    // The click that follows the release must not reach the control. It arrives before the timer below.
+    const swallow = (event: Event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    document.addEventListener("click", swallow, { capture: true, once: true });
+    setTimeout(() => document.removeEventListener("click", swallow, { capture: true }), 100);
+    // Stays long enough to read after the finger lifts.
+    timer.current = setTimeout(() => {
+      held.current = false;
+      hide();
+    }, 1500);
+  };
+
+  return {
+    held,
+    props: {
+      "data-hold": "",
+      onPointerDown: (event: React.PointerEvent) => {
+        clearTimeout(timer.current);
+        held.current = false;
+        if (event.pointerType !== "touch") return;
+        timer.current = setTimeout(() => {
+          held.current = true;
+          show();
+        }, 500);
+      },
+      onPointerUp: end,
+      // A scroll takes the finger over.
+      onPointerCancel: end,
+      onContextMenu: (event: React.MouseEvent) => {
+        if (window.matchMedia("(pointer: coarse)").matches) event.preventDefault();
+      },
+    },
+  };
+}
+
+/** Wraps any control that passes its props on to the element it renders. */
 export function Hint({ label, shortcut, children }: { label: string; shortcut?: string; children: React.ReactElement }) {
+  const [open, setOpen] = useState(false);
+  const hold = useLongPress(() => setOpen(true), () => setOpen(false));
   return (
-    <Tooltip>
-      <TooltipTrigger render={children} />
+    <Tooltip
+      open={open}
+      onOpenChange={(next, details) => {
+        // Lifting the finger is not a press on the control, so it leaves the tip showing.
+        if (!next && hold.held.current) details.cancel();
+        else setOpen(next);
+      }}
+    >
+      <TooltipTrigger render={children} {...hold.props} />
       <TooltipContent className={cn(popupMotion, "flex items-center gap-2 rounded-lg bg-foreground px-2 py-1 text-xs text-background data-instant:transition-none")}>
         {label}
         {shortcut && <TooltipShortcut className="opacity-60">{shortcut}</TooltipShortcut>}
@@ -90,7 +146,7 @@ export function BottomSheet({ trigger, title, children }: { trigger: string; tit
     <Drawer side="bottom">
       <DrawerTrigger className={buttonClass("secondary")}>{trigger}</DrawerTrigger>
       <DrawerBackdrop />
-      <DrawerContent className="mx-auto mb-2 w-[calc(100%-16px)] max-w-105 rounded-xl bg-sheet px-5 pt-3 pb-6 text-foreground shadow-float">
+      <DrawerContent className="sheet-bleed mx-auto w-full max-w-105 rounded-t-xl bg-sheet px-5 pt-3 pb-8 text-foreground">
         <div aria-hidden className="mx-auto mb-4 h-1 w-8 rounded-full bg-border" />
         <DrawerTitle className="sr-only">{title}</DrawerTitle>
         {children}
@@ -132,7 +188,7 @@ export function ColorPicker() {
         Color
       </PopoverTrigger>
       <PopoverContent aria-label="Pick a color" className={cn(popup, "p-3")}>
-        <div className="flex gap-2">
+        <div className="flex gap-2 pointer-coarse:grid pointer-coarse:grid-cols-5">
           {swatches.map((name) => (
             <button
               key={name}
@@ -140,7 +196,7 @@ export function ColorPicker() {
               aria-label={name.replace("accent-", "")}
               aria-pressed={color === name}
               onClick={() => setColor(name)}
-              className="grid size-5 place-items-center rounded-full text-on-brand"
+              className="touch-target relative grid size-6 place-items-center rounded-full text-on-brand pointer-coarse:size-9"
               style={{ background: `var(--${name})` }}
             >
               {color === name && <Check className="size-3" />}

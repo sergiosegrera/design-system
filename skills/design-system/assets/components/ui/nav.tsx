@@ -14,7 +14,7 @@ export function TabBar({ tabs, label, size = "md" }: { tabs: { value: string; co
       <TabsList aria-label={label} className="group relative flex gap-1">
         <TabsIndicator className="absolute top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-lg bg-card transition-all duration-200 ease-out not-data-visible:hidden data-[activation-direction=none]:transition-none motion-reduce:transition-none" />
         {tabs.map((tab) => (
-          <TabsTab key={tab.value} value={tab.value} className={cn(controlSizes[size], "relative rounded-lg px-3 text-muted-foreground data-selected:bg-card data-selected:text-foreground group-has-data-visible:data-selected:bg-transparent")}>
+          <TabsTab key={tab.value} value={tab.value} className={cn(controlSizes[size], "touch-target relative rounded-lg px-3 text-muted-foreground data-selected:bg-card data-selected:text-foreground group-has-data-visible:data-selected:bg-transparent")}>
             {tab.value}
           </TabsTab>
         ))}
@@ -30,7 +30,7 @@ export function TabBar({ tabs, label, size = "md" }: { tabs: { value: string; co
 
 export function Pager({ pages }: { pages: number }) {
   const [page, setPage] = useState(2);
-  const step = "numeric grid size-8 place-items-center rounded-lg text-muted-foreground data-current:bg-card data-current:text-foreground aria-disabled:opacity-40";
+  const step = "touch-target relative numeric grid size-8 place-items-center rounded-lg text-muted-foreground data-current:bg-card data-current:text-foreground aria-disabled:opacity-40";
   return (
     <Pagination aria-label="Pages" pageCount={pages} page={page} onPageChange={setPage}>
       <PaginationList className="flex gap-1">
@@ -66,7 +66,7 @@ export function Breadcrumbs({ path }: { path: string[] }) {
           <Fragment key={crumb}>
             {index > 0 && <ChevronRight aria-hidden className="size-3.5 text-muted-foreground" />}
             <li>
-              <a href="#" aria-current={index === path.length - 1 ? "page" : undefined} className="rounded-lg px-2 py-1 text-muted-foreground hover:bg-card aria-[current]:font-medium aria-[current]:text-foreground">
+              <a href="#" aria-current={index === path.length - 1 ? "page" : undefined} className="touch-target relative rounded-lg px-2 py-1 text-muted-foreground hover:bg-card aria-[current]:font-medium aria-[current]:text-foreground">
                 {crumb}
               </a>
             </li>
@@ -90,7 +90,7 @@ export function TopNav({ items }: { items: { label: string; links: { title: stri
       <NavigationMenuList className="flex gap-1">
         {items.map((item) => (
           <NavigationMenuItem key={item.label} value={item.label}>
-            <NavigationMenuTrigger className="group flex h-8 items-center gap-1 rounded-lg px-3 font-medium text-muted-foreground data-open:bg-card data-open:text-foreground">
+            <NavigationMenuTrigger className="touch-target group relative flex h-8 items-center gap-1 rounded-lg px-3 font-medium text-muted-foreground data-open:bg-card data-open:text-foreground">
               {item.label}
               <ChevronDown aria-hidden className="size-3.5 transition-transform group-data-open:rotate-180 motion-reduce:transition-none" />
             </NavigationMenuTrigger>
@@ -119,7 +119,7 @@ export function FileTree({ nodes, label }: { nodes: Node[]; label: string }) {
       const Icon = node.children ? Folder : FileText;
       return (
         <TreeItem key={path} value={path}>
-          <TreeItemLabel className="group flex h-8 items-center gap-2 rounded-lg px-2 text-muted-foreground hover:bg-muted data-selected:bg-card data-selected:text-foreground">
+          <TreeItemLabel className="group flex h-8 items-center gap-2 rounded-lg px-2 text-muted-foreground pointer-coarse:h-11 hover:bg-muted data-selected:bg-card data-selected:text-foreground">
             {node.children ? (
               <TreeItemIndicator>
                 <ChevronRight className="size-3.5 transition-transform group-data-expanded:rotate-90 motion-reduce:transition-none" />
@@ -143,7 +143,7 @@ export function FileTree({ nodes, label }: { nodes: Node[]; label: string }) {
 
 export function SidebarItem({ icon: Icon, label, active, onClick }: { icon?: typeof Folder; label: string; active?: boolean; onClick?: () => void }) {
   return (
-    <button type="button" onClick={onClick} aria-current={active ? "page" : undefined} className={cn("flex h-8 w-52 items-center gap-2 rounded-lg px-2 font-medium", active ? "bg-muted text-foreground" : "text-muted-foreground")}>
+    <button type="button" onClick={onClick} aria-current={active ? "page" : undefined} className={cn("flex h-8 pointer-coarse:h-11 w-52 items-center gap-2 rounded-lg px-2 font-medium", active ? "bg-muted text-foreground" : "text-muted-foreground")}>
       {Icon && <Icon aria-hidden className="size-4" />}
       {label}
     </button>

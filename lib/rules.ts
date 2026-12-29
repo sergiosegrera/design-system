@@ -24,6 +24,9 @@ export const rules = {
     ["No borders", "Separate with fill and space."],
     ["Only floating layers have a shadow", "Menus, dialogs and toasts get one light shadow. Cards, rows and tables stay flat."],
   ],
+  Touch: [["Tap targets are 44px", "On touch screens, small controls take taps across at least 44px without looking bigger (touch-target). Stacked rows and grids grow instead, so their targets don't overlap."]],
+  Sheets: [["A bottom sheet never shows its end", "It sits flush with the bottom edge, rounds only its top corners and carries on below, even when dragged up."]],
+  Tooltips: [["Hold to read on touch", "Hovering shows a tip with a mouse. On a touch screen, holding the control shows it without pressing."]],
   States: [["An open control stays selected", "A select, menu or popover trigger keeps a selected fill for as long as what it opened is showing."]],
   Motion: [
     ["Motion shows where something came from", "Popups grow from their trigger, toasts rise from the edge, and a selection slides to the new choice. Nothing moves just for decoration."],

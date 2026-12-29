@@ -122,6 +122,24 @@
           "font-variant-numeric": "tabular-nums",
           "letter-spacing": "0.025em"
         },
+        "@utility touch-target": {
+          "@media (pointer: coarse)": {
+            "&::after": {
+              "content": "\"\"",
+              "position": "absolute",
+              "inset": "min(0px, calc(50% - 22px))"
+            }
+          }
+        },
+        "@utility sheet-bleed": {
+          "box-shadow": "0 48px 0 var(--sheet), 0 96px 0 var(--sheet), 0 144px 0 var(--sheet), 0 192px 0 var(--sheet), 0 240px 0 var(--sheet), 0 288px 0 var(--sheet), 0 336px 0 var(--sheet), 0 384px 0 var(--sheet), var(--shadow-float)"
+        },
+        "@media (pointer: coarse)": {
+          "[data-hold]": {
+            "user-select": "none",
+            "-webkit-touch-callout": "none"
+          }
+        },
         "@layer base": {
           "html, body": {
             "overscroll-behavior": "none"

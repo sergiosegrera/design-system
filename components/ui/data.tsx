@@ -47,7 +47,7 @@ export function StatusTag({ status }: { status: keyof typeof statuses }) {
 export function Collapsible({ summary, children }: { summary: string; children: React.ReactNode }) {
   return (
     <CollapsibleBase>
-      <CollapsibleTrigger className="group -my-1 flex h-6 items-center gap-1 text-xs text-muted-foreground">
+      <CollapsibleTrigger className="touch-target group relative -my-1 flex h-6 items-center gap-1 text-xs text-muted-foreground">
         {summary}
         <ChevronDown aria-hidden className="size-3 transition-transform group-data-panel-open:rotate-180 motion-reduce:transition-none" />
       </CollapsibleTrigger>
@@ -98,7 +98,7 @@ export function DataTable({ tasks }: { tasks: Task[] }) {
         {tasks.map((task) => {
           const Icon = taskIcons[task.status];
           return (
-            <tr key={task.title} className="[&>td]:h-8 [&>td]:px-2">
+            <tr key={task.title} className="[&>td]:h-8 [&>td]:px-2 pointer-coarse:[&>td]:h-11">
               <td>
                 <Checkbox
                   label={<span className="sr-only">Select {task.title}</span>}
@@ -121,7 +121,7 @@ export function DataTable({ tasks }: { tasks: Task[] }) {
               </td>
               <td className="numeric text-right text-muted-foreground">{task.due}</td>
               <td>
-                <button type="button" aria-label={`More for ${task.title}`} className="grid size-6 place-items-center rounded-sm text-muted-foreground">
+                <button type="button" aria-label={`More for ${task.title}`} className="touch-target relative grid size-6 place-items-center rounded-sm text-muted-foreground">
                   <Ellipsis className="size-4" />
                 </button>
               </td>
@@ -184,7 +184,7 @@ export function Timeline({ spans, label }: { spans: Span[]; label: string }) {
   return (
     <Waterfall aria-label={label} items={items} defaultValue={spans[0]?.value} className="w-full max-w-160">
       {spans.map((span) => (
-        <WaterfallRow key={span.value} value={span.value} className="grid h-7 grid-cols-[220px_1fr_64px] items-center rounded-lg data-selected:bg-muted">
+        <WaterfallRow key={span.value} value={span.value} className="grid h-7 pointer-coarse:h-11 grid-cols-[220px_1fr_64px] items-center rounded-lg data-selected:bg-muted">
           <WaterfallRowHeader className="flex items-center gap-2 overflow-hidden whitespace-nowrap" style={{ paddingLeft: 8 + (span.level ?? 0) * 12 }}>
             <span className="rounded-sm bg-muted px-1.5 font-mono text-xs" style={{ color: `var(--${span.color})` }}>
               {span.kind}

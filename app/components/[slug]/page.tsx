@@ -61,8 +61,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </Collapsible>
       </Part>
       <nav aria-label="Previous and next" className="flex justify-between">
-        {previous ? <Link href={`/components/${previous.slug}`} className="flex items-center gap-2 rounded-lg bg-muted px-3 py-1.5 font-medium"><ArrowLeft aria-hidden className="size-4" />{previous.title}</Link> : <span />}
-        {next && <Link href={`/components/${next.slug}`} className="flex items-center gap-2 rounded-lg bg-muted px-3 py-1.5 font-medium">{next.title}<ArrowRight aria-hidden className="size-4" /></Link>}
+        {previous ? <Link href={`/components/${previous.slug}`} className="touch-target relative flex items-center gap-2 rounded-lg bg-muted px-3 py-1.5 font-medium"><ArrowLeft aria-hidden className="size-4" />{previous.title}</Link> : <span />}
+        {next && <Link href={`/components/${next.slug}`} className="touch-target relative flex items-center gap-2 rounded-lg bg-muted px-3 py-1.5 font-medium">{next.title}<ArrowRight aria-hidden className="size-4" /></Link>}
       </nav>
     </article>
   );

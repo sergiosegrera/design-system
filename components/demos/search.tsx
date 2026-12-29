@@ -35,7 +35,7 @@ export function SiteSearch() {
       <DialogTrigger
         shortcut="mod+k"
         aria-label="Search"
-        className="flex size-8 shrink-0 items-center justify-center gap-2 rounded-lg bg-muted text-muted-foreground sm:w-48 sm:justify-start sm:px-2 lg:w-64"
+        className="touch-target relative flex size-8 shrink-0 items-center justify-center gap-2 rounded-lg bg-muted text-muted-foreground sm:w-48 sm:justify-start sm:px-2 lg:w-64"
       >
         <Search aria-hidden className="size-4" />
         <span className="hidden flex-1 text-left sm:block">Search...</span>
@@ -58,7 +58,7 @@ export function SiteSearch() {
                 <CommandGroup key={group.label}>
                   <CommandGroupLabel className="block px-2 py-1 text-xs text-muted-foreground">{group.label}</CommandGroupLabel>
                   {group.items.map((item) => (
-                    <CommandItem key={item.href} value={item.href} keywords={[item.title]} className="flex h-8 items-center rounded-lg px-2 data-highlighted:bg-border">
+                    <CommandItem key={item.href} value={item.href} keywords={[item.title]} className="flex h-8 items-center rounded-lg px-2 data-highlighted:bg-border pointer-coarse:h-11">
                       {item.title}
                     </CommandItem>
                   ))}
