@@ -633,7 +633,7 @@ export const demos: Record<Slug, () => React.ReactNode> = {
   "cookie-consent": () => <ConsentDemo />,
   "data-table": () => <div className="w-full"><DataTable search="Search tasks" filters={taskFilters} data={tasks} columns={taskColumns} getRowId={(task) => task.title} rowName={(task) => task.title} /></div>,
   "detail-list": () => <DetailList rows={trace} />,
-  dialog: () => <ConfirmDialog trigger="Delete chat" title="Delete this chat?" description="This removes the chat and its files. You can’t undo it." />,
+  dialog: () => <ConfirmDialog trigger="Delete chat" title="Delete this chat?" description="This removes the chat and its files. You cannot undo it." />,
   "drag-and-drop": () => <DragAndDropDemo />,
   "dropdown-menu": () => <ActionMenu trigger="Open menu" items={[{ label: "Rename" }, { label: "Duplicate" }, { label: "Delete", destructive: true }]} />,
   dropzone: () => <Dropzone />,

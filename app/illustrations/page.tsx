@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const principles = [
-  ["One idea", "One subject that reads in a second."],
+  ["One idea", "One subject you understand in a second."],
   ["Symbols, not scenes", "Flat front view, one simple form repeated."],
   ["Cute, not childish", "Dot eyes and no mouth. No animals or jokes."],
   ["Only lines", "No background or fills. The drawing takes the text color."],

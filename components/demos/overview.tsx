@@ -60,7 +60,7 @@ export function Overview() {
         <Illustration src="/illustrations/hands.png" />
         <h1 className="max-w-160 font-serif text-3xl leading-9 text-balance">A flat, monochrome design system for apps people work in all day</h1>
         <p className="max-w-140 text-muted-foreground text-balance">
-          {catalog.length} components in React and Tailwind, with charts, chat and agent pieces, optional sounds and trackpad gestures. Copy them into your project with shadcn.
+          {catalog.length} components in React and Tailwind, with charts, chat and agent components, optional sounds and trackpad gestures. Copy them into your project with shadcn.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2">
           <CopyPrompt prompt={onboarding} />

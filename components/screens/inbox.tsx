@@ -24,8 +24,8 @@ const mail: Mail[] = [
 ];
 
 const drafts: Record<string, string> = {
-  contract: "Hi Priya,\n\nThe deposit fits the budget. I’ll sign today.\n\nSergio",
-  upload: "Hi Jonas,\n\nWe found the cause and a fix is in review. It will be live before Thursday.\n\nSergio",
+  contract: "Hey Priya,\n\nThe deposit fits the budget, I will sign today.\n\nThanks,\nSergio",
+  upload: "Hey Jonas,\n\nWe found the cause and a fix is in review. It will be live before Thursday.\n\nCheers,\nSergio",
 };
 
 const folders = [["Inbox", Inbox], ["Starred", Star], ["Snoozed", Clock], ["Sent", Send], ["Archive", Archive]] as const;
@@ -141,7 +141,7 @@ export function InboxScreen() {
               >
                 <Textarea aria-label="Reply" placeholder={`Reply to ${current.from}...`} value={reply} onValueChange={setReply} />
                 <div className="flex justify-between gap-2">
-                  <Button type="button" variant="secondary" icon={<Sparkles aria-hidden className="size-4" />} onClick={() => setReply(drafts[current.id] ?? "Thanks, I’ll take a look today.\n\nSergio")}>
+                  <Button type="button" variant="secondary" icon={<Sparkles aria-hidden className="size-4" />} onClick={() => setReply(drafts[current.id] ?? "Thanks, I will take a look today.\n\nSergio")}>
                     Draft a reply
                   </Button>
                   <Button type="submit" disabled={!reply.trim()} data-sound="success">

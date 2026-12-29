@@ -18,19 +18,19 @@
 ## Spacing
 
 - **A 4px grid.** Every gap and padding is 2, 4, 8, 12, 16, 24 or 32. 2 is only for stacked list rows.
-- **Closer means related.** Space inside a group is always smaller than the space around it.
+- **Keep related things closer.** Space inside a group is always smaller than the space around it.
 - **States never change size.** Loading, done and failed keep the same height, so nothing below them moves.
 - **Edges line up.** Icons and text at the edge of a card sit on its padding, on both sides.
 - **Four corner sizes.** 4 for checkboxes and keys. 8 for controls and blocks inside content. 12 for cards, menus and dialogs. Full for circles and switches.
 - **One filled container per block.** A code block or card is a single rounded fill. Data tables fill only the header.
-- **Text stacks itself.** A title and its detail have no gap. Line height separates them.
+- **No gap between a title and its detail.** Line height separates them.
 - **Fixed heights.** Controls are 32 by default, 28 when small and 36 when large. Small buttons and chips can be 24. File rows are 56.
 - **No borders.** Separate with fill and space.
 - **Only floating layers have a shadow.** Menus, dialogs and toasts get one light shadow. Cards, rows and tables stay flat.
 
 ## Touch
 
-- **Tap targets are 44px.** On touch screens, small controls take taps across at least 44px without looking bigger (touch-target). Stacked rows and grids grow instead, so their targets don't overlap.
+- **Tap targets are 44px.** On touch screens, small controls take taps across at least 44px without looking bigger (touch-target). Stacked rows and grids grow instead, so their targets do not overlap.
 
 ## Gestures
 
@@ -39,15 +39,15 @@
 
 ## Width
 
-- **Capped on a page, full in a pane.** Components keep a readable width by default. In a panel, column or pane that should be filled, pass fill. Don’t override the cap with a class.
+- **Capped on a page, full in a pane.** Components keep a readable width by default. In a panel, column or pane that should be filled, pass fill. Do not override the cap with a class.
 
 ## Pointer
 
-- **Anything clickable shows a pointer.** Options, menu items, tabs and labelled choices as much as buttons and links. Disabled ones don't.
+- **Anything clickable shows a pointer.** Options, menu items, tabs and labelled choices as much as buttons and links. Disabled ones do not.
 
 ## Sheets
 
-- **A bottom sheet never shows its end.** It sits flush with the bottom edge, rounds only its top corners and carries on below, even when dragged up.
+- **A bottom sheet runs past the bottom of the screen.** It sits flush with the bottom edge, rounds only its top corners and carries on below, even when dragged up.
 
 ## Tooltips
 
@@ -67,7 +67,7 @@
 ## Sound
 
 - **Sound is off until asked for.** Give people a switch and remember the answer. Nothing may depend on hearing it.
-- **Sounds answer actions.** Clicks, choices and results, and the faintest flicker when the pointer moves between choices in a list. Never typing, scrolling or something merely appearing.
+- **Sounds answer actions.** Clicks, choices and results, and a very faint tick when the pointer moves between choices in a list. Never typing, scrolling or something merely appearing.
 - **Quiet and short.** Under a third of a second. One sound per action.
 
 ## Editing
