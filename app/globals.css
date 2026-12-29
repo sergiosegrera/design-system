@@ -2,6 +2,12 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
+/* The page stops at its ends instead of bouncing past them. A framed screen still passes the wheel on. */
+html:not([data-framed]),
+html:not([data-framed]) body {
+  overscroll-behavior: none;
+}
+
 /* No native scrollbars. ScrollArea draws its own thumb. */
 * {
   scrollbar-width: none;
@@ -39,13 +45,12 @@ body {
 [data-slot="scroll-area-viewport"].fade {
   --scroll-area-overflow-y-start: inherit;
   --scroll-area-overflow-y-end: inherit;
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    #000 min(32px, var(--scroll-area-overflow-y-start, 0px)),
-    #000 calc(100% - min(32px, var(--scroll-area-overflow-y-end, 0px))),
-    transparent
-  );
+  --scroll-area-overflow-x-start: inherit;
+  --scroll-area-overflow-x-end: inherit;
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 min(32px, var(--scroll-area-overflow-y-start, 0px)), #000 calc(100% - min(32px, var(--scroll-area-overflow-y-end, 0px))), transparent),
+    linear-gradient(to right, transparent, #000 min(32px, var(--scroll-area-overflow-x-start, 0px)), #000 calc(100% - min(32px, var(--scroll-area-overflow-x-end, 0px))), transparent);
+  mask-composite: intersect;
 }
 
 [data-slot="drawer-backdrop"],

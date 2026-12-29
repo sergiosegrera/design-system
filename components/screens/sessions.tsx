@@ -34,6 +34,11 @@ const rows: [string, Status | null, "Claude Opus 5.5" | "Gemini 3.8 Flash", numb
   ["Three days in Oaxaca", "review", "Gemini 3.8 Flash", 18, 1, "04:31"],
   ["Forecast January sales by region", null, "Claude Opus 5.5", 4, 0, "04:10"],
   ["Plan a food tour of Naples", null, "Gemini 3.8 Flash", 9, 0, "03:55"],
+  ["Top sellers in Ontario last quarter", "reviewed", "Claude Opus 5.5", 7, 0, "03:40"],
+  ["Road trip from Lima to Cusco", null, "Gemini 3.8 Flash", 11, 0, "03:12"],
+  ["Which campaigns paid for themselves", "review", "Claude Opus 5.5", 5, 1, "02:48"],
+  ["A week in Porto in the spring", "reviewed", "Gemini 3.8 Flash", 13, 0, "02:30"],
+  ["Stock that has not moved since June", null, "Claude Opus 5.5", 3, 0, "01:57"],
 ];
 
 const spans = [
@@ -49,7 +54,8 @@ export function SessionsScreen() {
   const filters = [["all", "All", 290], ["review", "Needs review", 12], ["reviewing", "In review", 3], ["reviewed", "Reviewed", 41]] as const;
   return (
     <div className="flex h-dvh">
-      <aside className="flex w-56 shrink-0 flex-col gap-4 overflow-auto p-2">
+      <aside className="flex w-56 shrink-0 flex-col">
+        <ScrollArea label="Sections" className="flex-1" contentClassName="flex flex-col gap-4 p-2">
         <p className="flex items-center gap-2 px-2 pt-2 font-semibold">
           <Dog aria-hidden className="size-5" /> My AI app
         </p>
@@ -60,6 +66,7 @@ export function SessionsScreen() {
             ))}
           </div>
         ))}
+        </ScrollArea>
       </aside>
       <main className="flex min-w-0 flex-1 flex-col gap-3 p-4">
         <div className="flex items-center gap-2">

@@ -1,0 +1,67 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ComponentDemo } from "@/components/demos";
+import { CopyPrompt } from "@/components/demos/copy-prompt";
+import { CodeBlock } from "@/components/ui/agent";
+import { Collapsible } from "@/components/ui/data";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { catalog } from "@/lib/catalog";
+import { componentPrompt } from "@/lib/prompt";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return catalog.map(({ slug }) => ({ slug }));
+}
+
+function Part({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="flex min-w-0 flex-col gap-3">
+      <h2 className="text-xs font-medium text-muted-foreground">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const index = catalog.findIndex((item) => item.slug === slug);
+  const item = catalog[index];
+  if (!item) notFound();
+  const source = await readFile(join(process.cwd(), "components/ui", `${item.file}.tsx`), "utf8");
+  const previous = catalog[index - 1];
+  const next = catalog[index + 1];
+  return (
+    // Keyed so a demo's state does not carry over to the next component.
+    <article key={item.slug} className="mx-auto flex max-w-200 flex-col gap-8">
+      <header className="flex flex-col gap-1">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h1 className="font-serif text-3xl leading-9">{item.title}</h1>
+          <CopyPrompt prompt={componentPrompt(item.title, item.file)} />
+        </div>
+        <p className="text-muted-foreground">{item.about}</p>
+      </header>
+      <ScrollArea label="Preview" className="rounded-xl bg-muted/40" contentClassName="flex min-h-80 items-center justify-center-safe p-6 md:p-10 [&_td]:whitespace-nowrap">
+        <ComponentDemo slug={item.slug} />
+      </ScrollArea>
+      <Part title="Installation">
+        <CodeBlock className="max-w-none" file="Terminal" code={`bunx --bun shadcn@latest add @a5o/${item.file}`} />
+      </Part>
+      <Part title="Usage">
+        <CodeBlock className="max-w-none" file="tsx" code={`import { ${item.use} } from "@/components/ui/${item.file}"`} />
+      </Part>
+      <Part title="Source">
+        <Collapsible summary={`components/ui/${item.file}.tsx`}>
+          <CodeBlock className="max-w-none" file={`${item.file}.tsx`} code={source.trimEnd()} />
+        </Collapsible>
+      </Part>
+      <nav aria-label="Previous and next" className="flex justify-between">
+        {previous ? <Link href={`/components/${previous.slug}`} className="flex items-center gap-2 rounded-lg bg-muted px-3 py-1.5 font-medium"><ArrowLeft aria-hidden className="size-4" />{previous.title}</Link> : <span />}
+        {next && <Link href={`/components/${next.slug}`} className="flex items-center gap-2 rounded-lg bg-muted px-3 py-1.5 font-medium">{next.title}<ArrowRight aria-hidden className="size-4" /></Link>}
+      </nav>
+    </article>
+  );
+}

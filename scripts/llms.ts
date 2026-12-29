@@ -1,6 +1,7 @@
 // Writes public/llms.txt: what an agent needs to use the design system, from the same sources as the site.
 import { rules } from "../lib/rules";
-import { screens, sections, site, titles } from "../lib/sections";
+import { catalog } from "../lib/catalog";
+import { screens, site } from "../lib/sections";
 import { registry, repo } from "./registry";
 
 export async function llms() {
@@ -24,7 +25,8 @@ ${list(items.map((item) => `- [${item.name}](${site}/r/${item.name}.json): ${ite
 
 ## Examples
 
-${list(sections.map((section) => `- [${titles[section]}](${site}${section === "foundations" ? "/" : `/${section}`}): components on the site`))}
+- [Foundations](${site}/): tokens and rules
+${list(catalog.map((item) => `- [${item.title}](${site}/components/${item.slug}): ${item.about}`))}
 ${list(screens.map((screen) => `- [${screen.title} screen](${site}/screens/${screen.name}): a full sample screen`))}
 
 ## Source

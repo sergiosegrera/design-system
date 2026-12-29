@@ -60,6 +60,7 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
       css: {
         "@utility numeric": { "font-variant-numeric": "tabular-nums", "letter-spacing": "0.025em" },
         "@layer base": {
+          "html, body": { "overscroll-behavior": "none" },
           "*": { "scrollbar-width": "none" },
           ":focus-visible": { outline: "1.5px solid var(--accent-blue)", "outline-offset": "0" },
           "::selection": { background: "color-mix(in srgb, var(--accent-blue) 28%, transparent)" },

@@ -14,7 +14,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html lang="en" className={`${inter.variable} ${newsreader.variable} ${fragment.variable}`} suppressHydrationWarning>
       <head>
         {/* Before first paint, so a saved theme doesn't flash. */}
-        <script dangerouslySetInnerHTML={{ __html: "const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t" }} />
+        <script dangerouslySetInnerHTML={{ __html: "if(self!==top)document.documentElement.dataset.framed='';const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t" }} />
       </head>
       <body>
         <Shell>{children}</Shell>

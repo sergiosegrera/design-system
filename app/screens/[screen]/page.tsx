@@ -1,23 +1,6 @@
 import { notFound } from "next/navigation";
-import { DashboardScreen } from "@/components/screens/dashboard";
-import { MeetingsScreen } from "@/components/screens/meetings";
-import { MobileScreen } from "@/components/screens/mobile";
-import { SessionsScreen } from "@/components/screens/sessions";
-import { SignInScreen } from "@/components/screens/sign-in";
-import { TeamScreen } from "@/components/screens/team";
-import { ChatScreen, SettingsScreen } from "@/components/screens/work";
-import { screens, type Screen } from "@/lib/sections";
-
-const views: Record<Screen, () => React.ReactNode> = {
-  chat: ChatScreen,
-  settings: SettingsScreen,
-  dashboard: DashboardScreen,
-  sessions: SessionsScreen,
-  team: TeamScreen,
-  meetings: MeetingsScreen,
-  "sign-in": SignInScreen,
-  mobile: MobileScreen,
-};
+import { Frame } from "@/components/demos/frame";
+import { screens } from "@/lib/sections";
 
 export const dynamicParams = false;
 
@@ -26,8 +9,18 @@ export function generateStaticParams() {
 }
 
 export default async function Page({ params }: { params: Promise<{ screen: string }> }) {
-  const { screen } = await params;
-  const View = views[screen as Screen];
-  if (!View) notFound();
-  return <View />;
+  const { screen: name } = await params;
+  const screen = screens.find((item) => item.name === name);
+  if (!screen) notFound();
+  return (
+    <div className="flex max-w-280 flex-col gap-4">
+      <div className="flex items-center justify-between gap-4" style={{ maxWidth: screen.width }}>
+        <h1 className="font-serif text-3xl leading-9">{screen.title}</h1>
+        <a href={`/view/${screen.name}`} className="flex h-8 items-center rounded-lg bg-muted px-3 font-medium whitespace-nowrap">
+          Open full screen
+        </a>
+      </div>
+      <Frame key={screen.name} src={`/view/${screen.name}`} title={screen.title} width={screen.width} height={screen.height} />
+    </div>
+  );
 }

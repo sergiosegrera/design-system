@@ -1,17 +1,22 @@
 import { describe, expect, mock, test } from "bun:test";
 import { renderToString } from "react-dom/server";
-import { SectionDemos } from "../components/demos";
+import { ComponentDemo, Foundations } from "../components/demos";
 import { copies } from "../scripts/sync-skill";
-import { sections } from "../lib/sections";
+import { catalog } from "../lib/catalog";
 import { registry, serialize } from "../scripts/registry";
 
 mock.module("next/navigation", () => ({ usePathname: () => "/" }));
 
-describe("every section renders on the server", () => {
-  for (const section of sections) {
-    test(section, () => {
-      const html = renderToString(<SectionDemos section={section} />);
-      expect(html.length).toBeGreaterThan(200);
+describe("every page renders on the server", () => {
+  test("foundations", () => {
+    expect(renderToString(<Foundations />).length).toBeGreaterThan(200);
+  });
+  for (const { slug, file, use } of catalog) {
+    test(slug, async () => {
+      expect(renderToString(<ComponentDemo slug={slug} />).length).toBeGreaterThan(0);
+      // The import shown on the page must exist.
+      const module = await import(`../components/ui/${file}`);
+      for (const name of use.split(", ")) expect(module[name], name).toBeDefined();
     });
   }
 });

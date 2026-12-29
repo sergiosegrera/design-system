@@ -6,6 +6,21 @@ import { Button } from "@/components/ui/button";
 import { Composer } from "@/components/ui/chat";
 import { Avatar } from "@/components/ui/data";
 import { cn } from "@/lib/cn";
+import { ScrollArea } from "@/components/ui/scroll-area";
+
+const earlier = [
+  ["Sam", "Mon", "Draft of the pricing page is in the folder."],
+  ["Alex", "Mon", "Reading it now."],
+  ["Maya", "Mon", "The second section is much clearer."],
+  ["Sam", "Mon", "I cut it in half."],
+  ["Alex", "Mon", "Ship it after the release."],
+  ["Maya", "8:02", "Morning. The build is green again."],
+  ["Sam", "8:10", "Nice. I will start on the release notes after standup."],
+  ["Alex", "8:14", "I am looking at the upload reports from last night."],
+  ["Maya", "8:31", "Two more came in, both large files."],
+  ["Sam", "8:45", "Standup in five."],
+  ["Maya", "9:05", "Notes from standup are in the channel doc."],
+] as const;
 
 function Message({ who, time, children }: { who: string; time: string; children: React.ReactNode }) {
   return (
@@ -66,7 +81,12 @@ export function TeamScreen() {
             <Search className="size-4 text-muted-foreground" />
           </Button>
         </header>
-        <div className="flex min-h-0 flex-1 flex-col justify-end gap-4 overflow-hidden pb-4">
+        <ScrollArea label="Messages" className="flex-1" contentClassName="flex min-h-full flex-col justify-end gap-4 pb-4" stickToEnd>
+          {earlier.map(([who, time, text]) => (
+            <Message key={time} who={who} time={time}>
+              <p>{text}</p>
+            </Message>
+          ))}
           <Message who="Sam" time="9:12">
             <p>Release notes are up for review.</p>
             {reactions(["👍 3", "👀 5"])}
@@ -86,7 +106,7 @@ export function TeamScreen() {
               <p>{text}</p>
             </Message>
           ))}
-        </div>
+        </ScrollArea>
         <Composer placeholder={`Message #${channel}`} onSend={(text) => setSent((now) => [...now, text])} />
       </main>
       {thread && (

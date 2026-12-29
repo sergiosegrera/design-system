@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/form";
 import { BottomNav } from "@/components/ui/nav";
 import { BottomSheet } from "@/components/ui/overlay";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const days = [
   ["Today", [["Cafe Olimpico", "Coffee", Coffee, "−$4.50"], ["Metro", "Groceries", ShoppingBasket, "−$62.18"]]],
@@ -15,7 +16,8 @@ const days = [
 export function MobileScreen() {
   const [filter, setFilter] = useState("All");
   return (
-    <div className="mx-auto min-h-dvh max-w-105 px-4 pt-10 pb-24">
+    <div className="mx-auto flex h-dvh max-w-105 flex-col">
+      <ScrollArea label="Transactions" className="flex-1" contentClassName="px-4 pt-10 pb-24">
       <h1 className="font-serif text-3xl leading-9">Transactions</h1>
       <div className="mt-4">
         <SegmentedControl label="Show" items={["All", "Spending", "Income"]} value={filter} onValueChange={(next: string | null) => setFilter(next ?? "All")} />
@@ -56,6 +58,7 @@ export function MobileScreen() {
           </div>
         </BottomSheet>
       </div>
+      </ScrollArea>
       <div className="fixed inset-x-0 bottom-4 flex justify-center">
         <BottomNav />
       </div>

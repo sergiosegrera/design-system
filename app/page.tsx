@@ -1,5 +1,10 @@
-import { SectionPage } from "@/components/demos/page";
+import { Foundations } from "@/components/demos";
 
 export default function Page() {
-  return <SectionPage section="foundations" />;
+  return (
+    <div className="flex max-w-200 flex-col gap-8">
+      <h1 className="font-serif text-3xl leading-9">Foundations</h1>
+      <Foundations />
+    </div>
+  );
 }

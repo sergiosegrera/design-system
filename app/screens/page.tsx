@@ -1,21 +1,19 @@
-import { Frame } from "@/components/demos/frame";
+import Link from "next/link";
 import { screens } from "@/lib/sections";
 
 export default function Page() {
   return (
-    <div className="flex max-w-280 flex-col gap-8">
+    <div className="flex max-w-200 flex-col gap-6">
       <h1 className="font-serif text-3xl leading-9">Screens</h1>
-      {screens.map((screen) => (
-        <section key={screen.name} className="flex flex-col gap-3">
-          <h2 className="flex items-center justify-between text-xs font-medium text-muted-foreground" style={{ maxWidth: screen.width }}>
-            {screen.title}
-            <a href={`/screens/${screen.name}`} className="rounded-lg px-2 py-1 hover:bg-muted">
-              Open
-            </a>
-          </h2>
-          <Frame src={`/screens/${screen.name}`} title={screen.title} width={screen.width} height={screen.height} />
-        </section>
-      ))}
+      <ul className="grid gap-2 sm:grid-cols-2">
+        {screens.map((screen) => (
+          <li key={screen.name}>
+            <Link href={`/screens/${screen.name}`} className="flex h-16 items-center rounded-xl bg-muted px-4 font-medium">
+              {screen.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { Tooltip, TooltipContent, TooltipShortcut, TooltipTrigger } from "@ui-sd
 import { Ban, Check, Maximize2, Share, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
+import { ScrollArea } from "./scroll-area";
 import { Button, buttonClass } from "./button";
 
 const floating = "rounded-xl bg-popover text-foreground shadow-float";
@@ -77,7 +78,7 @@ export function SideDrawer({ trigger, title, header, children }: { trigger: stri
             <X className="size-4" />
           </DrawerClose>
         </div>
-        <div className="min-h-0 flex-1 overflow-auto">{children}</div>
+        <ScrollArea label={title} className="flex-1">{children}</ScrollArea>
       </DrawerContent>
     </Drawer>
   );

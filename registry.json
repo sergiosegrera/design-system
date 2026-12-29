@@ -116,6 +116,9 @@
           "letter-spacing": "0.025em"
         },
         "@layer base": {
+          "html, body": {
+            "overscroll-behavior": "none"
+          },
           "*": {
             "scrollbar-width": "none"
           },
@@ -162,6 +165,7 @@
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
         "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/scroll-area",
         "sergiosegrera/design-system/button"
       ],
       "files": [
@@ -365,6 +369,7 @@
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
         "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/scroll-area",
         "sergiosegrera/design-system/button"
       ],
       "files": [

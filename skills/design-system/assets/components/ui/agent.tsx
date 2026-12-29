@@ -4,6 +4,7 @@ import { FileInput, FileInputDropzone, FileInputItem, FileInputItemRemove, FileI
 import { Copy, FileText, Terminal, Upload, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
+import { ScrollArea } from "./scroll-area";
 import { Button, buttonClass } from "./button";
 
 export function ToolCall({ verb, target }: { verb: string; target: string }) {
@@ -20,10 +21,10 @@ const keywords = /(\b(?:const|let|for|of|if|await|return|function|import|from)\b
 
 const tone = (token: string) => (token.startsWith('"') ? "text-accent-green" : /^(const|let|for|of|if|await|return|function|import|from)$/.test(token) ? "text-accent-purple" : "text-accent-blue");
 
-export function CodeBlock({ file, code }: { file: string; code: string }) {
+export function CodeBlock({ file, code, className }: { file: string; code: string; className?: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <figure className="w-full max-w-120 rounded-lg bg-muted p-3">
+    <figure className={cn("w-full max-w-120 rounded-lg bg-muted p-3", className)}>
       <figcaption className="flex items-center justify-between text-xs text-muted-foreground">
         {file}
         <button type="button" onClick={() => navigator.clipboard.writeText(code).then(() => setCopied(true))} className="flex items-center gap-1">
@@ -31,9 +32,11 @@ export function CodeBlock({ file, code }: { file: string; code: string }) {
           {copied ? "Copied" : "Copy"}
         </button>
       </figcaption>
-      <pre className="mt-2 overflow-x-auto font-mono text-xs leading-5">
-        {code.split(keywords).map((part, index) => (index % 2 ? <span key={index} className={tone(part)}>{part}</span> : part))}
-      </pre>
+      <ScrollArea label={file} className="mt-2">
+        <pre className="font-mono text-xs leading-5">
+          {code.split(keywords).map((part, index) => (index % 2 ? <span key={index} className={tone(part)}>{part}</span> : part))}
+        </pre>
+      </ScrollArea>
     </figure>
   );
 }

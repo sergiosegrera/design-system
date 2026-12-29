@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/feedback";
 import { LevelBars } from "@/components/ui/meetings";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const lines = [
   ["Maya", "12:11", "The new onboarding is ready. Should we ship it on Thursday?"],
@@ -11,6 +12,11 @@ const lines = [
   ["Sam", "12:23", "Friday works for me."],
   ["Jonas", "12:31", "Yes, I'll post them in the channel."],
   ["Maya", "12:36", "Great. Then I'll write the announcement."],
+  ["Sam", "12:41", "Can we add the known limits to it?"],
+  ["Jonas", "12:44", "Yes. Large imports are still slow."],
+  ["Maya", "12:52", "I'll put that in the second paragraph."],
+  ["Sam", "13:01", "I'll read it over after lunch."],
+  ["Jonas", "13:05", "Then we're set for Thursday."],
 ];
 
 export function MeetingsScreen() {
@@ -34,7 +40,8 @@ export function MeetingsScreen() {
         )}
         <Button onClick={() => setRecording((on) => !on)}>{recording ? "Stop" : "Start"}</Button>
       </header>
-      <main className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto px-4 py-4">
+      <main className="flex min-h-0 flex-1 flex-col">
+        <ScrollArea label="Transcript" className="flex-1" contentClassName="flex flex-col gap-4 px-4 py-4" stickToEnd>
         {lines.map(([who, time, text]) => (
           <div key={time}>
             <p className="flex justify-between text-xs text-muted-foreground">
@@ -44,6 +51,7 @@ export function MeetingsScreen() {
             <p>{text}</p>
           </div>
         ))}
+        </ScrollArea>
       </main>
     </div>
   );
