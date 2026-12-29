@@ -8,6 +8,7 @@ type Item = {
   title: string;
   description: string;
   dependencies?: string[];
+  devDependencies?: string[];
   registryDependencies?: string[];
   files?: { path: string; type: string; target?: string }[];
   cssVars?: Record<string, Record<string, string>>;
@@ -98,6 +99,14 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
   }
 
   items.push({
+    name: "lint",
+    type: "registry:item",
+    title: "Lint rules",
+    description: "@shadcn/lint rules that keep a project on the design system, for Oxlint. Run `oxlint`.",
+    devDependencies: ["@shadcn/lint", "oxlint"],
+    files: [{ path: ".oxlintrc.json", type: "registry:file", target: "~/.oxlintrc.json" }],
+  });
+  items.push({
     name: "skill",
     type: "registry:item",
     title: "Agent skill",
@@ -113,7 +122,7 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
     type: "registry:item",
     title: "Everything",
     description: "The theme and every component.",
-    registryDependencies: items.filter((item) => item.name !== "skill").map((item) => address(item.name)),
+    registryDependencies: items.filter((item) => item.name !== "skill" && item.name !== "lint").map((item) => address(item.name)),
   });
 
   return { $schema: "https://ui.shadcn.com/schema/registry.json", name: "design-system", homepage: `https://github.com/${repo}`, items };

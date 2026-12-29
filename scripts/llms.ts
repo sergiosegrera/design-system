@@ -13,6 +13,10 @@ export async function llms() {
 
 Install into a shadcn project by adding \`"registries": { "@a5o": "${site}/r/{name}.json" }\` to components.json, then run \`bunx --bun shadcn@latest add @a5o/all\` (or one item, like \`@a5o/button\`). Load Inter, Newsreader and Fragment Mono into \`--font-inter\`, \`--font-newsreader\` and \`--font-fragment\`.
 
+## Lint rules
+
+Recommended: install [@shadcn/lint](https://github.com/shadcn-ui/lint) with these rules, so mistakes show up as errors that say how to fix them. Run \`bunx --bun shadcn@latest add @a5o/lint\`, then \`oxlint\` after UI changes. If the project already has a lint config, add the rules to it instead of replacing it.
+
 ## Agent skill
 
 The repository has an agent skill with these rules, the tokens and the components. If the user asks for it, install it with \`npx skills add ${repo}\`.

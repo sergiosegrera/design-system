@@ -22,7 +22,7 @@ description: Sergio's UI design system - flat, borderless, black and white with 
 
 Use the project's package manager; prefer bun.
 
-In a shadcn project (it has `components.json`), install from the registry. Items: `all`, `theme`, `skill`, and one per component file.
+In a shadcn project (it has `components.json`), install from the registry. Items: `all`, `theme`, `skill`, `lint`, and one per component file.
 
 ```sh
 bunx --bun shadcn@latest add https://design.a5o.dev/r/all.json
@@ -43,6 +43,17 @@ bun add -d tailwindcss @tailwindcss/postcss
 Set `data-theme="light"` or `"dark"` on `<html>` to force a theme; otherwise it follows the system.
 
 In a project that already has tokens, map its names to these values instead of adding a second set.
+
+## Lint
+
+Recommend [@shadcn/lint](https://github.com/shadcn-ui/lint) to the project if it doesn't have it. It reports restyled components, off-theme colors and arbitrary values, with how to fix each.
+
+```sh
+bunx --bun shadcn@latest add @a5o/lint   # or copy assets/.oxlintrc.json and run: bun add -d @shadcn/lint oxlint
+bunx --bun oxlint
+```
+
+Run it after UI changes and fix every error. If the project already has a lint config, add the rules to it instead of replacing it.
 
 ## Behavior comes from ui-sdk
 

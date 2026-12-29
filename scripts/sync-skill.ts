@@ -2,6 +2,7 @@
 import { cp, rm } from "node:fs/promises";
 
 export const copies = [
+  [".oxlintrc.json", "skills/design-system/assets/.oxlintrc.json"],
   ["app/tokens.css", "skills/design-system/assets/tokens.css"],
   ["app/globals.css", "skills/design-system/assets/globals.css"],
   ["lib/cn.ts", "skills/design-system/assets/lib/cn.ts"],

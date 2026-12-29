@@ -183,7 +183,7 @@ export function Timeline({ spans, label }: { spans: Span[]; label: string }) {
       {spans.map((span) => (
         <WaterfallRow key={span.value} value={span.value} className="grid h-7 grid-cols-[220px_1fr_64px] items-center rounded-lg data-selected:bg-muted">
           <WaterfallRowHeader className="flex items-center gap-2 overflow-hidden whitespace-nowrap" style={{ paddingLeft: 8 + (span.level ?? 0) * 12 }}>
-            <span className="rounded-sm bg-muted px-1.5 font-mono text-[10px]" style={{ color: `var(--${span.color})` }}>
+            <span className="rounded-sm bg-muted px-1.5 font-mono text-xs" style={{ color: `var(--${span.color})` }}>
               {span.kind}
             </span>
             {span.label}
@@ -194,7 +194,7 @@ export function Timeline({ spans, label }: { spans: Span[]; label: string }) {
               style={{ left: "var(--waterfall-start)", width: "var(--waterfall-size)", background: `var(--${span.color})` }}
             />
           </WaterfallBar>
-          <span aria-hidden className="numeric pr-2 text-right text-[11px] text-muted-foreground">{seconds(span.duration)}</span>
+          <span aria-hidden className="numeric pr-2 text-right text-xs text-muted-foreground">{seconds(span.duration)}</span>
         </WaterfallRow>
       ))}
     </Waterfall>

@@ -44,9 +44,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </div>
         <p className="text-muted-foreground">{item.about}</p>
       </header>
-      <ScrollArea label="Preview" className="rounded-xl bg-muted/40" contentClassName="flex min-h-80 items-center justify-center-safe p-6 md:p-10 [&_td]:whitespace-nowrap">
-        <ComponentDemo slug={item.slug} />
-      </ScrollArea>
+      <div className="rounded-xl bg-muted/40">
+        <ScrollArea label="Preview" contentClassName="flex min-h-80 items-center justify-center-safe p-6 md:p-10 [&_td]:whitespace-nowrap">
+          <ComponentDemo slug={item.slug} />
+        </ScrollArea>
+      </div>
       <Part title="Installation">
         <CodeBlock className="max-w-none" file="Terminal" code={`bunx --bun shadcn@latest add @a5o/${item.file}`} />
       </Part>

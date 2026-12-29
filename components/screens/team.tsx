@@ -64,7 +64,7 @@ export function TeamScreen() {
           <button key={name} type="button" onClick={() => setChannel(name)} aria-current={channel === name ? "page" : undefined} className={cn("flex h-8 items-center gap-2 rounded-lg px-2 text-muted-foreground aria-[current]:bg-card aria-[current]:text-foreground", name === "design" && "font-semibold text-foreground")}>
             <Hash aria-hidden className="size-4" />
             <span className="flex-1 text-left">{name}</span>
-            {name === "design" && <span className="numeric rounded-full bg-foreground px-1.5 text-[11px] leading-4 text-background">3</span>}
+            {name === "design" && <span className="numeric rounded-full bg-foreground px-1.5 text-xs leading-4 text-background">3</span>}
           </button>
         ))}
       </aside>

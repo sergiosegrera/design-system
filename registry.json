@@ -400,6 +400,23 @@
       ]
     },
     {
+      "name": "lint",
+      "type": "registry:item",
+      "title": "Lint rules",
+      "description": "@shadcn/lint rules that keep a project on the design system, for Oxlint. Run `oxlint`.",
+      "devDependencies": [
+        "@shadcn/lint",
+        "oxlint"
+      ],
+      "files": [
+        {
+          "path": ".oxlintrc.json",
+          "type": "registry:file",
+          "target": "~/.oxlintrc.json"
+        }
+      ]
+    },
+    {
       "name": "skill",
       "type": "registry:item",
       "title": "Agent skill",
