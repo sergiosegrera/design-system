@@ -236,7 +236,8 @@ export function ActionItem({
       {assignee && (
         <span className="flex shrink-0 items-center gap-2 text-muted-foreground">
           <Avatar size={20} alt="" src={assignee.src} initials={assignee.name.split(" ").map((part) => part[0]).join("").slice(0, 2)} />
-          {assignee.name}
+          {/* Small screens keep the avatar only, leaving the room to the text. */}
+          <span className="max-sm:sr-only">{assignee.name}</span>
         </span>
       )}
     </div>
