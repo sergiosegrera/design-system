@@ -1,8 +1,10 @@
 "use client";
 
+import { Analytics } from "@vercel/analytics/next";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { CookieConsent, useConsent } from "@/components/ui/consent";
 import { Toaster } from "@/components/ui/feedback";
 import { SegmentedControl } from "@/components/ui/form";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -21,6 +23,7 @@ const link = "touch-target relative flex h-8 shrink-0 items-center rounded-lg px
 export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const [theme, setTheme] = useState("System");
+  const [consent, setConsent] = useConsent();
 
   useEffect(() => {
     const saved = localStorage.getItem("theme");
@@ -95,6 +98,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
       <Toaster />
+      {consent === null && (
+        <CookieConsent onAnswer={setConsent} className="fixed inset-x-4 bottom-4 z-40 sm:right-auto sm:w-80">
+          Can we count your visit? Vercel Web Analytics shows which pages get used, without cookies.
+        </CookieConsent>
+      )}
+      {/* Nothing is sent until the visitor says yes. */}
+      {consent === "accepted" && <Analytics />}
     </div>
   );
 }

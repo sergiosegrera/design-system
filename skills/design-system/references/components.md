@@ -7,6 +7,7 @@ All are in `assets/components/ui/`.
 | `book.tsx` | `Book` (`default` or `simple`, any house color, `textured`) |
 | `button.tsx` | `Button` (variants primary, secondary, ghost, destructive, link, brand; sizes xs, sm, md, lg, icon; `loading`, `disabled`), `buttonClass`, `Kbd` |
 | `form.tsx` | `Field`, `Input`, `Textarea`, `Checkbox`, `RadioGroup`, `Switch`, `Select`, `SegmentedControl`, `SearchField`, `CodeInput`, `InlineEdit` |
+| `consent.tsx` | `CookieConsent` card and `useConsent`, which remembers the answer |
 | `date.tsx` | `Calendar` (single or `range`) |
 | `feedback.tsx` | `Note`, `Toaster` and `toast`, `Spinner`, `ProgressBar`, `Skeleton`, `Empty` |
 | `nav.tsx` | `TabBar`, `Pager`, `Breadcrumbs`, `TopNav`, `FileTree`, `SidebarItem`, `BottomNav` |

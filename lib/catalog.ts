@@ -16,6 +16,7 @@ export const catalog = [
   { slug: "color-picker", title: "Color picker", file: "overlay", use: "ColorPicker", about: "The house colors as swatches." },
   { slug: "command", title: "Command", file: "overlay", use: "CommandPalette", about: "Search and run actions from the keyboard." },
   { slug: "composer", title: "Composer", file: "chat", use: "Composer", about: "The message box." },
+  { slug: "cookie-consent", title: "Cookie consent", file: "consent", use: "CookieConsent, useConsent", about: "Asks before tracking, and remembers the answer." },
   { slug: "data-table", title: "Data table", file: "data", use: "DataTable", about: "Rows without fills under a muted header." },
   { slug: "detail-list", title: "Detail list", file: "data", use: "DetailList", about: "Facts about one record, each with an icon." },
   { slug: "dialog", title: "Dialog", file: "overlay", use: "ConfirmDialog", about: "A confirmation over a light scrim." },

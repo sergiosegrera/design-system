@@ -321,6 +321,24 @@
       ]
     },
     {
+      "name": "consent",
+      "type": "registry:ui",
+      "title": "Consent",
+      "description": "Cookie consent card, and a hook that remembers the answer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/consent.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "data",
       "type": "registry:ui",
       "title": "Data",
@@ -542,6 +560,7 @@
         "sergiosegrera/design-system/book",
         "sergiosegrera/design-system/button",
         "sergiosegrera/design-system/chat",
+        "sergiosegrera/design-system/consent",
         "sergiosegrera/design-system/data",
         "sergiosegrera/design-system/date",
         "sergiosegrera/design-system/feedback",
