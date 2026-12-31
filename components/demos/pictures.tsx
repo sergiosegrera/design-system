@@ -1,8 +1,8 @@
+import { InkBell, InkEnvelope, InkGlobe, InkLock } from "@/components/icons";
 import { Empty } from "@/components/ui/feedback";
-import { InkIcon } from "@/components/ui/ink-icon";
 import { rules } from "@/lib/rules";
 
-const settings = [["bell", "Notifications"], ["globe", "Language"], ["lock", "Privacy"]];
+const settings = [[InkBell, "Notifications"], [InkGlobe, "Language"], [InkLock, "Privacy"]] as const;
 
 function Example({ name, children }: { name: string; children: React.ReactNode }) {
   return (
@@ -19,9 +19,9 @@ export function PictureExamples() {
     <div className="grid w-full gap-4 md:grid-cols-3">
       <Example name="Icons name things">
         <ul className="flex flex-col gap-4">
-          {settings.map(([icon, title]) => (
-            <li key={icon} className="flex items-center gap-3">
-              <InkIcon src={`/icons/${icon}.svg`} size="xs" />
+          {settings.map(([Icon, title]) => (
+            <li key={title} className="flex items-center gap-3">
+              <Icon size="xs" />
               {title}
             </li>
           ))}
@@ -29,7 +29,7 @@ export function PictureExamples() {
       </Example>
       <Example name="A large icon goes with a short message">
         <div className="flex flex-col items-center gap-3 text-center">
-          <InkIcon src="/icons/envelope.svg" size="lg" />
+          <InkEnvelope size="lg" />
           <div>
             <p className="font-medium">Email sent</p>
             <p className="text-xs text-muted-foreground">Open the link in it to sign in.</p>

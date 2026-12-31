@@ -64,7 +64,7 @@ export const illustrations = [
   },
 ] as const;
 
-/** The hand-drawn icons, in public/icons. Each is drawn in skills/icons/scripts/drawings.ts. */
+/** The hand-drawn icons, in components/icons and public/icons. Each is drawn in skills/icons/scripts/drawings.ts. */
 export const icons = [
   {
     group: "Arrows",

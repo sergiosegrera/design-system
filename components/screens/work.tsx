@@ -2,12 +2,12 @@
 
 import { ArrowLeft, Ellipsis, FileText, Pencil, Plus, Share } from "lucide-react";
 import { useState } from "react";
+import { InkBell, InkGlobe, InkMicrophone, InkNotebook, InkPerson } from "@/components/icons";
 import { Button, buttonClass } from "@/components/ui/button";
 import { Composer, MessageBubble } from "@/components/ui/chat";
 import { Chip } from "@/components/ui/data";
 import { toast } from "@/components/ui/feedback";
 import { Checkbox, Input, RadioGroup, Select, Switch } from "@/components/ui/form";
-import { InkIcon } from "@/components/ui/ink-icon";
 import { SidebarItem } from "@/components/ui/nav";
 import { ConfirmDialog } from "@/components/ui/overlay";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -86,10 +86,10 @@ export function ChatScreen() {
   );
 }
 
-function Row({ icon, title, detail, children }: { icon: string; title: string; detail: string; children: React.ReactNode }) {
+function Row({ icon: Icon, title, detail, children }: { icon: typeof InkBell; title: string; detail: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center gap-3">
-      <InkIcon src={`/icons/${icon}.svg`} size="xs" />
+      <Icon size="xs" />
       <div className="min-w-0 flex-1">
         <p>{title}</p>
         <p className="text-xs text-muted-foreground">{detail}</p>
@@ -132,23 +132,23 @@ export function SettingsScreen() {
           }}
         >
           <h1 className="font-serif text-3xl leading-9">{tab}</h1>
-          <Row icon="person" title="Your name" detail="Shown in transcripts">
+          <Row icon={InkPerson} title="Your name" detail="Shown in transcripts">
             <Input aria-label="Your name" defaultValue="Sam" className="max-w-44" />
           </Row>
-          <Row icon="globe" title="Language" detail="For recaps and transcripts">
+          <Row icon={InkGlobe} title="Language" detail="For recaps and transcripts">
             <div className="w-44">
               <Select label="Language" items={["English", "French", "Spanish"]} defaultValue="English" />
             </div>
           </Row>
-          <Row icon="notebook" title="Meeting recaps" detail="When to send a summary">
+          <Row icon={InkNotebook} title="Meeting recaps" detail="When to send a summary">
             <div className="w-44">
               <Select label="Meeting recaps" items={["Every meeting", "Daily", "Weekly"]} defaultValue="Every meeting" />
             </div>
           </Row>
-          <Row icon="microphone" title="Record system audio" detail="Captures the other side of a call">
+          <Row icon={InkMicrophone} title="Record system audio" detail="Captures the other side of a call">
             <Switch defaultChecked aria-label="Record system audio" />
           </Row>
-          <Row icon="bell" title="Notifications" detail="When an agent replies">
+          <Row icon={InkBell} title="Notifications" detail="When an agent replies">
             <Switch aria-label="Notifications" />
           </Row>
           <fieldset className="flex flex-col items-start gap-2 pt-2">

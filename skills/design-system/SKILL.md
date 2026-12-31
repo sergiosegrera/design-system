@@ -23,7 +23,7 @@ description: Sergio's UI design system - flat, borderless, monochrome with One L
 
 Use the project's package manager; prefer bun.
 
-In a shadcn project (it has `components.json`), install from the registry. Items: `all`, `theme`, `skill`, `lint`, and one per component file.
+In a shadcn project (it has `components.json`), install from the registry. Items: `all`, `theme`, `icons`, `skill`, `lint`, one per component file, and one per icon (`ink-bell`).
 
 ```sh
 bunx --bun shadcn@latest add https://design.a5o.dev/r/all.json

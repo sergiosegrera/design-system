@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { InkBanknote, InkBasket, InkBus, InkMug } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/form";
-import { InkIcon } from "@/components/ui/ink-icon";
 import { BottomNav } from "@/components/ui/nav";
 import { BottomSheet } from "@/components/ui/overlay";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 const days = [
-  ["Today", [["Cafe Olimpico", "Coffee", "mug", "−$4.50"], ["Metro", "Groceries", "basket", "−$62.18"]]],
-  ["Yesterday", [["Payroll", "Income", "banknote", "+$2,400.00"], ["STM", "Transport", "bus", "−$3.75"], ["Dispatch", "Coffee", "mug", "−$5.25"], ["Jean-Talon Market", "Groceries", "basket", "−$38.00"]]],
+  ["Today", [["Cafe Olimpico", "Coffee", InkMug, "−$4.50"], ["Metro", "Groceries", InkBasket, "−$62.18"]]],
+  ["Yesterday", [["Payroll", "Income", InkBanknote, "+$2,400.00"], ["STM", "Transport", InkBus, "−$3.75"], ["Dispatch", "Coffee", InkMug, "−$5.25"], ["Jean-Talon Market", "Groceries", InkBasket, "−$38.00"]]],
 ] as const;
 
 export function MobileScreen() {
@@ -27,9 +27,9 @@ export function MobileScreen() {
           <h2 className="pb-2 text-xs text-muted-foreground">{day}</h2>
           {items
             .filter(([, , , amount]) => filter === "All" || (filter === "Income") === amount.startsWith("+"))
-            .map(([merchant, category, icon, amount]) => (
+            .map(([merchant, category, Icon, amount]) => (
               <div key={merchant} className="flex h-12 items-center gap-3">
-                <InkIcon src={`/icons/${icon}.svg`} size="sm" />
+                <Icon size="sm" />
                 <span className="flex-1">
                   <span className="block font-medium">{merchant}</span>
                   <span className="block text-xs text-muted-foreground">{category}</span>

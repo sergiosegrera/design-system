@@ -10,7 +10,6 @@ All are in `assets/components/ui/`.
 | `consent.tsx` | `CookieConsent` card and `useConsent`, which remembers the answer |
 | `date.tsx` | `Calendar` (single or `range`), `DateInput` |
 | `feedback.tsx` | `Note`, `Toaster` and `toast`, `Spinner`, `ProgressBar`, `Skeleton`, `Empty`, `Illustration` |
-| `ink-icon.tsx` | `InkIcon`, a hand-drawn icon in the text color |
 | `nav.tsx` | `TabBar`, `Pager`, `Breadcrumbs`, `TopNav`, `FileTree`, `SidebarItem`, `SidebarSection` (a titled, optionally collapsible group), `BottomNav` |
 | `overlay.tsx` | `Hint` (tooltip), `ActionMenu`, `ConfirmDialog`, `SideDrawer`, `BottomSheet`, `CommandPalette`, `AsyncCommandPalette` (searches through `load`), `ColorPicker` |
 | `scroll-area.tsx` | `ScrollArea` with edge fades |
@@ -30,5 +29,7 @@ All are in `assets/components/ui/`.
 | `accordion.tsx` | `Accordion` |
 | `files.tsx` | `FileCard`, `CardStack` |
 | `meetings.tsx` | `TranscriptLine`, `LevelBars` |
+
+The hand-drawn icons are components too, one for each icon, such as `InkBell` and `InkGlobe` from `@/components/icons`. Add them with `bunx --bun shadcn@latest add @a5o/icons`, or one with `@a5o/ink-bell`. The `icons` skill lists them.
 
 Some of these carry sample shapes (`BottomNav` has five fixed tabs). Change the props to fit the project rather than copying the sample data.

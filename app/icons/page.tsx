@@ -1,16 +1,19 @@
 import { readFile } from "node:fs/promises";
 import type { Metadata } from "next";
 import { PictureRules } from "@/components/demos/pictures";
+import * as inkIcons from "@/components/icons";
 import { CodeBlock } from "@/components/ui/code-block";
-import { InkIcon } from "@/components/ui/ink-icon";
 import { icons } from "@/lib/sections";
 import { drawings } from "@/skills/icons/scripts/drawings";
+import { componentName } from "@/skills/icons/scripts/react";
 
 export const metadata: Metadata = {
   title: "Icons",
   description: "Hand-drawn monochrome SVG icons for the a5o design system, and a guide to drawing more in the same style.",
   alternates: { canonical: "/icons" },
 };
+
+const { InkGlobe, InkLamp, InkMug } = inkIcons;
 
 /** The 64 by 64 sheet an icon is drawn on, with the edge its strokes stay inside. */
 function Sheet({ children }: { children?: React.ReactNode }) {
@@ -32,13 +35,14 @@ const pictures = [
   <div key="ink" className="relative">
     <Sheet />
     <div className="absolute inset-0 flex scale-200 items-center justify-center">
-      <InkIcon src="/icons/mug.svg" size="lg" />
+      <InkMug size="lg" />
     </div>
   </div>,
   <div key="look" className="flex flex-col items-center gap-4">
     {(["xs", "xl"] as const).map((size) => (
       <div key={size} className="flex gap-4">
-        {["lamp", "mug"].map((name) => <InkIcon key={name} src={`/icons/${name}.svg`} size={size} />)}
+        <InkLamp size={size} />
+        <InkMug size={size} />
       </div>
     ))}
   </div>,
@@ -61,14 +65,17 @@ export default async function Page() {
         <section key={group} className="flex flex-col gap-3">
           <h2 className="font-serif text-2xl leading-8">{group}</h2>
           <ul className="grid grid-cols-4 gap-2 md:grid-cols-8">
-            {items.map(({ name, title }) => (
-              <li key={name}>
-                <a href={`/icons/${name}.svg`} download aria-label={`Download ${title}`} className="flex h-full flex-col items-center gap-2 rounded-xl bg-muted px-1 pt-4 pb-2 text-center hover:bg-border">
-                  <InkIcon src={`/icons/${name}.svg`} />
-                  <span className="text-xs">{title}</span>
-                </a>
-              </li>
-            ))}
+            {items.map(({ name, title }) => {
+              const Icon = inkIcons[componentName(name) as keyof typeof inkIcons];
+              return (
+                <li key={name}>
+                  <a href={`/icons/${name}.svg`} download aria-label={`Download ${title}`} className="flex h-full flex-col items-center gap-2 rounded-xl bg-muted px-1 pt-4 pb-2 text-center hover:bg-border">
+                    <Icon />
+                    <span className="text-xs">{title}</span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ))}
@@ -113,17 +120,17 @@ export default async function Page() {
 
       <section className="flex flex-col gap-3">
         <h2 className="font-serif text-2xl leading-8">Use an icon</h2>
-        <p className="text-xs leading-5 text-muted-foreground">The icon takes the color of the text around it. There are five sizes, and no others.</p>
+        <p className="text-xs leading-5 text-muted-foreground">Each icon is its own React component, and your app ships only the ones it imports. It takes the color of the text around it. There are five sizes, and no others.</p>
         <ul className="flex flex-wrap items-end justify-around gap-2 rounded-xl bg-muted p-4">
           {([["xs", 24], ["sm", 32], ["md", 48], ["lg", 64], ["xl", 96]] as const).map(([size, px]) => (
             <li key={size} className="flex flex-col items-center gap-2 text-xs">
-              <InkIcon src="/icons/globe.svg" size={size} />
+              <InkGlobe size={size} />
               <span>{size}, {px}</span>
             </li>
           ))}
         </ul>
-        <CodeBlock fill file="Terminal" code="bunx --bun shadcn@latest add @a5o/icons" />
         <CodeBlock fill file="tsx" code={code("Putting it on a page", "tsx")} />
+        <CodeBlock fill file="Terminal" code={code("Adding icons to a project", "sh")} />
       </section>
     </div>
   );
