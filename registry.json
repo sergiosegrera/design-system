@@ -647,22 +647,6 @@
       ]
     },
     {
-      "name": "ink-icon",
-      "type": "registry:ui",
-      "title": "Ink Icon",
-      "description": "A hand-drawn icon in the text color, in five sizes.",
-      "dependencies": [],
-      "registryDependencies": [
-        "sergiosegrera/design-system/theme"
-      ],
-      "files": [
-        {
-          "path": "components/ui/ink-icon.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "link-arrow",
       "type": "registry:ui",
       "title": "Link Arrow",
@@ -930,815 +914,3409 @@
       "name": "icons",
       "type": "registry:item",
       "title": "Icons",
-      "description": "The hand-drawn icons, as SVGs in public/icons.",
+      "description": "Every hand-drawn icon, as React components in components/icons.",
       "registryDependencies": [
         "sergiosegrera/design-system/ink-icon"
       ],
       "files": [
         {
-          "path": "public/icons/arrow-left.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/arrow-left.svg"
+          "path": "components/icons/index.ts",
+          "type": "registry:component",
+          "target": "@components/icons/index.ts"
         },
         {
-          "path": "public/icons/arrow-right.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/arrow-right.svg"
+          "path": "components/icons/arrow-left.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/arrow-left.tsx"
         },
         {
-          "path": "public/icons/arrow-up.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/arrow-up.svg"
+          "path": "components/icons/arrow-right.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/arrow-right.tsx"
         },
         {
-          "path": "public/icons/arrow-down.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/arrow-down.svg"
+          "path": "components/icons/arrow-up.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/arrow-up.tsx"
         },
         {
-          "path": "public/icons/chevron-left.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/chevron-left.svg"
+          "path": "components/icons/arrow-down.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/arrow-down.tsx"
         },
         {
-          "path": "public/icons/chevron-right.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/chevron-right.svg"
+          "path": "components/icons/chevron-left.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/chevron-left.tsx"
         },
         {
-          "path": "public/icons/chevron-up.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/chevron-up.svg"
+          "path": "components/icons/chevron-right.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/chevron-right.tsx"
         },
         {
-          "path": "public/icons/chevron-down.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/chevron-down.svg"
+          "path": "components/icons/chevron-up.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/chevron-up.tsx"
         },
         {
-          "path": "public/icons/plus.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/plus.svg"
+          "path": "components/icons/chevron-down.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/chevron-down.tsx"
         },
         {
-          "path": "public/icons/minus.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/minus.svg"
+          "path": "components/icons/plus.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/plus.tsx"
         },
         {
-          "path": "public/icons/check.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/check.svg"
+          "path": "components/icons/minus.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/minus.tsx"
         },
         {
-          "path": "public/icons/close.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/close.svg"
+          "path": "components/icons/check.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/check.tsx"
         },
         {
-          "path": "public/icons/undo.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/undo.svg"
+          "path": "components/icons/close.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/close.tsx"
         },
         {
-          "path": "public/icons/redo.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/redo.svg"
+          "path": "components/icons/undo.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/undo.tsx"
         },
         {
-          "path": "public/icons/refresh.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/refresh.svg"
+          "path": "components/icons/redo.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/redo.tsx"
         },
         {
-          "path": "public/icons/more.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/more.svg"
+          "path": "components/icons/refresh.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/refresh.tsx"
         },
         {
-          "path": "public/icons/copy.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/copy.svg"
+          "path": "components/icons/more.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/more.tsx"
         },
         {
-          "path": "public/icons/link.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/link.svg"
+          "path": "components/icons/copy.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/copy.tsx"
         },
         {
-          "path": "public/icons/external-link.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/external-link.svg"
+          "path": "components/icons/link.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/link.tsx"
         },
         {
-          "path": "public/icons/share.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/share.svg"
+          "path": "components/icons/external-link.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/external-link.tsx"
         },
         {
-          "path": "public/icons/download.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/download.svg"
+          "path": "components/icons/share.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/share.tsx"
         },
         {
-          "path": "public/icons/upload.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/upload.svg"
+          "path": "components/icons/download.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/download.tsx"
         },
         {
-          "path": "public/icons/send.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/send.svg"
+          "path": "components/icons/upload.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/upload.tsx"
         },
         {
-          "path": "public/icons/save.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/save.svg"
+          "path": "components/icons/send.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/send.tsx"
         },
         {
-          "path": "public/icons/menu.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/menu.svg"
+          "path": "components/icons/save.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/save.tsx"
         },
         {
-          "path": "public/icons/sidebar.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/sidebar.svg"
+          "path": "components/icons/menu.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/menu.tsx"
         },
         {
-          "path": "public/icons/window.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/window.svg"
+          "path": "components/icons/sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sidebar.tsx"
         },
         {
-          "path": "public/icons/grid.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/grid.svg"
+          "path": "components/icons/window.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/window.tsx"
         },
         {
-          "path": "public/icons/list.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/list.svg"
+          "path": "components/icons/grid.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/grid.tsx"
         },
         {
-          "path": "public/icons/layers.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/layers.svg"
+          "path": "components/icons/list.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/list.tsx"
         },
         {
-          "path": "public/icons/expand.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/expand.svg"
+          "path": "components/icons/layers.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/layers.tsx"
         },
         {
-          "path": "public/icons/collapse.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/collapse.svg"
+          "path": "components/icons/expand.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/expand.tsx"
         },
         {
-          "path": "public/icons/settings.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/settings.svg"
+          "path": "components/icons/collapse.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/collapse.tsx"
         },
         {
-          "path": "public/icons/sliders.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/sliders.svg"
+          "path": "components/icons/settings.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/settings.tsx"
         },
         {
-          "path": "public/icons/filter.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/filter.svg"
+          "path": "components/icons/sliders.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sliders.tsx"
         },
         {
-          "path": "public/icons/sort.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/sort.svg"
+          "path": "components/icons/filter.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/filter.tsx"
         },
         {
-          "path": "public/icons/eye.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/eye.svg"
+          "path": "components/icons/sort.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sort.tsx"
         },
         {
-          "path": "public/icons/eye-closed.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/eye-closed.svg"
+          "path": "components/icons/eye.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/eye.tsx"
         },
         {
-          "path": "public/icons/pin.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/pin.svg"
+          "path": "components/icons/eye-closed.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/eye-closed.tsx"
         },
         {
-          "path": "public/icons/bookmark.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/bookmark.svg"
+          "path": "components/icons/pin.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pin.tsx"
         },
         {
-          "path": "public/icons/info.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/info.svg"
+          "path": "components/icons/bookmark.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/bookmark.tsx"
         },
         {
-          "path": "public/icons/help.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/help.svg"
+          "path": "components/icons/info.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/info.tsx"
         },
         {
-          "path": "public/icons/warning.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/warning.svg"
+          "path": "components/icons/help.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/help.tsx"
         },
         {
-          "path": "public/icons/success.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/success.svg"
+          "path": "components/icons/warning.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/warning.tsx"
         },
         {
-          "path": "public/icons/error.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/error.svg"
+          "path": "components/icons/success.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/success.tsx"
         },
         {
-          "path": "public/icons/blocked.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/blocked.svg"
+          "path": "components/icons/error.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/error.tsx"
         },
         {
-          "path": "public/icons/shield.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/shield.svg"
+          "path": "components/icons/blocked.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/blocked.tsx"
         },
         {
-          "path": "public/icons/hourglass.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/hourglass.svg"
+          "path": "components/icons/shield.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/shield.tsx"
         },
         {
-          "path": "public/icons/person.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/person.svg"
+          "path": "components/icons/hourglass.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/hourglass.tsx"
         },
         {
-          "path": "public/icons/people.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/people.svg"
+          "path": "components/icons/person.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/person.tsx"
         },
         {
-          "path": "public/icons/add-person.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/add-person.svg"
+          "path": "components/icons/people.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/people.tsx"
         },
         {
-          "path": "public/icons/man.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/man.svg"
+          "path": "components/icons/add-person.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/add-person.tsx"
         },
         {
-          "path": "public/icons/woman.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/woman.svg"
+          "path": "components/icons/man.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/man.tsx"
         },
         {
-          "path": "public/icons/profile.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/profile.svg"
+          "path": "components/icons/woman.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/woman.tsx"
         },
         {
-          "path": "public/icons/log-in.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/log-in.svg"
+          "path": "components/icons/profile.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/profile.tsx"
         },
         {
-          "path": "public/icons/log-out.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/log-out.svg"
+          "path": "components/icons/log-in.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/log-in.tsx"
         },
         {
-          "path": "public/icons/message-bubble.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/message-bubble.svg"
+          "path": "components/icons/log-out.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/log-out.tsx"
         },
         {
-          "path": "public/icons/message-bubbles.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/message-bubbles.svg"
+          "path": "components/icons/message-bubble.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/message-bubble.tsx"
         },
         {
-          "path": "public/icons/speech-bubble.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/speech-bubble.svg"
+          "path": "components/icons/message-bubbles.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/message-bubbles.tsx"
         },
         {
-          "path": "public/icons/inbox.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/inbox.svg"
+          "path": "components/icons/speech-bubble.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/speech-bubble.tsx"
         },
         {
-          "path": "public/icons/envelope.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/envelope.svg"
+          "path": "components/icons/inbox.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/inbox.tsx"
         },
         {
-          "path": "public/icons/bell.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/bell.svg"
+          "path": "components/icons/envelope.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/envelope.tsx"
         },
         {
-          "path": "public/icons/thumbs-up.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/thumbs-up.svg"
+          "path": "components/icons/bell.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/bell.tsx"
         },
         {
-          "path": "public/icons/thumbs-down.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/thumbs-down.svg"
+          "path": "components/icons/thumbs-up.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/thumbs-up.tsx"
         },
         {
-          "path": "public/icons/play.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/play.svg"
+          "path": "components/icons/thumbs-down.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/thumbs-down.tsx"
         },
         {
-          "path": "public/icons/pause.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/pause.svg"
+          "path": "components/icons/play.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/play.tsx"
         },
         {
-          "path": "public/icons/stop.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/stop.svg"
+          "path": "components/icons/pause.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pause.tsx"
         },
         {
-          "path": "public/icons/volume.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/volume.svg"
+          "path": "components/icons/stop.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/stop.tsx"
         },
         {
-          "path": "public/icons/mute.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/mute.svg"
+          "path": "components/icons/volume.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/volume.tsx"
         },
         {
-          "path": "public/icons/image.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/image.svg"
+          "path": "components/icons/mute.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/mute.tsx"
         },
         {
-          "path": "public/icons/video.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/video.svg"
+          "path": "components/icons/image.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/image.tsx"
         },
         {
-          "path": "public/icons/music.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/music.svg"
+          "path": "components/icons/video.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/video.tsx"
         },
         {
-          "path": "public/icons/globe.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/globe.svg"
+          "path": "components/icons/music.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/music.tsx"
         },
         {
-          "path": "public/icons/cloud.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/cloud.svg"
+          "path": "components/icons/globe.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/globe.tsx"
         },
         {
-          "path": "public/icons/wifi.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/wifi.svg"
+          "path": "components/icons/cloud.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/cloud.tsx"
         },
         {
-          "path": "public/icons/server.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/server.svg"
+          "path": "components/icons/wifi.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/wifi.tsx"
         },
         {
-          "path": "public/icons/terminal.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/terminal.svg"
+          "path": "components/icons/server.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/server.tsx"
         },
         {
-          "path": "public/icons/code.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/code.svg"
+          "path": "components/icons/terminal.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/terminal.tsx"
         },
         {
-          "path": "public/icons/branch.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/branch.svg"
+          "path": "components/icons/code.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/code.tsx"
         },
         {
-          "path": "public/icons/cursor.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/cursor.svg"
+          "path": "components/icons/branch.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/branch.tsx"
         },
         {
-          "path": "public/icons/bar-chart.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/bar-chart.svg"
+          "path": "components/icons/cursor.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/cursor.tsx"
         },
         {
-          "path": "public/icons/line-chart.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/line-chart.svg"
+          "path": "components/icons/bar-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/bar-chart.tsx"
         },
         {
-          "path": "public/icons/pie-chart.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/pie-chart.svg"
+          "path": "components/icons/line-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/line-chart.tsx"
         },
         {
-          "path": "public/icons/database.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/database.svg"
+          "path": "components/icons/pie-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pie-chart.tsx"
         },
         {
-          "path": "public/icons/package.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/package.svg"
+          "path": "components/icons/database.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/database.tsx"
         },
         {
-          "path": "public/icons/map-pin.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/map-pin.svg"
+          "path": "components/icons/package.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/package.tsx"
         },
         {
-          "path": "public/icons/flag.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/flag.svg"
+          "path": "components/icons/map-pin.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/map-pin.tsx"
         },
         {
-          "path": "public/icons/history.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/history.svg"
+          "path": "components/icons/flag.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/flag.tsx"
         },
         {
-          "path": "public/icons/file.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/file.svg"
+          "path": "components/icons/history.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/history.tsx"
         },
         {
-          "path": "public/icons/folder.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/folder.svg"
+          "path": "components/icons/file.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/file.tsx"
         },
         {
-          "path": "public/icons/trash.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/trash.svg"
+          "path": "components/icons/folder.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/folder.tsx"
         },
         {
-          "path": "public/icons/calendar.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/calendar.svg"
+          "path": "components/icons/trash.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/trash.tsx"
         },
         {
-          "path": "public/icons/clipboard.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/clipboard.svg"
+          "path": "components/icons/calendar.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/calendar.tsx"
         },
         {
-          "path": "public/icons/notebook.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/notebook.svg"
+          "path": "components/icons/clipboard.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/clipboard.tsx"
         },
         {
-          "path": "public/icons/pencil.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/pencil.svg"
+          "path": "components/icons/notebook.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/notebook.tsx"
         },
         {
-          "path": "public/icons/paperclip.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/paperclip.svg"
+          "path": "components/icons/pencil.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pencil.tsx"
         },
         {
-          "path": "public/icons/laptop.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/laptop.svg"
+          "path": "components/icons/paperclip.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/paperclip.tsx"
         },
         {
-          "path": "public/icons/phone.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/phone.svg"
+          "path": "components/icons/laptop.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/laptop.tsx"
         },
         {
-          "path": "public/icons/headphones.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/headphones.svg"
+          "path": "components/icons/phone.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/phone.tsx"
         },
         {
-          "path": "public/icons/camera.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/camera.svg"
+          "path": "components/icons/headphones.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/headphones.tsx"
         },
         {
-          "path": "public/icons/microphone.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/microphone.svg"
+          "path": "components/icons/camera.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/camera.tsx"
         },
         {
-          "path": "public/icons/mouse.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/mouse.svg"
+          "path": "components/icons/microphone.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/microphone.tsx"
         },
         {
-          "path": "public/icons/battery.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/battery.svg"
+          "path": "components/icons/mouse.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/mouse.tsx"
         },
         {
-          "path": "public/icons/plug.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/plug.svg"
+          "path": "components/icons/battery.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/battery.tsx"
         },
         {
-          "path": "public/icons/card.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/card.svg"
+          "path": "components/icons/plug.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/plug.tsx"
         },
         {
-          "path": "public/icons/banknote.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/banknote.svg"
+          "path": "components/icons/card.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/card.tsx"
         },
         {
-          "path": "public/icons/coins.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/coins.svg"
+          "path": "components/icons/banknote.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/banknote.tsx"
         },
         {
-          "path": "public/icons/wallet.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/wallet.svg"
+          "path": "components/icons/coins.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/coins.tsx"
         },
         {
-          "path": "public/icons/receipt.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/receipt.svg"
+          "path": "components/icons/wallet.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/wallet.tsx"
         },
         {
-          "path": "public/icons/shopping-bag.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/shopping-bag.svg"
+          "path": "components/icons/receipt.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/receipt.tsx"
         },
         {
-          "path": "public/icons/gift.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/gift.svg"
+          "path": "components/icons/shopping-bag.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/shopping-bag.tsx"
         },
         {
-          "path": "public/icons/tag.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/tag.svg"
+          "path": "components/icons/gift.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/gift.tsx"
         },
         {
-          "path": "public/icons/dollar.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/dollar.svg"
+          "path": "components/icons/tag.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/tag.tsx"
         },
         {
-          "path": "public/icons/cent.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/cent.svg"
+          "path": "components/icons/dollar.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/dollar.tsx"
         },
         {
-          "path": "public/icons/euro.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/euro.svg"
+          "path": "components/icons/cent.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/cent.tsx"
         },
         {
-          "path": "public/icons/pound.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/pound.svg"
+          "path": "components/icons/euro.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/euro.tsx"
         },
         {
-          "path": "public/icons/yen.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/yen.svg"
+          "path": "components/icons/pound.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pound.tsx"
         },
         {
-          "path": "public/icons/won.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/won.svg"
+          "path": "components/icons/yen.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/yen.tsx"
         },
         {
-          "path": "public/icons/rupee.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/rupee.svg"
+          "path": "components/icons/won.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/won.tsx"
         },
         {
-          "path": "public/icons/lira.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/lira.svg"
+          "path": "components/icons/rupee.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/rupee.tsx"
         },
         {
-          "path": "public/icons/house.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/house.svg"
+          "path": "components/icons/lira.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/lira.tsx"
         },
         {
-          "path": "public/icons/key.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/key.svg"
+          "path": "components/icons/house.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/house.tsx"
         },
         {
-          "path": "public/icons/lock.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/lock.svg"
+          "path": "components/icons/key.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/key.tsx"
         },
         {
-          "path": "public/icons/lamp.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/lamp.svg"
+          "path": "components/icons/lock.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/lock.tsx"
         },
         {
-          "path": "public/icons/mug.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/mug.svg"
+          "path": "components/icons/lamp.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/lamp.tsx"
         },
         {
-          "path": "public/icons/plant.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/plant.svg"
+          "path": "components/icons/mug.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/mug.tsx"
         },
         {
-          "path": "public/icons/clock.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/clock.svg"
+          "path": "components/icons/plant.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/plant.tsx"
         },
         {
-          "path": "public/icons/umbrella.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/umbrella.svg"
+          "path": "components/icons/clock.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/clock.tsx"
         },
         {
-          "path": "public/icons/backpack.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/backpack.svg"
+          "path": "components/icons/umbrella.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/umbrella.tsx"
         },
         {
-          "path": "public/icons/suitcase.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/suitcase.svg"
+          "path": "components/icons/backpack.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/backpack.tsx"
         },
         {
-          "path": "public/icons/passport.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/passport.svg"
+          "path": "components/icons/suitcase.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/suitcase.tsx"
         },
         {
-          "path": "public/icons/ticket.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/ticket.svg"
+          "path": "components/icons/passport.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/passport.tsx"
         },
         {
-          "path": "public/icons/map.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/map.svg"
+          "path": "components/icons/ticket.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/ticket.tsx"
         },
         {
-          "path": "public/icons/compass.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/compass.svg"
+          "path": "components/icons/map.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/map.tsx"
         },
         {
-          "path": "public/icons/sunglasses.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/sunglasses.svg"
+          "path": "components/icons/compass.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/compass.tsx"
         },
         {
-          "path": "public/icons/tent.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/tent.svg"
+          "path": "components/icons/sunglasses.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sunglasses.tsx"
         },
         {
-          "path": "public/icons/t-shirt.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/t-shirt.svg"
+          "path": "components/icons/tent.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/tent.tsx"
         },
         {
-          "path": "public/icons/sweater.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/sweater.svg"
+          "path": "components/icons/t-shirt.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/t-shirt.tsx"
         },
         {
-          "path": "public/icons/jacket.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/jacket.svg"
+          "path": "components/icons/sweater.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sweater.tsx"
         },
         {
-          "path": "public/icons/pants.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/pants.svg"
+          "path": "components/icons/jacket.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/jacket.tsx"
         },
         {
-          "path": "public/icons/socks.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/socks.svg"
+          "path": "components/icons/pants.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pants.tsx"
         },
         {
-          "path": "public/icons/sneaker.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/sneaker.svg"
+          "path": "components/icons/socks.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/socks.tsx"
         },
         {
-          "path": "public/icons/cap.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/cap.svg"
+          "path": "components/icons/sneaker.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sneaker.tsx"
         },
         {
-          "path": "public/icons/beanie.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/beanie.svg"
+          "path": "components/icons/cap.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/cap.tsx"
         },
         {
-          "path": "public/icons/basket.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/basket.svg"
+          "path": "components/icons/beanie.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/beanie.tsx"
         },
         {
-          "path": "public/icons/utensils.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/utensils.svg"
+          "path": "components/icons/basket.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/basket.tsx"
         },
         {
-          "path": "public/icons/bus.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/bus.svg"
+          "path": "components/icons/utensils.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/utensils.tsx"
         },
         {
-          "path": "public/icons/car.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/car.svg"
+          "path": "components/icons/bus.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/bus.tsx"
         },
         {
-          "path": "public/icons/bicycle.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/bicycle.svg"
+          "path": "components/icons/car.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/car.tsx"
         },
         {
-          "path": "public/icons/plane.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/plane.svg"
+          "path": "components/icons/bicycle.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/bicycle.tsx"
         },
         {
-          "path": "public/icons/first-aid.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/first-aid.svg"
+          "path": "components/icons/plane.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/plane.tsx"
         },
         {
-          "path": "public/icons/store.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/store.svg"
+          "path": "components/icons/first-aid.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/first-aid.tsx"
         },
         {
-          "path": "public/icons/search.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/search.svg"
+          "path": "components/icons/store.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/store.tsx"
         },
         {
-          "path": "public/icons/light-bulb.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/light-bulb.svg"
+          "path": "components/icons/search.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/search.tsx"
         },
         {
-          "path": "public/icons/heart.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/heart.svg"
+          "path": "components/icons/light-bulb.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/light-bulb.tsx"
         },
         {
-          "path": "public/icons/star.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/star.svg"
+          "path": "components/icons/heart.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/heart.tsx"
         },
         {
-          "path": "public/icons/sun.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/sun.svg"
+          "path": "components/icons/star.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/star.tsx"
         },
         {
-          "path": "public/icons/moon.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/moon.svg"
+          "path": "components/icons/sun.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sun.tsx"
         },
         {
-          "path": "public/icons/sparkles.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/sparkles.svg"
+          "path": "components/icons/moon.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/moon.tsx"
         },
         {
-          "path": "public/icons/lightning.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/lightning.svg"
+          "path": "components/icons/sparkles.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sparkles.tsx"
         },
         {
-          "path": "public/icons/flame.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/flame.svg"
+          "path": "components/icons/lightning.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/lightning.tsx"
+        },
+        {
+          "path": "components/icons/flame.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/flame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-icon",
+      "type": "registry:component",
+      "title": "Ink icon",
+      "description": "What every hand-drawn icon is made with, in five sizes. Installed with any icon.",
+      "files": [
+        {
+          "path": "components/icons/ink-icon.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/ink-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-arrow-left",
+      "type": "registry:component",
+      "title": "Arrow left",
+      "description": "One hand-drawn icon, InkArrowLeft.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/arrow-left.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/arrow-left.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-arrow-right",
+      "type": "registry:component",
+      "title": "Arrow right",
+      "description": "One hand-drawn icon, InkArrowRight.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/arrow-right.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/arrow-right.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-arrow-up",
+      "type": "registry:component",
+      "title": "Arrow up",
+      "description": "One hand-drawn icon, InkArrowUp.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/arrow-up.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/arrow-up.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-arrow-down",
+      "type": "registry:component",
+      "title": "Arrow down",
+      "description": "One hand-drawn icon, InkArrowDown.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/arrow-down.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/arrow-down.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-chevron-left",
+      "type": "registry:component",
+      "title": "Chevron left",
+      "description": "One hand-drawn icon, InkChevronLeft.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/chevron-left.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/chevron-left.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-chevron-right",
+      "type": "registry:component",
+      "title": "Chevron right",
+      "description": "One hand-drawn icon, InkChevronRight.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/chevron-right.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/chevron-right.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-chevron-up",
+      "type": "registry:component",
+      "title": "Chevron up",
+      "description": "One hand-drawn icon, InkChevronUp.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/chevron-up.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/chevron-up.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-chevron-down",
+      "type": "registry:component",
+      "title": "Chevron down",
+      "description": "One hand-drawn icon, InkChevronDown.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/chevron-down.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/chevron-down.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-plus",
+      "type": "registry:component",
+      "title": "Plus",
+      "description": "One hand-drawn icon, InkPlus.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/plus.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/plus.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-minus",
+      "type": "registry:component",
+      "title": "Minus",
+      "description": "One hand-drawn icon, InkMinus.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/minus.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/minus.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-check",
+      "type": "registry:component",
+      "title": "Check",
+      "description": "One hand-drawn icon, InkCheck.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/check.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/check.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-close",
+      "type": "registry:component",
+      "title": "Close",
+      "description": "One hand-drawn icon, InkClose.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/close.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/close.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-undo",
+      "type": "registry:component",
+      "title": "Undo",
+      "description": "One hand-drawn icon, InkUndo.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/undo.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/undo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-redo",
+      "type": "registry:component",
+      "title": "Redo",
+      "description": "One hand-drawn icon, InkRedo.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/redo.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/redo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-refresh",
+      "type": "registry:component",
+      "title": "Refresh",
+      "description": "One hand-drawn icon, InkRefresh.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/refresh.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/refresh.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-more",
+      "type": "registry:component",
+      "title": "More",
+      "description": "One hand-drawn icon, InkMore.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/more.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/more.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-copy",
+      "type": "registry:component",
+      "title": "Copy",
+      "description": "One hand-drawn icon, InkCopy.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/copy.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/copy.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-link",
+      "type": "registry:component",
+      "title": "Link",
+      "description": "One hand-drawn icon, InkLink.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/link.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-external-link",
+      "type": "registry:component",
+      "title": "External link",
+      "description": "One hand-drawn icon, InkExternalLink.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/external-link.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/external-link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-share",
+      "type": "registry:component",
+      "title": "Share",
+      "description": "One hand-drawn icon, InkShare.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/share.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/share.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-download",
+      "type": "registry:component",
+      "title": "Download",
+      "description": "One hand-drawn icon, InkDownload.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/download.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/download.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-upload",
+      "type": "registry:component",
+      "title": "Upload",
+      "description": "One hand-drawn icon, InkUpload.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/upload.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/upload.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-send",
+      "type": "registry:component",
+      "title": "Send",
+      "description": "One hand-drawn icon, InkSend.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/send.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/send.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-save",
+      "type": "registry:component",
+      "title": "Save",
+      "description": "One hand-drawn icon, InkSave.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/save.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/save.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-menu",
+      "type": "registry:component",
+      "title": "Menu",
+      "description": "One hand-drawn icon, InkMenu.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/menu.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-sidebar",
+      "type": "registry:component",
+      "title": "Sidebar",
+      "description": "One hand-drawn icon, InkSidebar.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-window",
+      "type": "registry:component",
+      "title": "Window",
+      "description": "One hand-drawn icon, InkWindow.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/window.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/window.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-grid",
+      "type": "registry:component",
+      "title": "Grid",
+      "description": "One hand-drawn icon, InkGrid.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/grid.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-list",
+      "type": "registry:component",
+      "title": "List",
+      "description": "One hand-drawn icon, InkList.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/list.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-layers",
+      "type": "registry:component",
+      "title": "Layers",
+      "description": "One hand-drawn icon, InkLayers.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/layers.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/layers.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-expand",
+      "type": "registry:component",
+      "title": "Expand",
+      "description": "One hand-drawn icon, InkExpand.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/expand.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/expand.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-collapse",
+      "type": "registry:component",
+      "title": "Collapse",
+      "description": "One hand-drawn icon, InkCollapse.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/collapse.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/collapse.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-settings",
+      "type": "registry:component",
+      "title": "Settings",
+      "description": "One hand-drawn icon, InkSettings.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/settings.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/settings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-sliders",
+      "type": "registry:component",
+      "title": "Sliders",
+      "description": "One hand-drawn icon, InkSliders.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/sliders.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sliders.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-filter",
+      "type": "registry:component",
+      "title": "Filter",
+      "description": "One hand-drawn icon, InkFilter.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/filter.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/filter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-sort",
+      "type": "registry:component",
+      "title": "Sort",
+      "description": "One hand-drawn icon, InkSort.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/sort.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sort.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-eye",
+      "type": "registry:component",
+      "title": "Eye",
+      "description": "One hand-drawn icon, InkEye.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/eye.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/eye.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-eye-closed",
+      "type": "registry:component",
+      "title": "Eye closed",
+      "description": "One hand-drawn icon, InkEyeClosed.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/eye-closed.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/eye-closed.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-pin",
+      "type": "registry:component",
+      "title": "Pin",
+      "description": "One hand-drawn icon, InkPin.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/pin.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pin.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-bookmark",
+      "type": "registry:component",
+      "title": "Bookmark",
+      "description": "One hand-drawn icon, InkBookmark.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/bookmark.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/bookmark.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-info",
+      "type": "registry:component",
+      "title": "Info",
+      "description": "One hand-drawn icon, InkInfo.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/info.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/info.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-help",
+      "type": "registry:component",
+      "title": "Help",
+      "description": "One hand-drawn icon, InkHelp.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/help.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/help.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-warning",
+      "type": "registry:component",
+      "title": "Warning",
+      "description": "One hand-drawn icon, InkWarning.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/warning.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/warning.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-success",
+      "type": "registry:component",
+      "title": "Success",
+      "description": "One hand-drawn icon, InkSuccess.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/success.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/success.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-error",
+      "type": "registry:component",
+      "title": "Error",
+      "description": "One hand-drawn icon, InkError.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/error.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/error.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-blocked",
+      "type": "registry:component",
+      "title": "Blocked",
+      "description": "One hand-drawn icon, InkBlocked.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/blocked.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/blocked.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-shield",
+      "type": "registry:component",
+      "title": "Shield",
+      "description": "One hand-drawn icon, InkShield.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/shield.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/shield.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-hourglass",
+      "type": "registry:component",
+      "title": "Hourglass",
+      "description": "One hand-drawn icon, InkHourglass.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/hourglass.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/hourglass.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-person",
+      "type": "registry:component",
+      "title": "Person",
+      "description": "One hand-drawn icon, InkPerson.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/person.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/person.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-people",
+      "type": "registry:component",
+      "title": "People",
+      "description": "One hand-drawn icon, InkPeople.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/people.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/people.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-add-person",
+      "type": "registry:component",
+      "title": "Add person",
+      "description": "One hand-drawn icon, InkAddPerson.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/add-person.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/add-person.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-man",
+      "type": "registry:component",
+      "title": "Man",
+      "description": "One hand-drawn icon, InkMan.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/man.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/man.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-woman",
+      "type": "registry:component",
+      "title": "Woman",
+      "description": "One hand-drawn icon, InkWoman.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/woman.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/woman.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-profile",
+      "type": "registry:component",
+      "title": "Profile",
+      "description": "One hand-drawn icon, InkProfile.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/profile.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/profile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-log-in",
+      "type": "registry:component",
+      "title": "Log in",
+      "description": "One hand-drawn icon, InkLogIn.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/log-in.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/log-in.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-log-out",
+      "type": "registry:component",
+      "title": "Log out",
+      "description": "One hand-drawn icon, InkLogOut.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/log-out.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/log-out.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-message-bubble",
+      "type": "registry:component",
+      "title": "Message bubble",
+      "description": "One hand-drawn icon, InkMessageBubble.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/message-bubble.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/message-bubble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-message-bubbles",
+      "type": "registry:component",
+      "title": "Message bubbles",
+      "description": "One hand-drawn icon, InkMessageBubbles.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/message-bubbles.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/message-bubbles.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-speech-bubble",
+      "type": "registry:component",
+      "title": "Speech bubble",
+      "description": "One hand-drawn icon, InkSpeechBubble.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/speech-bubble.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/speech-bubble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-inbox",
+      "type": "registry:component",
+      "title": "Inbox",
+      "description": "One hand-drawn icon, InkInbox.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/inbox.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/inbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-envelope",
+      "type": "registry:component",
+      "title": "Envelope",
+      "description": "One hand-drawn icon, InkEnvelope.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/envelope.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/envelope.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-bell",
+      "type": "registry:component",
+      "title": "Bell",
+      "description": "One hand-drawn icon, InkBell.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/bell.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/bell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-thumbs-up",
+      "type": "registry:component",
+      "title": "Thumbs up",
+      "description": "One hand-drawn icon, InkThumbsUp.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/thumbs-up.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/thumbs-up.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-thumbs-down",
+      "type": "registry:component",
+      "title": "Thumbs down",
+      "description": "One hand-drawn icon, InkThumbsDown.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/thumbs-down.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/thumbs-down.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-play",
+      "type": "registry:component",
+      "title": "Play",
+      "description": "One hand-drawn icon, InkPlay.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/play.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/play.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-pause",
+      "type": "registry:component",
+      "title": "Pause",
+      "description": "One hand-drawn icon, InkPause.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/pause.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pause.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-stop",
+      "type": "registry:component",
+      "title": "Stop",
+      "description": "One hand-drawn icon, InkStop.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/stop.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/stop.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-volume",
+      "type": "registry:component",
+      "title": "Volume",
+      "description": "One hand-drawn icon, InkVolume.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/volume.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/volume.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-mute",
+      "type": "registry:component",
+      "title": "Mute",
+      "description": "One hand-drawn icon, InkMute.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/mute.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/mute.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-image",
+      "type": "registry:component",
+      "title": "Image",
+      "description": "One hand-drawn icon, InkImage.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/image.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/image.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-video",
+      "type": "registry:component",
+      "title": "Video",
+      "description": "One hand-drawn icon, InkVideo.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/video.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/video.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-music",
+      "type": "registry:component",
+      "title": "Music",
+      "description": "One hand-drawn icon, InkMusic.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/music.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/music.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-globe",
+      "type": "registry:component",
+      "title": "Globe",
+      "description": "One hand-drawn icon, InkGlobe.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/globe.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/globe.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-cloud",
+      "type": "registry:component",
+      "title": "Cloud",
+      "description": "One hand-drawn icon, InkCloud.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/cloud.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/cloud.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-wifi",
+      "type": "registry:component",
+      "title": "Wi-Fi",
+      "description": "One hand-drawn icon, InkWifi.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/wifi.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/wifi.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-server",
+      "type": "registry:component",
+      "title": "Server",
+      "description": "One hand-drawn icon, InkServer.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/server.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/server.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-terminal",
+      "type": "registry:component",
+      "title": "Terminal",
+      "description": "One hand-drawn icon, InkTerminal.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/terminal.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/terminal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-code",
+      "type": "registry:component",
+      "title": "Code",
+      "description": "One hand-drawn icon, InkCode.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/code.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/code.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-branch",
+      "type": "registry:component",
+      "title": "Branch",
+      "description": "One hand-drawn icon, InkBranch.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/branch.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/branch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-cursor",
+      "type": "registry:component",
+      "title": "Cursor",
+      "description": "One hand-drawn icon, InkCursor.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/cursor.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/cursor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-bar-chart",
+      "type": "registry:component",
+      "title": "Bar chart",
+      "description": "One hand-drawn icon, InkBarChart.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/bar-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/bar-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-line-chart",
+      "type": "registry:component",
+      "title": "Line chart",
+      "description": "One hand-drawn icon, InkLineChart.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/line-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/line-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-pie-chart",
+      "type": "registry:component",
+      "title": "Pie chart",
+      "description": "One hand-drawn icon, InkPieChart.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/pie-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pie-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-database",
+      "type": "registry:component",
+      "title": "Database",
+      "description": "One hand-drawn icon, InkDatabase.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/database.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/database.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-package",
+      "type": "registry:component",
+      "title": "Package",
+      "description": "One hand-drawn icon, InkPackage.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/package.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/package.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-map-pin",
+      "type": "registry:component",
+      "title": "Map pin",
+      "description": "One hand-drawn icon, InkMapPin.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/map-pin.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/map-pin.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-flag",
+      "type": "registry:component",
+      "title": "Flag",
+      "description": "One hand-drawn icon, InkFlag.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/flag.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/flag.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-history",
+      "type": "registry:component",
+      "title": "History",
+      "description": "One hand-drawn icon, InkHistory.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/history.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/history.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-file",
+      "type": "registry:component",
+      "title": "File",
+      "description": "One hand-drawn icon, InkFile.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/file.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/file.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-folder",
+      "type": "registry:component",
+      "title": "Folder",
+      "description": "One hand-drawn icon, InkFolder.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/folder.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/folder.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-trash",
+      "type": "registry:component",
+      "title": "Trash",
+      "description": "One hand-drawn icon, InkTrash.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/trash.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/trash.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-calendar",
+      "type": "registry:component",
+      "title": "Calendar",
+      "description": "One hand-drawn icon, InkCalendar.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/calendar.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-clipboard",
+      "type": "registry:component",
+      "title": "Clipboard",
+      "description": "One hand-drawn icon, InkClipboard.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/clipboard.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/clipboard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-notebook",
+      "type": "registry:component",
+      "title": "Notebook",
+      "description": "One hand-drawn icon, InkNotebook.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/notebook.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/notebook.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-pencil",
+      "type": "registry:component",
+      "title": "Pencil",
+      "description": "One hand-drawn icon, InkPencil.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/pencil.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pencil.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-paperclip",
+      "type": "registry:component",
+      "title": "Paperclip",
+      "description": "One hand-drawn icon, InkPaperclip.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/paperclip.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/paperclip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-laptop",
+      "type": "registry:component",
+      "title": "Laptop",
+      "description": "One hand-drawn icon, InkLaptop.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/laptop.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/laptop.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-phone",
+      "type": "registry:component",
+      "title": "Phone",
+      "description": "One hand-drawn icon, InkPhone.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/phone.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/phone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-headphones",
+      "type": "registry:component",
+      "title": "Headphones",
+      "description": "One hand-drawn icon, InkHeadphones.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/headphones.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/headphones.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-camera",
+      "type": "registry:component",
+      "title": "Camera",
+      "description": "One hand-drawn icon, InkCamera.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/camera.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/camera.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-microphone",
+      "type": "registry:component",
+      "title": "Microphone",
+      "description": "One hand-drawn icon, InkMicrophone.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/microphone.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/microphone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-mouse",
+      "type": "registry:component",
+      "title": "Mouse",
+      "description": "One hand-drawn icon, InkMouse.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/mouse.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/mouse.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-battery",
+      "type": "registry:component",
+      "title": "Battery",
+      "description": "One hand-drawn icon, InkBattery.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/battery.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/battery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-plug",
+      "type": "registry:component",
+      "title": "Plug",
+      "description": "One hand-drawn icon, InkPlug.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/plug.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/plug.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-card",
+      "type": "registry:component",
+      "title": "Card",
+      "description": "One hand-drawn icon, InkCard.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/card.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-banknote",
+      "type": "registry:component",
+      "title": "Banknote",
+      "description": "One hand-drawn icon, InkBanknote.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/banknote.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/banknote.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-coins",
+      "type": "registry:component",
+      "title": "Coins",
+      "description": "One hand-drawn icon, InkCoins.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/coins.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/coins.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-wallet",
+      "type": "registry:component",
+      "title": "Wallet",
+      "description": "One hand-drawn icon, InkWallet.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/wallet.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/wallet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-receipt",
+      "type": "registry:component",
+      "title": "Receipt",
+      "description": "One hand-drawn icon, InkReceipt.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/receipt.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/receipt.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-shopping-bag",
+      "type": "registry:component",
+      "title": "Shopping bag",
+      "description": "One hand-drawn icon, InkShoppingBag.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/shopping-bag.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/shopping-bag.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-gift",
+      "type": "registry:component",
+      "title": "Gift",
+      "description": "One hand-drawn icon, InkGift.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/gift.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/gift.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-tag",
+      "type": "registry:component",
+      "title": "Tag",
+      "description": "One hand-drawn icon, InkTag.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/tag.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/tag.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-dollar",
+      "type": "registry:component",
+      "title": "Dollar",
+      "description": "One hand-drawn icon, InkDollar.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/dollar.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/dollar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-cent",
+      "type": "registry:component",
+      "title": "Cent",
+      "description": "One hand-drawn icon, InkCent.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/cent.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/cent.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-euro",
+      "type": "registry:component",
+      "title": "Euro",
+      "description": "One hand-drawn icon, InkEuro.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/euro.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/euro.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-pound",
+      "type": "registry:component",
+      "title": "Pound",
+      "description": "One hand-drawn icon, InkPound.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/pound.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pound.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-yen",
+      "type": "registry:component",
+      "title": "Yen",
+      "description": "One hand-drawn icon, InkYen.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/yen.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/yen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-won",
+      "type": "registry:component",
+      "title": "Won",
+      "description": "One hand-drawn icon, InkWon.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/won.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/won.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-rupee",
+      "type": "registry:component",
+      "title": "Rupee",
+      "description": "One hand-drawn icon, InkRupee.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/rupee.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/rupee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-lira",
+      "type": "registry:component",
+      "title": "Lira",
+      "description": "One hand-drawn icon, InkLira.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/lira.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/lira.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-house",
+      "type": "registry:component",
+      "title": "House",
+      "description": "One hand-drawn icon, InkHouse.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/house.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/house.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-key",
+      "type": "registry:component",
+      "title": "Key",
+      "description": "One hand-drawn icon, InkKey.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/key.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/key.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-lock",
+      "type": "registry:component",
+      "title": "Lock",
+      "description": "One hand-drawn icon, InkLock.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/lock.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/lock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-lamp",
+      "type": "registry:component",
+      "title": "Lamp",
+      "description": "One hand-drawn icon, InkLamp.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/lamp.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/lamp.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-mug",
+      "type": "registry:component",
+      "title": "Mug",
+      "description": "One hand-drawn icon, InkMug.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/mug.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/mug.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-plant",
+      "type": "registry:component",
+      "title": "Plant",
+      "description": "One hand-drawn icon, InkPlant.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/plant.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/plant.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-clock",
+      "type": "registry:component",
+      "title": "Clock",
+      "description": "One hand-drawn icon, InkClock.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/clock.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/clock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-umbrella",
+      "type": "registry:component",
+      "title": "Umbrella",
+      "description": "One hand-drawn icon, InkUmbrella.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/umbrella.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/umbrella.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-backpack",
+      "type": "registry:component",
+      "title": "Backpack",
+      "description": "One hand-drawn icon, InkBackpack.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/backpack.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/backpack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-suitcase",
+      "type": "registry:component",
+      "title": "Suitcase",
+      "description": "One hand-drawn icon, InkSuitcase.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/suitcase.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/suitcase.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-passport",
+      "type": "registry:component",
+      "title": "Passport",
+      "description": "One hand-drawn icon, InkPassport.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/passport.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/passport.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-ticket",
+      "type": "registry:component",
+      "title": "Ticket",
+      "description": "One hand-drawn icon, InkTicket.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/ticket.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/ticket.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-map",
+      "type": "registry:component",
+      "title": "Map",
+      "description": "One hand-drawn icon, InkMap.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/map.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/map.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-compass",
+      "type": "registry:component",
+      "title": "Compass",
+      "description": "One hand-drawn icon, InkCompass.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/compass.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/compass.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-sunglasses",
+      "type": "registry:component",
+      "title": "Sunglasses",
+      "description": "One hand-drawn icon, InkSunglasses.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/sunglasses.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sunglasses.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-tent",
+      "type": "registry:component",
+      "title": "Tent",
+      "description": "One hand-drawn icon, InkTent.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/tent.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/tent.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-t-shirt",
+      "type": "registry:component",
+      "title": "T-shirt",
+      "description": "One hand-drawn icon, InkTShirt.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/t-shirt.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/t-shirt.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-sweater",
+      "type": "registry:component",
+      "title": "Sweater",
+      "description": "One hand-drawn icon, InkSweater.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/sweater.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sweater.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-jacket",
+      "type": "registry:component",
+      "title": "Jacket",
+      "description": "One hand-drawn icon, InkJacket.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/jacket.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/jacket.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-pants",
+      "type": "registry:component",
+      "title": "Pants",
+      "description": "One hand-drawn icon, InkPants.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/pants.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pants.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-socks",
+      "type": "registry:component",
+      "title": "Socks",
+      "description": "One hand-drawn icon, InkSocks.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/socks.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/socks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-sneaker",
+      "type": "registry:component",
+      "title": "Sneaker",
+      "description": "One hand-drawn icon, InkSneaker.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/sneaker.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sneaker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-cap",
+      "type": "registry:component",
+      "title": "Cap",
+      "description": "One hand-drawn icon, InkCap.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/cap.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/cap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-beanie",
+      "type": "registry:component",
+      "title": "Beanie",
+      "description": "One hand-drawn icon, InkBeanie.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/beanie.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/beanie.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-basket",
+      "type": "registry:component",
+      "title": "Basket",
+      "description": "One hand-drawn icon, InkBasket.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/basket.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/basket.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-utensils",
+      "type": "registry:component",
+      "title": "Utensils",
+      "description": "One hand-drawn icon, InkUtensils.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/utensils.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/utensils.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-bus",
+      "type": "registry:component",
+      "title": "Bus",
+      "description": "One hand-drawn icon, InkBus.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/bus.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/bus.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-car",
+      "type": "registry:component",
+      "title": "Car",
+      "description": "One hand-drawn icon, InkCar.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/car.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/car.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-bicycle",
+      "type": "registry:component",
+      "title": "Bicycle",
+      "description": "One hand-drawn icon, InkBicycle.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/bicycle.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/bicycle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-plane",
+      "type": "registry:component",
+      "title": "Plane",
+      "description": "One hand-drawn icon, InkPlane.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/plane.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/plane.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-first-aid",
+      "type": "registry:component",
+      "title": "First aid",
+      "description": "One hand-drawn icon, InkFirstAid.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/first-aid.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/first-aid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-store",
+      "type": "registry:component",
+      "title": "Store",
+      "description": "One hand-drawn icon, InkStore.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/store.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/store.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-search",
+      "type": "registry:component",
+      "title": "Search",
+      "description": "One hand-drawn icon, InkSearch.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/search.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-light-bulb",
+      "type": "registry:component",
+      "title": "Light bulb",
+      "description": "One hand-drawn icon, InkLightBulb.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/light-bulb.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/light-bulb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-heart",
+      "type": "registry:component",
+      "title": "Heart",
+      "description": "One hand-drawn icon, InkHeart.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/heart.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/heart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-star",
+      "type": "registry:component",
+      "title": "Star",
+      "description": "One hand-drawn icon, InkStar.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/star.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/star.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-sun",
+      "type": "registry:component",
+      "title": "Sun",
+      "description": "One hand-drawn icon, InkSun.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/sun.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sun.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-moon",
+      "type": "registry:component",
+      "title": "Moon",
+      "description": "One hand-drawn icon, InkMoon.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/moon.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/moon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-sparkles",
+      "type": "registry:component",
+      "title": "Sparkles",
+      "description": "One hand-drawn icon, InkSparkles.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/sparkles.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sparkles.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-lightning",
+      "type": "registry:component",
+      "title": "Lightning",
+      "description": "One hand-drawn icon, InkLightning.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/lightning.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/lightning.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-flame",
+      "type": "registry:component",
+      "title": "Flame",
+      "description": "One hand-drawn icon, InkFlame.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/flame.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/flame.tsx"
         }
       ]
     },
@@ -1811,7 +4389,6 @@
         "sergiosegrera/design-system/filter-chip",
         "sergiosegrera/design-system/footer",
         "sergiosegrera/design-system/form",
-        "sergiosegrera/design-system/ink-icon",
         "sergiosegrera/design-system/link-arrow",
         "sergiosegrera/design-system/markdown",
         "sergiosegrera/design-system/meetings",

@@ -5,7 +5,7 @@ description: Sergio's hand-drawn monochrome SVG icons, and how to draw more with
 
 # Icons
 
-Small drawings of interface symbols and everyday things, with the same line as the illustrations. Each one is an SVG made from a few pen strokes. A script inks the strokes, so every icon gets the same shaky line.
+Small drawings of interface symbols and everyday things, with the same line as the illustrations. Each one is made from a few pen strokes. A script inks the strokes, so every icon gets the same shaky line, and writes it as an SVG file and as a React component.
 
 ## Icon or illustration
 
@@ -18,7 +18,7 @@ Small drawings of interface symbols and everyday things, with the same line as t
 
 ## Icons you already have
 
-Use one of these before drawing a new one. Each is at `https://design.a5o.dev/icons/<name>.svg`; see them at [design.a5o.dev/icons](https://design.a5o.dev/icons).
+Use one of these before drawing a new one. In React, import the component: `Ink` and then the name, so `arrow-left` is `InkArrowLeft`. The SVG is at `https://design.a5o.dev/icons/<name>.svg`. See them all at [design.a5o.dev/icons](https://design.a5o.dev/icons).
 
 | Group | Names |
 | --- | --- |
@@ -97,12 +97,15 @@ export const drawings = {
 ```
 
 ```sh
-bun <this skill>/scripts/ink.ts public/icons my-drawings.ts
+bun <this skill>/scripts/ink.ts components/icons my-drawings.ts --react  # React components
+bun <this skill>/scripts/ink.ts public/icons my-drawings.ts              # SVG files
 ```
+
+The components join the icons already in that folder.
 
 ### In the design system repository
 
-Add the strokes to `scripts/drawings.ts` and the name to `icons` in `lib/sections.ts`. Then run `bun run icons` and `bun run registry`.
+Add the strokes to `scripts/drawings.ts` and the name to `icons` in `lib/sections.ts`. Then run `bun run icons`, which writes the SVG and the component, and `bun run registry`.
 
 ## The prompt
 
@@ -124,19 +127,31 @@ heavier, lighter or busier than the others. Show me the final sheet.
 
 ## Putting it on a page
 
-The design system's `InkIcon` draws the SVG as a mask over the text color. Never put it in an `<img>`: black lines vanish in dark mode. You can also paste the SVG into the page.
+Import the icons you need, the way you do from Lucide. An app ships only the ones it imports.
 
 ```tsx
-<InkIcon src="/icons/mug.svg" />
+import { InkBell, InkMug } from "@/components/icons";
+
+<InkBell size="xs" />
+<InkMug />
 ```
 
-An icon is hidden from screen readers, so keep its name in text beside it.
+Every name starts with `Ink`, so an icon can sit beside its Lucide namesake: `Bell` is Lucide's and `InkBell` is this one. An icon is hidden from screen readers, so keep its name in text beside it.
 
-In a shadcn project, `bunx --bun shadcn@latest add @a5o/icons` adds the component and every SVG.
+Outside React, paste the SVG into the page. Never put it in an `<img>`: black lines vanish in dark mode.
+
+### Adding icons to a project
+
+In a shadcn project, add the whole set or a single icon:
+
+```sh
+bunx --bun shadcn@latest add @a5o/icons    # all of them
+bunx --bun shadcn@latest add @a5o/ink-mug  # one, imported from "@/components/icons/mug"
+```
 
 ## Sizes
 
-There are five, set by `size` on `InkIcon`. Don't size icons with classes.
+There are five, set by `size` on any icon. Don't size icons with classes.
 
 | Size | Box | For |
 | --- | --- | --- |

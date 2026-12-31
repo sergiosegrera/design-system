@@ -9,6 +9,8 @@ import { icons } from "../lib/sections";
 import { registry, serialize } from "../scripts/registry";
 import { drawings } from "../skills/icons/scripts/drawings";
 import { ink } from "../skills/icons/scripts/pen";
+import { component, componentName, index, isIcon } from "../skills/icons/scripts/react";
+import * as inkIcons from "../components/icons";
 
 mock.module("next/navigation", () => ({ usePathname: () => "/" }));
 
@@ -40,6 +42,21 @@ describe("icons", () => {
   test("the SVGs are current", async () => {
     expect([...new Bun.Glob("*.svg").scanSync("public/icons")].sort()).toEqual(Object.keys(drawings).map((name) => `${name}.svg`).sort());
     for (const [name, strokes] of Object.entries(drawings)) expect(await Bun.file(`public/icons/${name}.svg`).text(), `run bun run icons: ${name}`).toBe(ink(name, strokes));
+  });
+  test("the components are current", async () => {
+    expect([...new Bun.Glob("*.tsx").scanSync("components/icons")].sort()).toEqual([...Object.keys(drawings), "ink-icon"].map((name) => `${name}.tsx`).sort());
+    for (const [name, strokes] of Object.entries(drawings)) expect(await Bun.file(`components/icons/${name}.tsx`).text(), `run bun run icons: ${name}`).toBe(component(name, ink(name, strokes)));
+    expect(await Bun.file("components/icons/index.ts").text(), "run bun run icons").toBe(index(Object.keys(drawings)));
+  });
+  test("an icon installed by shadcn, which drops the top comment, still counts as one", () => {
+    expect(isIcon("arrow-left", component("arrow-left", ink("arrow-left", drawings["arrow-left"]!)).replace(/^.*\n/, ""))).toBe(true);
+  });
+  test("each component draws the same lines as its SVG", () => {
+    const lines = (svg: string) => svg.match(/<path.*<\/svg>/)![0].replaceAll("></path>", "/>");
+    for (const [name, strokes] of Object.entries(drawings)) {
+      const Icon = inkIcons[componentName(name) as keyof typeof inkIcons];
+      expect(lines(renderToString(<Icon />)), name).toBe(lines(ink(name, strokes)));
+    }
   });
 });
 

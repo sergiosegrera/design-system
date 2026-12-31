@@ -8,6 +8,7 @@ export const copies = [
   ["app/globals.css", "skills/design-system/assets/globals.css"],
   ["lib/cn.ts", "skills/design-system/assets/lib/cn.ts"],
   ...[...new Bun.Glob("*.tsx").scanSync("components/ui")].map((file) => [`components/ui/${file}`, `skills/design-system/assets/components/ui/${file}`]),
+  ["components/icons/ink-icon.tsx", "skills/icons/assets/ink-icon.tsx"],
 ] as [string, string][];
 
 const list = (items: readonly (readonly [string, string])[]) => items.map(([title, detail]) => `- **${title}.** ${detail}`).join("\n");

@@ -1,6 +1,7 @@
 // Writes registry.json (GitHub installs) from the components. `--hosted <url>` writes a
 // copy whose dependencies point at a deployed site, for `shadcn build`.
 import { icons } from "../lib/sections";
+import { componentName } from "../skills/icons/scripts/react";
 
 export const repo = "sergiosegrera/design-system";
 
@@ -43,7 +44,6 @@ const descriptions: Record<string, string> = {
   nav: "Tabs, pagination, breadcrumbs, navigation menu, file tree, sidebar and bottom navigation.",
   overlay: "Tooltip, menu, dialog, side drawer, bottom sheet, command palette, color picker.",
   "link-arrow": "A link whose arrow slides in on hover.",
-  "ink-icon": "A hand-drawn icon in the text color, in five sizes.",
   footer: "Columns of links for the end of a page.",
   "side-panel": "A panel over the right of the page, sized by dragging its handle and closed by clicking it.",
   "sidebar-layout": "A sidebar beside the page that opens and closes, and can move into a drawer on phones.",
@@ -152,14 +152,20 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
     });
   }
 
+  const drawn = icons.flatMap((group) => [...group.items]);
+  const iconFile = (file: string) => ({ path: `components/icons/${file}`, type: "registry:component", target: `@components/icons/${file}` });
   items.push({
     name: "icons",
     type: "registry:item",
     title: "Icons",
-    description: "The hand-drawn icons, as SVGs in public/icons.",
+    description: "Every hand-drawn icon, as React components in components/icons.",
     registryDependencies: [address("ink-icon")],
-    files: icons.flatMap((group) => group.items.map((item) => ({ path: `public/icons/${item.name}.svg`, type: "registry:file", target: `~/public/icons/${item.name}.svg` }))),
+    files: [iconFile("index.ts"), ...drawn.map(({ name }) => iconFile(`${name}.tsx`))],
   });
+  items.push({ name: "ink-icon", type: "registry:component", title: "Ink icon", description: "What every hand-drawn icon is made with, in five sizes. Installed with any icon.", files: [iconFile("ink-icon.tsx")] });
+  for (const { name, title } of drawn) {
+    items.push({ name: `ink-${name}`, type: "registry:component", title, description: `One hand-drawn icon, ${componentName(name)}.`, registryDependencies: [address("ink-icon")], files: [iconFile(`${name}.tsx`)] });
+  }
   items.push({
     name: "lint",
     type: "registry:item",
@@ -184,7 +190,7 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
     type: "registry:item",
     title: "Everything",
     description: "The theme and every component.",
-    registryDependencies: items.filter((item) => !["icons", "skill", "lint"].includes(item.name)).map((item) => address(item.name)),
+    registryDependencies: items.filter((item) => !["icons", "skill", "lint"].includes(item.name) && !item.name.startsWith("ink-")).map((item) => address(item.name)),
   });
 
   return { $schema: "https://ui.shadcn.com/schema/registry.json", name: "design-system", homepage: `https://github.com/${repo}`, items };

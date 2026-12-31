@@ -12,7 +12,7 @@
     "check": "bun run typecheck && bun run lint && bun test && bun run build",
     "skill": "bun scripts/sync-skill.ts",
     "illustrations": "bun scripts/illustrations.ts",
-    "icons": "bun skills/icons/scripts/ink.ts public/icons",
+    "icons": "bun skills/icons/scripts/ink.ts public/icons && bun skills/icons/scripts/ink.ts components/icons --react",
     "registry": "bun scripts/registry.ts",
     "registry:build": "bun scripts/registry.ts --hosted ${REGISTRY_URL:-https://design.a5o.dev} && bun --bun shadcn build .registry/registry.json --output public/r"
   },
