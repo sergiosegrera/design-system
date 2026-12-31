@@ -121,8 +121,9 @@ another icon set.
 Draw one thing per icon, flat and from its best-known side, with lines only.
 Keep the outline and one or two details.
 Then render every icon at 24px with the wider line from the guide, and at
-96px, on white and on black, beside three icons from the set. Redraw any that you can't name at 24px or that look
-heavier, lighter or busier than the others. Show me the final sheet.
+96px, on white and on black, beside three icons from the set. Redraw any that
+you can't name at 24px or that look heavier, lighter or busier than the
+others. Show me the final sheet.
 ```
 
 ## Putting it on a page
