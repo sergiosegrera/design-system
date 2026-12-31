@@ -152,7 +152,7 @@ export const icons = [
       { name: "add-person", title: "Add person" },
       { name: "man", title: "Man" },
       { name: "woman", title: "Woman" },
-      { name: "androgynous", title: "Androgynous" },
+      { name: "profile", title: "Profile" },
       { name: "log-in", title: "Log in" },
       { name: "log-out", title: "Log out" },
     ],
@@ -246,6 +246,19 @@ export const icons = [
       { name: "shopping-bag", title: "Shopping bag" },
       { name: "gift", title: "Gift" },
       { name: "tag", title: "Tag" },
+    ],
+  },
+  {
+    group: "Currency",
+    items: [
+      { name: "dollar", title: "Dollar" },
+      { name: "cent", title: "Cent" },
+      { name: "euro", title: "Euro" },
+      { name: "pound", title: "Pound" },
+      { name: "yen", title: "Yen" },
+      { name: "won", title: "Won" },
+      { name: "rupee", title: "Rupee" },
+      { name: "lira", title: "Lira" },
     ],
   },
   {

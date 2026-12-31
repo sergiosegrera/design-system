@@ -1201,9 +1201,9 @@
           "target": "~/public/icons/woman.svg"
         },
         {
-          "path": "public/icons/androgynous.svg",
+          "path": "public/icons/profile.svg",
           "type": "registry:file",
-          "target": "~/public/icons/androgynous.svg"
+          "target": "~/public/icons/profile.svg"
         },
         {
           "path": "public/icons/log-in.svg",
@@ -1494,6 +1494,46 @@
           "path": "public/icons/tag.svg",
           "type": "registry:file",
           "target": "~/public/icons/tag.svg"
+        },
+        {
+          "path": "public/icons/dollar.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/dollar.svg"
+        },
+        {
+          "path": "public/icons/cent.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/cent.svg"
+        },
+        {
+          "path": "public/icons/euro.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/euro.svg"
+        },
+        {
+          "path": "public/icons/pound.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/pound.svg"
+        },
+        {
+          "path": "public/icons/yen.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/yen.svg"
+        },
+        {
+          "path": "public/icons/won.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/won.svg"
+        },
+        {
+          "path": "public/icons/rupee.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/rupee.svg"
+        },
+        {
+          "path": "public/icons/lira.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/lira.svg"
         },
         {
           "path": "public/icons/house.svg",
