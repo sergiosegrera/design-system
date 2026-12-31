@@ -647,6 +647,22 @@
       ]
     },
     {
+      "name": "ink-icon",
+      "type": "registry:ui",
+      "title": "Ink Icon",
+      "description": "A hand-drawn icon in the text color, in three sizes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ink-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "link-arrow",
       "type": "registry:ui",
       "title": "Link Arrow",
@@ -911,6 +927,297 @@
       ]
     },
     {
+      "name": "icons",
+      "type": "registry:item",
+      "title": "Icons",
+      "description": "The hand-drawn icons, as SVGs in public/icons.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "public/icons/file.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/file.svg"
+        },
+        {
+          "path": "public/icons/folder.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/folder.svg"
+        },
+        {
+          "path": "public/icons/envelope.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/envelope.svg"
+        },
+        {
+          "path": "public/icons/calendar.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/calendar.svg"
+        },
+        {
+          "path": "public/icons/clipboard.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/clipboard.svg"
+        },
+        {
+          "path": "public/icons/notebook.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/notebook.svg"
+        },
+        {
+          "path": "public/icons/pencil.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/pencil.svg"
+        },
+        {
+          "path": "public/icons/paperclip.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/paperclip.svg"
+        },
+        {
+          "path": "public/icons/laptop.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/laptop.svg"
+        },
+        {
+          "path": "public/icons/phone.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/phone.svg"
+        },
+        {
+          "path": "public/icons/headphones.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/headphones.svg"
+        },
+        {
+          "path": "public/icons/camera.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/camera.svg"
+        },
+        {
+          "path": "public/icons/microphone.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/microphone.svg"
+        },
+        {
+          "path": "public/icons/mouse.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/mouse.svg"
+        },
+        {
+          "path": "public/icons/battery.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/battery.svg"
+        },
+        {
+          "path": "public/icons/plug.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/plug.svg"
+        },
+        {
+          "path": "public/icons/card.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/card.svg"
+        },
+        {
+          "path": "public/icons/banknote.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/banknote.svg"
+        },
+        {
+          "path": "public/icons/coins.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/coins.svg"
+        },
+        {
+          "path": "public/icons/wallet.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/wallet.svg"
+        },
+        {
+          "path": "public/icons/receipt.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/receipt.svg"
+        },
+        {
+          "path": "public/icons/shopping-bag.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/shopping-bag.svg"
+        },
+        {
+          "path": "public/icons/gift.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/gift.svg"
+        },
+        {
+          "path": "public/icons/tag.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/tag.svg"
+        },
+        {
+          "path": "public/icons/house.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/house.svg"
+        },
+        {
+          "path": "public/icons/key.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/key.svg"
+        },
+        {
+          "path": "public/icons/lock.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/lock.svg"
+        },
+        {
+          "path": "public/icons/lamp.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/lamp.svg"
+        },
+        {
+          "path": "public/icons/mug.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/mug.svg"
+        },
+        {
+          "path": "public/icons/plant.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/plant.svg"
+        },
+        {
+          "path": "public/icons/clock.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/clock.svg"
+        },
+        {
+          "path": "public/icons/umbrella.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/umbrella.svg"
+        },
+        {
+          "path": "public/icons/backpack.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/backpack.svg"
+        },
+        {
+          "path": "public/icons/suitcase.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/suitcase.svg"
+        },
+        {
+          "path": "public/icons/passport.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/passport.svg"
+        },
+        {
+          "path": "public/icons/ticket.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/ticket.svg"
+        },
+        {
+          "path": "public/icons/map.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/map.svg"
+        },
+        {
+          "path": "public/icons/compass.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/compass.svg"
+        },
+        {
+          "path": "public/icons/sunglasses.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/sunglasses.svg"
+        },
+        {
+          "path": "public/icons/tent.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/tent.svg"
+        },
+        {
+          "path": "public/icons/t-shirt.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/t-shirt.svg"
+        },
+        {
+          "path": "public/icons/sweater.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/sweater.svg"
+        },
+        {
+          "path": "public/icons/jacket.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/jacket.svg"
+        },
+        {
+          "path": "public/icons/pants.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/pants.svg"
+        },
+        {
+          "path": "public/icons/socks.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/socks.svg"
+        },
+        {
+          "path": "public/icons/sneaker.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/sneaker.svg"
+        },
+        {
+          "path": "public/icons/cap.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/cap.svg"
+        },
+        {
+          "path": "public/icons/beanie.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/beanie.svg"
+        },
+        {
+          "path": "public/icons/search.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/search.svg"
+        },
+        {
+          "path": "public/icons/bell.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/bell.svg"
+        },
+        {
+          "path": "public/icons/speech-bubble.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/speech-bubble.svg"
+        },
+        {
+          "path": "public/icons/light-bulb.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/light-bulb.svg"
+        },
+        {
+          "path": "public/icons/trash.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/trash.svg"
+        },
+        {
+          "path": "public/icons/heart.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/heart.svg"
+        },
+        {
+          "path": "public/icons/star.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/star.svg"
+        },
+        {
+          "path": "public/icons/sun.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/sun.svg"
+        }
+      ]
+    },
+    {
       "name": "lint",
       "type": "registry:item",
       "title": "Lint rules",
@@ -979,6 +1286,7 @@
         "sergiosegrera/design-system/filter-chip",
         "sergiosegrera/design-system/footer",
         "sergiosegrera/design-system/form",
+        "sergiosegrera/design-system/ink-icon",
         "sergiosegrera/design-system/link-arrow",
         "sergiosegrera/design-system/markdown",
         "sergiosegrera/design-system/meetings",

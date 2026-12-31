@@ -1,0 +1,120 @@
+---
+name: icons
+description: Sergio's hand-drawn monochrome SVG icons, and how to draw more with the same shaky ink line. Use when an interface needs an icon at 32px or larger, such as for a list item, card, category or checklist, or when drawing new icons in this style.
+---
+
+# Icons
+
+Small drawings of everyday things, with the same line as the illustrations. Each one is an SVG made from a few pen strokes. A script inks the strokes, so every icon gets the same shaky line.
+
+## When to use them
+
+| Size | Use | For |
+| --- | --- | --- |
+| 16px | [Lucide](https://lucide.dev) | buttons, menus, fields |
+| 32 to 64px | these icons | list items, cards, categories, checklists |
+| 96px and up | the `illustrations` skill | empty states, error pages, page openers |
+
+## Icons you already have
+
+Use one of these before drawing a new one. Each is at `https://design.a5o.dev/icons/<name>.svg`; see them at [design.a5o.dev/icons](https://design.a5o.dev/icons).
+
+| Group | Names |
+| --- | --- |
+| Work | `file`, `folder`, `envelope`, `calendar`, `clipboard`, `notebook`, `pencil`, `paperclip` |
+| Devices | `laptop`, `phone`, `headphones`, `camera`, `microphone`, `mouse`, `battery`, `plug` |
+| Money | `card`, `banknote`, `coins`, `wallet`, `receipt`, `shopping-bag`, `gift`, `tag` |
+| Home | `house`, `key`, `lock`, `lamp`, `mug`, `plant`, `clock`, `umbrella` |
+| Travel | `backpack`, `suitcase`, `passport`, `ticket`, `map`, `compass`, `sunglasses`, `tent` |
+| Clothes | `t-shirt`, `sweater`, `jacket`, `pants`, `socks`, `sneaker`, `cap`, `beanie` |
+| Everyday | `search`, `bell`, `speech-bubble`, `light-bulb`, `trash`, `heart`, `star`, `sun` |
+
+## Drawing rules
+
+- **Draw one thing.** People should be able to name it at 32px, without a label.
+- **Draw it flat, from its best-known side.** A shirt lies flat, a shoe is seen from the side, a mug from the front. No perspective.
+- **Use lines only.** No fills, shading or background. A dot is the only solid shape.
+- **Use one pen.** The line is 3 units wide on every icon. Never scale a drawing to make it fit, because that changes the line.
+- **Keep the outline and one or two details.** Most icons take two to six strokes. A sneaker is an outline, a sole and two laces.
+- **Leave room between lines.** Keep them about 6 units apart, or they run together at 32px.
+- **Leave out faces, words and logos.** Dot eyes belong to the characters in the illustrations.
+- **Use one color.** The strokes are `currentColor`, so the icon follows the text in light and dark.
+
+## Draw a new one
+
+1. **Set up the sheet.** It is 64 by 64 units. Keep the strokes between 5 and 59, and let the longest side fill that space.
+2. **Write the strokes.** Each one is an SVG path, in the order you would draw it by hand: the outline first, then the details. Use plain, straight shapes and let the script add the shake.
+3. **Ink it.** The script goes over every stroke twice, a little differently each time, so the line swells and pinches.
+4. **Look at it.** Render it at 32 and 64px, on white and on black, next to three icons from the set. Fix the strokes, never the SVG.
+
+A mug has a body, a handle and two lines of steam:
+
+```ts
+mug: [
+  "M8 23H45V49Q45 59 35 59H18Q8 59 8 49Z",
+  "M45 31H50Q58 31 58 38.5T50 46H45",
+  "M20 15Q15 10 20 5",
+  "M34 15Q29 10 34 5",
+],
+```
+
+Paths use capital `M L H V Q T C Z`, with one line per stroke. A path that ends in `Z` is closed. [scripts/pen.ts](scripts/pen.ts) has helpers for common shapes:
+
+| Helper | Draws |
+| --- | --- |
+| `box(x, y, width, height, corner)` | a rounded rectangle. Corners of 3 to 6 suit most things |
+| `round(x, y, radius)` | a circle, or an ellipse with a fourth value |
+| `dot(x, y)` | a solid dot |
+| `over(path)` | a closed shape in front. It hides the earlier strokes behind it, so nothing needs a fill |
+
+[scripts/drawings.ts](scripts/drawings.ts) has the strokes of every icon. Start from the one closest to yours.
+
+### In your own project
+
+Put your strokes in a file that exports `drawings`, then ink them with [Bun](https://bun.sh). The paths here are from the folder of this skill.
+
+```ts
+import { box, over } from "<this skill>/scripts/pen";
+
+export const drawings = {
+  copies: [box(7, 6, 36, 44, 5), over(box(20, 15, 37, 44, 5))],
+};
+```
+
+```sh
+bun <this skill>/scripts/ink.ts public/icons my-drawings.ts
+```
+
+### In the design system repository
+
+Add the strokes to `scripts/drawings.ts` and the name to `icons` in `lib/sections.ts`. Then run `bun run icons` and `bun run registry`.
+
+## The prompt
+
+To have an agent draw icons, change only the subjects.
+
+```text
+Draw these icons for the a5o design system: <subjects>
+
+Read the guide first: https://github.com/sergiosegrera/design-system/blob/main/skills/icons/SKILL.md
+Write each icon as pen strokes on the 64 by 64 sheet, then ink them with the
+guide's script. Don't write or edit the inked SVG by hand, and don't trace
+another icon set.
+Draw one thing per icon, flat and from its best-known side, with lines only.
+Keep the outline and one or two details.
+Then render every icon at 32 and 64px, on white and on black, beside three
+icons from the set. Redraw any that you can't name at 32px or that look
+heavier, lighter or busier than the others. Show me the final sheet.
+```
+
+## Putting it on a page
+
+The design system's `InkIcon` draws the SVG as a mask over the text color. Never put it in an `<img>`: black lines vanish in dark mode. You can also paste the SVG into the page.
+
+```tsx
+<InkIcon src="/icons/mug.svg" />
+```
+
+There are three sizes, set by `size`: `sm` is 32px, `md` is 48px and `lg` is 64px. Don't size icons with classes. An icon is hidden from screen readers, so keep its name in text beside it.
+
+In a shadcn project, `bunx --bun shadcn@latest add @a5o/icons` adds the component and every SVG.

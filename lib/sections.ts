@@ -64,6 +64,101 @@ export const illustrations = [
   },
 ] as const;
 
+/** The hand-drawn icons, in public/icons. Each is drawn in skills/icons/scripts/drawings.ts. */
+export const icons = [
+  {
+    group: "Work",
+    items: [
+      { name: "file", title: "File" },
+      { name: "folder", title: "Folder" },
+      { name: "envelope", title: "Envelope" },
+      { name: "calendar", title: "Calendar" },
+      { name: "clipboard", title: "Clipboard" },
+      { name: "notebook", title: "Notebook" },
+      { name: "pencil", title: "Pencil" },
+      { name: "paperclip", title: "Paperclip" },
+    ],
+  },
+  {
+    group: "Devices",
+    items: [
+      { name: "laptop", title: "Laptop" },
+      { name: "phone", title: "Phone" },
+      { name: "headphones", title: "Headphones" },
+      { name: "camera", title: "Camera" },
+      { name: "microphone", title: "Microphone" },
+      { name: "mouse", title: "Mouse" },
+      { name: "battery", title: "Battery" },
+      { name: "plug", title: "Plug" },
+    ],
+  },
+  {
+    group: "Money",
+    items: [
+      { name: "card", title: "Card" },
+      { name: "banknote", title: "Banknote" },
+      { name: "coins", title: "Coins" },
+      { name: "wallet", title: "Wallet" },
+      { name: "receipt", title: "Receipt" },
+      { name: "shopping-bag", title: "Shopping bag" },
+      { name: "gift", title: "Gift" },
+      { name: "tag", title: "Tag" },
+    ],
+  },
+  {
+    group: "Home",
+    items: [
+      { name: "house", title: "House" },
+      { name: "key", title: "Key" },
+      { name: "lock", title: "Lock" },
+      { name: "lamp", title: "Lamp" },
+      { name: "mug", title: "Mug" },
+      { name: "plant", title: "Plant" },
+      { name: "clock", title: "Clock" },
+      { name: "umbrella", title: "Umbrella" },
+    ],
+  },
+  {
+    group: "Travel",
+    items: [
+      { name: "backpack", title: "Backpack" },
+      { name: "suitcase", title: "Suitcase" },
+      { name: "passport", title: "Passport" },
+      { name: "ticket", title: "Ticket" },
+      { name: "map", title: "Map" },
+      { name: "compass", title: "Compass" },
+      { name: "sunglasses", title: "Sunglasses" },
+      { name: "tent", title: "Tent" },
+    ],
+  },
+  {
+    group: "Clothes",
+    items: [
+      { name: "t-shirt", title: "T-shirt" },
+      { name: "sweater", title: "Sweater" },
+      { name: "jacket", title: "Jacket" },
+      { name: "pants", title: "Pants" },
+      { name: "socks", title: "Socks" },
+      { name: "sneaker", title: "Sneaker" },
+      { name: "cap", title: "Cap" },
+      { name: "beanie", title: "Beanie" },
+    ],
+  },
+  {
+    group: "Everyday",
+    items: [
+      { name: "search", title: "Search" },
+      { name: "bell", title: "Bell" },
+      { name: "speech-bubble", title: "Speech bubble" },
+      { name: "light-bulb", title: "Light bulb" },
+      { name: "trash", title: "Trash" },
+      { name: "heart", title: "Heart" },
+      { name: "star", title: "Star" },
+      { name: "sun", title: "Sun" },
+    ],
+  },
+] as const;
+
 export const screens = [
   { name: "agent", title: "Coding agent", width: 1280, height: 800 },
   { name: "inbox", title: "Inbox", width: 1280, height: 800 },
