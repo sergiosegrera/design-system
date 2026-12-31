@@ -53,17 +53,17 @@ export default async function Page() {
     <div className="flex max-w-200 flex-col gap-8">
       <div className="flex flex-col gap-1">
         <h1 className="font-serif text-3xl leading-9">Icons</h1>
-        <p className="text-muted-foreground">Small drawings for content, at 32 to 64px. Buttons, menus and fields use Lucide at 16px. Click an icon to download its SVG.</p>
+        <p className="text-muted-foreground">Small drawings for 24 to 64px. Buttons, menus and fields use Lucide at 16px. Click an icon to download its SVG.</p>
       </div>
 
       {icons.map(({ group, items }) => (
         <section key={group} className="flex flex-col gap-3">
           <h2 className="font-serif text-2xl leading-8">{group}</h2>
-          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <ul className="grid grid-cols-4 gap-2 md:grid-cols-8">
             {items.map(({ name, title }) => (
               <li key={name}>
-                <a href={`/icons/${name}.svg`} download aria-label={`Download ${title}`} className="flex flex-col items-center gap-3 rounded-xl bg-muted px-2 pt-6 pb-3 hover:bg-border">
-                  <InkIcon src={`/icons/${name}.svg`} size="lg" />
+                <a href={`/icons/${name}.svg`} download aria-label={`Download ${title}`} className="flex h-full flex-col items-center gap-2 rounded-xl bg-muted px-1 pt-4 pb-2 text-center hover:bg-border">
+                  <InkIcon src={`/icons/${name}.svg`} />
                   <span className="text-xs">{title}</span>
                 </a>
               </li>
@@ -110,7 +110,7 @@ export default async function Page() {
 
       <section className="flex flex-col gap-3">
         <h2 className="font-serif text-2xl leading-8">Use an icon</h2>
-        <p className="text-xs leading-5 text-muted-foreground">The icon takes the color of the text around it. Sizes are sm, md and lg, for 32, 48 and 64px.</p>
+        <p className="text-xs leading-5 text-muted-foreground">The icon takes the color of the text around it. Sizes are xs, sm, md and lg, for 24, 32, 48 and 64px.</p>
         <CodeBlock fill file="Terminal" code="bunx --bun shadcn@latest add @a5o/icons" />
         <CodeBlock fill file="tsx" code={code("Putting it on a page", "tsx")} />
       </section>

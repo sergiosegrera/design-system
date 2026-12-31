@@ -650,7 +650,7 @@
       "name": "ink-icon",
       "type": "registry:ui",
       "title": "Ink Icon",
-      "description": "A hand-drawn icon in the text color, in three sizes.",
+      "description": "A hand-drawn icon in the text color, in four sizes.",
       "dependencies": [],
       "registryDependencies": [
         "sergiosegrera/design-system/theme"
@@ -936,6 +936,406 @@
       ],
       "files": [
         {
+          "path": "public/icons/arrow-left.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/arrow-left.svg"
+        },
+        {
+          "path": "public/icons/arrow-right.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/arrow-right.svg"
+        },
+        {
+          "path": "public/icons/arrow-up.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/arrow-up.svg"
+        },
+        {
+          "path": "public/icons/arrow-down.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/arrow-down.svg"
+        },
+        {
+          "path": "public/icons/chevron-left.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/chevron-left.svg"
+        },
+        {
+          "path": "public/icons/chevron-right.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/chevron-right.svg"
+        },
+        {
+          "path": "public/icons/chevron-up.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/chevron-up.svg"
+        },
+        {
+          "path": "public/icons/chevron-down.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/chevron-down.svg"
+        },
+        {
+          "path": "public/icons/plus.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/plus.svg"
+        },
+        {
+          "path": "public/icons/minus.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/minus.svg"
+        },
+        {
+          "path": "public/icons/check.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/check.svg"
+        },
+        {
+          "path": "public/icons/close.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/close.svg"
+        },
+        {
+          "path": "public/icons/undo.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/undo.svg"
+        },
+        {
+          "path": "public/icons/redo.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/redo.svg"
+        },
+        {
+          "path": "public/icons/refresh.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/refresh.svg"
+        },
+        {
+          "path": "public/icons/more.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/more.svg"
+        },
+        {
+          "path": "public/icons/copy.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/copy.svg"
+        },
+        {
+          "path": "public/icons/link.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/link.svg"
+        },
+        {
+          "path": "public/icons/external-link.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/external-link.svg"
+        },
+        {
+          "path": "public/icons/share.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/share.svg"
+        },
+        {
+          "path": "public/icons/download.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/download.svg"
+        },
+        {
+          "path": "public/icons/upload.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/upload.svg"
+        },
+        {
+          "path": "public/icons/send.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/send.svg"
+        },
+        {
+          "path": "public/icons/save.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/save.svg"
+        },
+        {
+          "path": "public/icons/menu.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/menu.svg"
+        },
+        {
+          "path": "public/icons/sidebar.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/sidebar.svg"
+        },
+        {
+          "path": "public/icons/window.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/window.svg"
+        },
+        {
+          "path": "public/icons/grid.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/grid.svg"
+        },
+        {
+          "path": "public/icons/list.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/list.svg"
+        },
+        {
+          "path": "public/icons/layers.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/layers.svg"
+        },
+        {
+          "path": "public/icons/expand.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/expand.svg"
+        },
+        {
+          "path": "public/icons/collapse.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/collapse.svg"
+        },
+        {
+          "path": "public/icons/settings.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/settings.svg"
+        },
+        {
+          "path": "public/icons/sliders.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/sliders.svg"
+        },
+        {
+          "path": "public/icons/filter.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/filter.svg"
+        },
+        {
+          "path": "public/icons/sort.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/sort.svg"
+        },
+        {
+          "path": "public/icons/eye.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/eye.svg"
+        },
+        {
+          "path": "public/icons/eye-closed.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/eye-closed.svg"
+        },
+        {
+          "path": "public/icons/pin.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/pin.svg"
+        },
+        {
+          "path": "public/icons/bookmark.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/bookmark.svg"
+        },
+        {
+          "path": "public/icons/info.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/info.svg"
+        },
+        {
+          "path": "public/icons/help.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/help.svg"
+        },
+        {
+          "path": "public/icons/warning.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/warning.svg"
+        },
+        {
+          "path": "public/icons/success.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/success.svg"
+        },
+        {
+          "path": "public/icons/error.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/error.svg"
+        },
+        {
+          "path": "public/icons/blocked.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/blocked.svg"
+        },
+        {
+          "path": "public/icons/shield.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/shield.svg"
+        },
+        {
+          "path": "public/icons/hourglass.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/hourglass.svg"
+        },
+        {
+          "path": "public/icons/person.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/person.svg"
+        },
+        {
+          "path": "public/icons/people.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/people.svg"
+        },
+        {
+          "path": "public/icons/add-person.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/add-person.svg"
+        },
+        {
+          "path": "public/icons/inbox.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/inbox.svg"
+        },
+        {
+          "path": "public/icons/log-in.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/log-in.svg"
+        },
+        {
+          "path": "public/icons/log-out.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/log-out.svg"
+        },
+        {
+          "path": "public/icons/thumbs-up.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/thumbs-up.svg"
+        },
+        {
+          "path": "public/icons/thumbs-down.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/thumbs-down.svg"
+        },
+        {
+          "path": "public/icons/play.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/play.svg"
+        },
+        {
+          "path": "public/icons/pause.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/pause.svg"
+        },
+        {
+          "path": "public/icons/stop.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/stop.svg"
+        },
+        {
+          "path": "public/icons/volume.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/volume.svg"
+        },
+        {
+          "path": "public/icons/mute.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/mute.svg"
+        },
+        {
+          "path": "public/icons/image.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/image.svg"
+        },
+        {
+          "path": "public/icons/video.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/video.svg"
+        },
+        {
+          "path": "public/icons/music.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/music.svg"
+        },
+        {
+          "path": "public/icons/globe.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/globe.svg"
+        },
+        {
+          "path": "public/icons/cloud.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/cloud.svg"
+        },
+        {
+          "path": "public/icons/wifi.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/wifi.svg"
+        },
+        {
+          "path": "public/icons/server.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/server.svg"
+        },
+        {
+          "path": "public/icons/terminal.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/terminal.svg"
+        },
+        {
+          "path": "public/icons/code.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/code.svg"
+        },
+        {
+          "path": "public/icons/branch.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/branch.svg"
+        },
+        {
+          "path": "public/icons/cursor.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/cursor.svg"
+        },
+        {
+          "path": "public/icons/bar-chart.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/bar-chart.svg"
+        },
+        {
+          "path": "public/icons/line-chart.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/line-chart.svg"
+        },
+        {
+          "path": "public/icons/pie-chart.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/pie-chart.svg"
+        },
+        {
+          "path": "public/icons/database.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/database.svg"
+        },
+        {
+          "path": "public/icons/package.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/package.svg"
+        },
+        {
+          "path": "public/icons/map-pin.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/map-pin.svg"
+        },
+        {
+          "path": "public/icons/flag.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/flag.svg"
+        },
+        {
+          "path": "public/icons/history.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/history.svg"
+        },
+        {
           "path": "public/icons/file.svg",
           "type": "registry:file",
           "target": "~/public/icons/file.svg"
@@ -1176,6 +1576,46 @@
           "target": "~/public/icons/beanie.svg"
         },
         {
+          "path": "public/icons/basket.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/basket.svg"
+        },
+        {
+          "path": "public/icons/utensils.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/utensils.svg"
+        },
+        {
+          "path": "public/icons/bus.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/bus.svg"
+        },
+        {
+          "path": "public/icons/car.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/car.svg"
+        },
+        {
+          "path": "public/icons/bicycle.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/bicycle.svg"
+        },
+        {
+          "path": "public/icons/plane.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/plane.svg"
+        },
+        {
+          "path": "public/icons/first-aid.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/first-aid.svg"
+        },
+        {
+          "path": "public/icons/store.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/store.svg"
+        },
+        {
           "path": "public/icons/search.svg",
           "type": "registry:file",
           "target": "~/public/icons/search.svg"
@@ -1214,6 +1654,26 @@
           "path": "public/icons/sun.svg",
           "type": "registry:file",
           "target": "~/public/icons/sun.svg"
+        },
+        {
+          "path": "public/icons/moon.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/moon.svg"
+        },
+        {
+          "path": "public/icons/sparkles.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/sparkles.svg"
+        },
+        {
+          "path": "public/icons/lightning.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/lightning.svg"
+        },
+        {
+          "path": "public/icons/flame.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/flame.svg"
         }
       ]
     },

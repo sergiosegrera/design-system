@@ -1,5 +1,5 @@
-// The only three sizes. Lucide has the 16px icons for buttons, menus and fields.
-const sizes = { sm: "size-8", md: "size-12", lg: "size-16" };
+// The only four sizes. Lucide has the smaller icons for buttons, menus and fields.
+const sizes = { xs: "size-6", sm: "size-8", md: "size-12", lg: "size-16" };
 
 /** A hand-drawn icon in the text color. It is hidden from screen readers, so put its name in text beside it. */
 export function InkIcon({ src, size = "md" }: { src: string; size?: keyof typeof sizes }) {

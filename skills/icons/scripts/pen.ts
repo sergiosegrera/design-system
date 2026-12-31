@@ -16,8 +16,8 @@ export const round = (x: number, y: number, rx: number, ry = rx) => {
   return `M${x} ${y - ry}C${x + a} ${y - ry} ${x + rx} ${y - b} ${x + rx} ${y}C${x + rx} ${y + b} ${x + a} ${y + ry} ${x} ${y + ry}C${x - a} ${y + ry} ${x - rx} ${y + b} ${x - rx} ${y}C${x - rx} ${y - b} ${x - a} ${y - ry} ${x} ${y - ry}Z`;
 };
 
-/** A solid dot, the size of an eye or a keyhole. */
-export const dot = (x: number, y: number) => round(x, y, 1.1);
+/** A solid dot. With a radius over 1.5 the pen leaves a hole in it. */
+export const dot = (x: number, y: number, r = 1.1) => round(x, y, r);
 
 /** A closed shape in front of the strokes before it. */
 export const over = (path: string): Stroke => ({ over: path });

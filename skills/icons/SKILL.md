@@ -1,17 +1,18 @@
 ---
 name: icons
-description: Sergio's hand-drawn monochrome SVG icons, and how to draw more with the same shaky ink line. Use when an interface needs an icon at 32px or larger, such as for a list item, card, category or checklist, or when drawing new icons in this style.
+description: Sergio's hand-drawn monochrome SVG icons, and how to draw more with the same shaky ink line. Use when an interface needs an icon at 24px or larger, such as for navigation, a setting, a list item, card or category, or when drawing new icons in this style.
 ---
 
 # Icons
 
-Small drawings of everyday things, with the same line as the illustrations. Each one is an SVG made from a few pen strokes. A script inks the strokes, so every icon gets the same shaky line.
+Small drawings of interface symbols and everyday things, with the same line as the illustrations. Each one is an SVG made from a few pen strokes. A script inks the strokes, so every icon gets the same shaky line.
 
 ## When to use them
 
 | Size | Use | For |
 | --- | --- | --- |
-| 16px | [Lucide](https://lucide.dev) | buttons, menus, fields |
+| 12 to 16px | [Lucide](https://lucide.dev) | buttons, menus, fields |
+| 24px | these icons | navigation, toolbars and settings with room for them |
 | 32 to 64px | these icons | list items, cards, categories, checklists |
 | 96px and up | the `illustrations` skill | empty states, error pages, page openers |
 
@@ -21,13 +22,24 @@ Use one of these before drawing a new one. Each is at `https://design.a5o.dev/ic
 
 | Group | Names |
 | --- | --- |
+| Arrows | `arrow-left`, `arrow-right`, `arrow-up`, `arrow-down`, `chevron-left`, `chevron-right`, `chevron-up`, `chevron-down` |
+| Actions | `plus`, `minus`, `check`, `close`, `undo`, `redo`, `refresh`, `more` |
+| Sharing | `copy`, `link`, `external-link`, `share`, `download`, `upload`, `send`, `save` |
+| Views | `menu`, `sidebar`, `window`, `grid`, `list`, `layers`, `expand`, `collapse` |
+| Controls | `settings`, `sliders`, `filter`, `sort`, `eye`, `eye-closed`, `pin`, `bookmark` |
+| Status | `info`, `help`, `warning`, `success`, `error`, `blocked`, `shield`, `hourglass` |
+| People | `person`, `people`, `add-person`, `inbox`, `log-in`, `log-out`, `thumbs-up`, `thumbs-down` |
+| Media | `play`, `pause`, `stop`, `volume`, `mute`, `image`, `video`, `music` |
+| Web | `globe`, `cloud`, `wifi`, `server`, `terminal`, `code`, `branch`, `cursor` |
+| Data | `bar-chart`, `line-chart`, `pie-chart`, `database`, `package`, `map-pin`, `flag`, `history` |
 | Work | `file`, `folder`, `envelope`, `calendar`, `clipboard`, `notebook`, `pencil`, `paperclip` |
 | Devices | `laptop`, `phone`, `headphones`, `camera`, `microphone`, `mouse`, `battery`, `plug` |
 | Money | `card`, `banknote`, `coins`, `wallet`, `receipt`, `shopping-bag`, `gift`, `tag` |
 | Home | `house`, `key`, `lock`, `lamp`, `mug`, `plant`, `clock`, `umbrella` |
 | Travel | `backpack`, `suitcase`, `passport`, `ticket`, `map`, `compass`, `sunglasses`, `tent` |
 | Clothes | `t-shirt`, `sweater`, `jacket`, `pants`, `socks`, `sneaker`, `cap`, `beanie` |
-| Everyday | `search`, `bell`, `speech-bubble`, `light-bulb`, `trash`, `heart`, `star`, `sun` |
+| Town | `basket`, `utensils`, `bus`, `car`, `bicycle`, `plane`, `first-aid`, `store` |
+| Everyday | `search`, `bell`, `speech-bubble`, `light-bulb`, `trash`, `heart`, `star`, `sun`, `moon`, `sparkles`, `lightning`, `flame` |
 
 ## Drawing rules
 
@@ -36,6 +48,7 @@ Use one of these before drawing a new one. Each is at `https://design.a5o.dev/ic
 - **Use lines only.** No fills, shading or background. A dot is the only solid shape.
 - **Use one pen.** The line is 3 units wide on every icon. Never scale a drawing to make it fit, because that changes the line.
 - **Keep the outline and one or two details.** Most icons take two to six strokes. A sneaker is an outline, a sole and two laces.
+- **Keep the symbols people know.** A gear, a funnel and three lines already mean settings, filter and menu. [Lucide](https://lucide.dev/icons) is a good place to see which symbol goes with what. Take the idea and draw your own strokes.
 - **Leave room between lines.** Keep them about 6 units apart, or they run together at 32px.
 - **Leave out faces, words and logos.** Dot eyes belong to the characters in the illustrations.
 - **Use one color.** The strokes are `currentColor`, so the icon follows the text in light and dark.
@@ -64,7 +77,7 @@ Paths use capital `M L H V Q T C Z`, with one line per stroke. A path that ends 
 | --- | --- |
 | `box(x, y, width, height, corner)` | a rounded rectangle. Corners of 3 to 6 suit most things |
 | `round(x, y, radius)` | a circle, or an ellipse with a fourth value |
-| `dot(x, y)` | a solid dot |
+| `dot(x, y, radius)` | a solid dot. The radius is 1.1 unless you say, and at most 1.5 |
 | `over(path)` | a closed shape in front. It hides the earlier strokes behind it, so nothing needs a fill |
 
 [scripts/drawings.ts](scripts/drawings.ts) has the strokes of every icon. Start from the one closest to yours.
@@ -115,6 +128,6 @@ The design system's `InkIcon` draws the SVG as a mask over the text color. Never
 <InkIcon src="/icons/mug.svg" />
 ```
 
-There are three sizes, set by `size`: `sm` is 32px, `md` is 48px and `lg` is 64px. Don't size icons with classes. An icon is hidden from screen readers, so keep its name in text beside it.
+There are four sizes, set by `size`: `xs` is 24px, `sm` is 32px, `md` is 48px and `lg` is 64px. Don't size icons with classes. An icon is hidden from screen readers, so keep its name in text beside it.
 
 In a shadcn project, `bunx --bun shadcn@latest add @a5o/icons` adds the component and every SVG.

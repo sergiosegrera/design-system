@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button, buttonClass } from "@/components/ui/button";
 import { CodeInput, Field, Input } from "@/components/ui/form";
+import { InkIcon } from "@/components/ui/ink-icon";
 
 export function SignInScreen() {
   const [email, setEmail] = useState<string>();
@@ -25,6 +26,7 @@ export function SignInScreen() {
             if (typed) setEmail(String(typed));
           }}
         >
+          {email && <InkIcon src="/icons/envelope.svg" size="lg" />}
           <div>
             <h1 className="font-serif text-3xl leading-9">{email ? "Check your email" : "Welcome to a5o"}</h1>
             <p className="text-xs text-muted-foreground">{email ? `Enter the code we sent to ${email}` : "Sign in or create an account"}</p>

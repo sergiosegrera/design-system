@@ -43,7 +43,7 @@ const descriptions: Record<string, string> = {
   nav: "Tabs, pagination, breadcrumbs, navigation menu, file tree, sidebar and bottom navigation.",
   overlay: "Tooltip, menu, dialog, side drawer, bottom sheet, command palette, color picker.",
   "link-arrow": "A link whose arrow slides in on hover.",
-  "ink-icon": "A hand-drawn icon in the text color, in three sizes.",
+  "ink-icon": "A hand-drawn icon in the text color, in four sizes.",
   footer: "Columns of links for the end of a page.",
   "side-panel": "A panel over the right of the page, sized by dragging its handle and closed by clicking it.",
   "sidebar-layout": "A sidebar beside the page that opens and closes, and can move into a drawer on phones.",
