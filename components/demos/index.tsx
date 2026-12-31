@@ -36,6 +36,7 @@ import { rules } from "@/lib/rules";
 import type { Slug } from "@/lib/catalog";
 import { onboarding } from "@/lib/prompt";
 import { CopyPrompt } from "./copy-prompt";
+import { PictureExamples } from "./pictures";
 import { SoundDemo } from "./sound";
 import { site } from "@/lib/sections";
 
@@ -118,6 +119,7 @@ export function Foundations() {
       </Demo>
       {Object.entries(rules).map(([group, items]) => (
         <Demo key={group} name={`${group} rules`}>
+          {group === "Icon and illustration" && <PictureExamples />}
           <dl className="flex max-w-140 flex-col gap-3">
             {items.map(([title, detail]) => (
               <div key={title}>

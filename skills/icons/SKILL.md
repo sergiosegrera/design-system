@@ -7,15 +7,14 @@ description: Sergio's hand-drawn monochrome SVG icons, and how to draw more with
 
 Small drawings of interface symbols and everyday things, with the same line as the illustrations. Each one is an SVG made from a few pen strokes. A script inks the strokes, so every icon gets the same shaky line.
 
-## When to use them
+## Icon or illustration
 
-| Size | Use | For |
-| --- | --- | --- |
-| 12 to 16px | [Lucide](https://lucide.dev) | buttons, menus, fields |
-| 24px | these icons | navigation, toolbars and settings with room for them |
-| 32 to 64px | these icons | list items, cards, categories, checklists |
-| 96px | these icons | one icon on its own, such as a confirmation or a short empty state |
-| 160px and up | the `illustrations` skill | empty states, error pages, page openers |
+- **Use an icon to name one thing.** A setting, list item, card or category, at 24 to 64px beside its name. Every item in a list can have one.
+- **Use a large icon for a short message.** A confirmation or a finished step, such as Email sent, at 64 or 96px above the text.
+- **Use an illustration where there is nothing else to look at.** Empty pages and panes, error pages and the top of a page. Show one per page or pane, never one per item.
+- **Use Lucide inside controls.** Buttons, menus and fields, at 16px.
+- **Do not put an icon and an illustration side by side.** One picture is enough for one message. Pick the one that fits the place.
+- **Leave both out when the words are enough.** Tables, forms and long text rarely need a picture.
 
 ## Icons you already have
 
@@ -131,6 +130,18 @@ The design system's `InkIcon` draws the SVG as a mask over the text color. Never
 <InkIcon src="/icons/mug.svg" />
 ```
 
-There are five sizes, set by `size`: `xs` is 24px, `sm` is 32px, `md` is 48px, `lg` is 64px and `xl` is 96px. Don't size icons with classes. An icon is hidden from screen readers, so keep its name in text beside it.
+An icon is hidden from screen readers, so keep its name in text beside it.
 
 In a shadcn project, `bunx --bun shadcn@latest add @a5o/icons` adds the component and every SVG.
+
+## Sizes
+
+There are five, set by `size` on `InkIcon`. Don't size icons with classes.
+
+| Size | Box | For |
+| --- | --- | --- |
+| `xs` | 24px | settings, navigation and toolbars |
+| `sm` | 32px | list items |
+| `md` (default) | 48px | cards and categories |
+| `lg` | 64px | a short message in a card, dialog or form |
+| `xl` | 96px | a short message on a page of its own |

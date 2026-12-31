@@ -12,6 +12,14 @@ export const rules = {
     ["Do not use 10px for anything people need to read", "Keep 10 (text-xxs) for tiny decorative text."],
     ["Use tabular figures for numbers", "Money, counts, dates and times use tabular figures with a little extra letter spacing."],
   ],
+  "Icon and illustration": [
+    ["Use an icon to name one thing", "A setting, list item, card or category, at 24 to 64px beside its name. Every item in a list can have one."],
+    ["Use a large icon for a short message", "A confirmation or a finished step, such as Email sent, at 64 or 96px above the text."],
+    ["Use an illustration where there is nothing else to look at", "Empty pages and panes, error pages and the top of a page. Show one per page or pane, never one per item."],
+    ["Use Lucide inside controls", "Buttons, menus and fields, at 16px."],
+    ["Do not put an icon and an illustration side by side", "One picture is enough for one message. Pick the one that fits the place."],
+    ["Leave both out when the words are enough", "Tables, forms and long text rarely need a picture."],
+  ],
   Spacing: [
     ["Use a 4px grid", "Every gap and padding is 2, 4, 8, 12, 16, 24 or 32. 2 is only for stacked list rows."],
     ["Put less space inside a group than around it", "This shows which things belong together."],

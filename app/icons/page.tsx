@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import type { Metadata } from "next";
+import { PictureRules } from "@/components/demos/pictures";
 import { CodeBlock } from "@/components/ui/code-block";
 import { InkIcon } from "@/components/ui/ink-icon";
 import { icons } from "@/lib/sections";
@@ -71,6 +72,8 @@ export default async function Page() {
           </ul>
         </section>
       ))}
+
+      <PictureRules />
 
       <section className="flex flex-col gap-3">
         <h2 className="font-serif text-2xl leading-8">Drawing rules</h2>
