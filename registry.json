@@ -1191,9 +1191,19 @@
           "target": "~/public/icons/add-person.svg"
         },
         {
-          "path": "public/icons/inbox.svg",
+          "path": "public/icons/man.svg",
           "type": "registry:file",
-          "target": "~/public/icons/inbox.svg"
+          "target": "~/public/icons/man.svg"
+        },
+        {
+          "path": "public/icons/woman.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/woman.svg"
+        },
+        {
+          "path": "public/icons/androgynous.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/androgynous.svg"
         },
         {
           "path": "public/icons/log-in.svg",
@@ -1204,6 +1214,36 @@
           "path": "public/icons/log-out.svg",
           "type": "registry:file",
           "target": "~/public/icons/log-out.svg"
+        },
+        {
+          "path": "public/icons/message-bubble.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/message-bubble.svg"
+        },
+        {
+          "path": "public/icons/message-bubbles.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/message-bubbles.svg"
+        },
+        {
+          "path": "public/icons/speech-bubble.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/speech-bubble.svg"
+        },
+        {
+          "path": "public/icons/inbox.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/inbox.svg"
+        },
+        {
+          "path": "public/icons/envelope.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/envelope.svg"
+        },
+        {
+          "path": "public/icons/bell.svg",
+          "type": "registry:file",
+          "target": "~/public/icons/bell.svg"
         },
         {
           "path": "public/icons/thumbs-up.svg",
@@ -1346,9 +1386,9 @@
           "target": "~/public/icons/folder.svg"
         },
         {
-          "path": "public/icons/envelope.svg",
+          "path": "public/icons/trash.svg",
           "type": "registry:file",
-          "target": "~/public/icons/envelope.svg"
+          "target": "~/public/icons/trash.svg"
         },
         {
           "path": "public/icons/calendar.svg",
@@ -1621,24 +1661,9 @@
           "target": "~/public/icons/search.svg"
         },
         {
-          "path": "public/icons/bell.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/bell.svg"
-        },
-        {
-          "path": "public/icons/speech-bubble.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/speech-bubble.svg"
-        },
-        {
           "path": "public/icons/light-bulb.svg",
           "type": "registry:file",
           "target": "~/public/icons/light-bulb.svg"
-        },
-        {
-          "path": "public/icons/trash.svg",
-          "type": "registry:file",
-          "target": "~/public/icons/trash.svg"
         },
         {
           "path": "public/icons/heart.svg",

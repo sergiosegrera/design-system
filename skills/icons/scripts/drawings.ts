@@ -1,6 +1,9 @@
 // The icons, as pen strokes on a 64 by 64 sheet. ink.ts turns them into the SVGs.
 import { box, dot, over, round, type Stroke } from "./pen";
 
+// The face, throat and eye that the three profiles share. The hair tells them apart.
+const profile = ["M43 14Q46 19 46 23Q47 25 51 28Q52 31.5 47 31.5V37Q47 42 41 42H35L34 50Q38 53 39 59", dot(40.5, 24.5, 1.4)];
+
 export const drawings: Record<string, Stroke[]> = {
   // Arrows
   "arrow-left": ["M55 32H10", "M27 15L10 32L27 49"],
@@ -66,9 +69,19 @@ export const drawings: Record<string, Stroke[]> = {
   person: [round(32, 19, 12), "M9 57Q9 38 32 38T55 57"],
   people: [round(24, 20, 11), "M5 56Q5 38 24 38T43 56", "M42 10Q51 12 51 20T42 30", "M48 39Q59 42 59 56"],
   "add-person": [round(25, 20, 11), "M5 56Q5 38 25 38T45 56", "M51 18V34", "M43 26H59"],
-  inbox: ["M14 10H50L58 36V50Q58 55 53 55H11Q6 55 6 50V36Z", "M6 36H21L26 44H38L43 36H58"],
+  man: [...profile, "M43 14Q45 9 41 8Q38 5 34 8Q31 4 26 8Q21 7 19 13Q13 19 15 27Q17 32 22 36", "M22 36Q23 46 19 50L12 58", "M28 25Q22 24 22 30Q23 34 27 35"],
+  woman: [...profile, "M43 14Q37 5 28 5Q14 7 14 24Q15 42 8 56", "M41 12Q35 20 28 23Q23 27 25 38Q26 46 21 50L15 58"],
+  androgynous: [...profile, "M43 14Q49 10 43 7Q40 2 34 6Q27 2 23 8Q15 8 16 15Q9 18 13 24Q8 29 14 32Q13 38 20 38Q24 39 23 33", "M43 14Q35 11 34 17Q28 17 28 22Q20 22 23 33", "M22 39Q22 47 18 51L12 58"],
   "log-in": ["M37 8H50Q56 8 56 14V50Q56 56 50 56H37", "M7 32H40", "M26 18L40 32L26 46"],
   "log-out": ["M27 8H14Q8 8 8 14V50Q8 56 14 56H27", "M24 32H57", "M43 18L57 32L43 46"],
+
+  // Messages
+  "message-bubble": ["M32 9Q59 9 59 29T32 49Q28 49 24 48L11 56L14 43Q5 38 5 29Q5 9 32 9Z"],
+  "message-bubbles": ["M24 7Q43 7 43 21T24 35Q20 35 17 34L8 40L10 31Q5 27 5 21Q5 7 24 7Z", "M49 25Q59 29 59 39Q59 45 54 49L56 57L47 53Q44 54 41 54Q29 54 24 46"],
+  "speech-bubble": ["M12 8H52Q59 8 59 15V38Q59 45 52 45H31L18 57V45H12Q5 45 5 38V15Q5 8 12 8Z", "M18 21H46", "M18 32H36"],
+  inbox: ["M14 10H50L58 36V50Q58 55 53 55H11Q6 55 6 50V36Z", "M6 36H21L26 44H38L43 36H58"],
+  envelope: [box(5, 14, 54, 38, 5), "M7 18L28 35Q32 38 36 35L57 18"],
+  bell: ["M8 48Q15 41 15 28Q15 10 32 10T49 28Q49 41 56 48Z", "M32 10V5", "M25 48Q25 58 32 58T39 48"],
   "thumbs-up": [box(6, 28, 14, 29, 3), "M20 29L31 7Q40 7 40 16V25H51Q58 25 57 32L53 51Q52 57 46 57H20"],
   "thumbs-down": [box(6, 7, 14, 29, 3), "M20 35L31 57Q40 57 40 48V39H51Q58 39 57 32L53 13Q52 7 46 7H20"],
 
@@ -105,7 +118,7 @@ export const drawings: Record<string, Stroke[]> = {
   // Work
   file: ["M17 5H37L51 19V54Q51 59 46 59H17Q12 59 12 54V10Q12 5 17 5Z", "M37 5V15Q37 19 41 19H51", "M21 33H42", "M21 44H36"],
   folder: ["M10 12H24Q27 12 28 15L30 20H54Q59 20 59 25V48Q59 53 54 53H10Q5 53 5 48V17Q5 12 10 12Z", "M5 29H59"],
-  envelope: [box(5, 14, 54, 38, 5), "M7 18L28 35Q32 38 36 35L57 18"],
+  trash: ["M8 15H56", "M24 15V10Q24 6 28 6H36Q40 6 40 10V15", "M13 15L17 55Q17 59 21 59H43Q47 59 47 55L51 15", "M26 26L27 47", "M38 26L37 47"],
   calendar: [box(7, 11, 50, 47, 6), "M7 25H57", "M21 5V16", "M43 5V16", dot(21, 36), dot(32, 36), dot(43, 36), dot(21, 47), dot(32, 47)],
   clipboard: [box(11, 10, 42, 49, 5), over(box(22, 5, 20, 11, 3)), "M21 29L25 33L31 25", "M37 30H44", "M21 45L25 49L31 41", "M37 46H44"],
   notebook: [box(14, 5, 41, 54, 5), "M25 5V59", "M8 17H18", "M8 32H18", "M8 47H18", "M34 19H46"],
@@ -174,10 +187,7 @@ export const drawings: Record<string, Stroke[]> = {
 
   // Everyday
   search: [round(26, 26, 19), "M40 40L57 57"],
-  bell: ["M8 48Q15 41 15 28Q15 10 32 10T49 28Q49 41 56 48Z", "M32 10V5", "M25 48Q25 58 32 58T39 48"],
-  "speech-bubble": ["M12 8H52Q59 8 59 15V38Q59 45 52 45H31L18 57V45H12Q5 45 5 38V15Q5 8 12 8Z", "M18 21H46", "M18 32H36"],
   "light-bulb": ["M24 45Q24 39 19 34Q13 28 13 21Q13 5 32 5T51 21Q51 28 45 34Q40 39 40 45Z", "M25 52H39", "M29 59H35", "M26 25L32 31L38 25", "M32 31V45"],
-  trash: ["M8 15H56", "M24 15V10Q24 6 28 6H36Q40 6 40 10V15", "M13 15L17 55Q17 59 21 59H43Q47 59 47 55L51 15", "M26 26L27 47", "M38 26L37 47"],
   heart: ["M32 56Q6 38 6 22Q6 9 18 9Q28 9 32 20Q36 9 46 9Q58 9 58 22Q58 38 32 56Z"],
   star: ["M32 6L40 24L59 26L45 39L49 58L32 48L15 58L19 39L5 26L24 24Z"],
   sun: [round(32, 32, 12), "M32 5V11", "M32 53V59", "M5 32H11", "M53 32H59", "M13 13L17 17", "M47 47L51 51", "M51 13L47 17", "M17 47L13 51"],
