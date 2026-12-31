@@ -7,6 +7,15 @@ description: Sergio's hand-drawn monochrome line illustrations and mascots, and 
 
 Monochrome hand-drawn line art with no background, made with GPT Image 2.6 Flare (`gpt-image-2.6-flare`).
 
+## Icon or illustration
+
+- **Use an icon to name one thing.** A setting, list item, card or category, at 24 to 64px beside its name. Every item in a list can have one.
+- **Use a large icon for a short message.** A confirmation or a finished step, such as Email sent, at 64 or 96px above the text.
+- **Use an illustration where there is nothing else to look at.** Empty pages and panes, error pages and the top of a page. Show one per page or pane, never one per item.
+- **Use Lucide inside controls.** Buttons, menus and fields, at 16px.
+- **Do not put an icon and an illustration side by side.** One picture is enough for one message. Pick the one that fits the place.
+- **Leave both out when the words are enough.** Tables, forms and long text rarely need a picture.
+
 ## Drawing rules
 
 - **Draw one subject.** You should understand it in a second. Draw it flat, seen from the front.

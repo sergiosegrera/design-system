@@ -2,7 +2,8 @@ import { describe, expect, mock, test } from "bun:test";
 import { renderToString } from "react-dom/server";
 import { ComponentDemo, Foundations } from "../components/demos";
 import { Overview } from "../components/demos/overview";
-import { copies } from "../scripts/sync-skill";
+import { rules } from "../lib/rules";
+import { copies, guides, withPictureRules } from "../scripts/sync-skill";
 import { catalog, groups } from "../lib/catalog";
 import { icons } from "../lib/sections";
 import { registry, serialize } from "../scripts/registry";
@@ -59,5 +60,13 @@ describe("house rules", () => {
 
   test("the skill's copies are current", async () => {
     for (const [from, to] of copies) expect(await Bun.file(to).text(), `run bun run skill: ${to}`).toBe(await Bun.file(from).text());
+  });
+
+  test("both picture guides have the current icon and illustration rules", async () => {
+    for (const guide of guides) {
+      const text = await Bun.file(guide).text();
+      expect(text, guide).toContain(rules["Icon and illustration"][0][0]);
+      expect(text, `run bun run skill: ${guide}`).toBe(withPictureRules(text));
+    }
   });
 });
