@@ -48,6 +48,14 @@ describe("icons", () => {
     for (const [name, strokes] of Object.entries(drawings)) expect(await Bun.file(`components/icons/${name}.tsx`).text(), `run bun run icons: ${name}`).toBe(component(name, ink(name, strokes)));
     expect(await Bun.file("components/icons/index.ts").text(), "run bun run icons").toBe(index(Object.keys(drawings)));
   });
+  test("the guide gives the line the component uses at 24 and 32px", async () => {
+    const guide = await Bun.file("skills/icons/SKILL.md").text();
+    for (const [size, px] of [["xs", 24], ["sm", 32]] as const) {
+      const line = renderToString(<inkIcons.InkBell size={size} />).match(/stroke-\[([\d.]+)\]/)![1];
+      expect(guide).toContain(`| \`${size}\` | ${px}px | \`${line}\` |`);
+      expect(guide).toContain(`.icon-${px} path { stroke-width: ${line}; }`);
+    }
+  });
   test("an icon installed by shadcn, which drops the top comment, still counts as one", () => {
     expect(isIcon("arrow-left", component("arrow-left", ink("arrow-left", drawings["arrow-left"]!)).replace(/^.*\n/, ""))).toBe(true);
   });
