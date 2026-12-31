@@ -650,7 +650,7 @@
       "name": "ink-icon",
       "type": "registry:ui",
       "title": "Ink Icon",
-      "description": "A hand-drawn icon in the text color, in four sizes.",
+      "description": "A hand-drawn icon in the text color, in five sizes.",
       "dependencies": [],
       "registryDependencies": [
         "sergiosegrera/design-system/theme"

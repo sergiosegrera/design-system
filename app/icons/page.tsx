@@ -35,9 +35,9 @@ const pictures = [
     </div>
   </div>,
   <div key="look" className="flex flex-col items-center gap-4">
-    {(["sm", "lg"] as const).map((size) => (
+    {(["xs", "xl"] as const).map((size) => (
       <div key={size} className="flex gap-4">
-        {["lamp", "mug", "clock"].map((name) => <InkIcon key={name} src={`/icons/${name}.svg`} size={size} />)}
+        {["lamp", "mug"].map((name) => <InkIcon key={name} src={`/icons/${name}.svg`} size={size} />)}
       </div>
     ))}
   </div>,
@@ -53,7 +53,7 @@ export default async function Page() {
     <div className="flex max-w-200 flex-col gap-8">
       <div className="flex flex-col gap-1">
         <h1 className="font-serif text-3xl leading-9">Icons</h1>
-        <p className="text-muted-foreground">Small drawings for 24 to 64px. Buttons, menus and fields use Lucide at 16px. Click an icon to download its SVG.</p>
+        <p className="text-muted-foreground">Small drawings for 24 to 96px. Buttons, menus and fields use Lucide at 16px. Click an icon to download its SVG.</p>
       </div>
 
       {icons.map(({ group, items }) => (
@@ -110,7 +110,15 @@ export default async function Page() {
 
       <section className="flex flex-col gap-3">
         <h2 className="font-serif text-2xl leading-8">Use an icon</h2>
-        <p className="text-xs leading-5 text-muted-foreground">The icon takes the color of the text around it. Sizes are xs, sm, md and lg, for 24, 32, 48 and 64px.</p>
+        <p className="text-xs leading-5 text-muted-foreground">The icon takes the color of the text around it. There are five sizes, and no others.</p>
+        <ul className="flex flex-wrap items-end justify-around gap-2 rounded-xl bg-muted p-4">
+          {([["xs", 24], ["sm", 32], ["md", 48], ["lg", 64], ["xl", 96]] as const).map(([size, px]) => (
+            <li key={size} className="flex flex-col items-center gap-2 text-xs">
+              <InkIcon src="/icons/globe.svg" size={size} />
+              <span>{size}, {px}</span>
+            </li>
+          ))}
+        </ul>
         <CodeBlock fill file="Terminal" code="bunx --bun shadcn@latest add @a5o/icons" />
         <CodeBlock fill file="tsx" code={code("Putting it on a page", "tsx")} />
       </section>

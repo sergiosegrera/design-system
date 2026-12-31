@@ -14,7 +14,8 @@ Small drawings of interface symbols and everyday things, with the same line as t
 | 12 to 16px | [Lucide](https://lucide.dev) | buttons, menus, fields |
 | 24px | these icons | navigation, toolbars and settings with room for them |
 | 32 to 64px | these icons | list items, cards, categories, checklists |
-| 96px and up | the `illustrations` skill | empty states, error pages, page openers |
+| 96px | these icons | one icon on its own, such as a confirmation or a short empty state |
+| 160px and up | the `illustrations` skill | empty states, error pages, page openers |
 
 ## Icons you already have
 
@@ -43,13 +44,13 @@ Use one of these before drawing a new one. Each is at `https://design.a5o.dev/ic
 
 ## Drawing rules
 
-- **Draw one thing.** People should be able to name it at 32px, without a label.
+- **Draw one thing.** People should be able to name it at 24px, without a label.
 - **Draw it flat, from its best-known side.** A shirt lies flat, a shoe is seen from the side, a mug from the front. No perspective.
 - **Use lines only.** No fills, shading or background. A dot is the only solid shape.
 - **Use one pen.** The line is 3 units wide on every icon. Never scale a drawing to make it fit, because that changes the line.
 - **Keep the outline and one or two details.** Most icons take two to six strokes. A sneaker is an outline, a sole and two laces.
 - **Keep the symbols people know.** A gear, a funnel and three lines already mean settings, filter and menu. Lucide is a good place to see which symbol goes with what. Take the idea and draw your own strokes.
-- **Leave room between lines.** Keep them about 6 units apart, or they run together at 32px.
+- **Leave room between lines.** Keep them about 6 units apart, or they run together at 24px.
 - **Leave out faces, words and logos.** Dot eyes belong to the characters in the illustrations.
 - **Use one color.** The strokes are `currentColor`, so the icon follows the text in light and dark.
 
@@ -58,7 +59,7 @@ Use one of these before drawing a new one. Each is at `https://design.a5o.dev/ic
 1. **Set up the sheet.** It is 64 by 64 units. Keep the strokes between 5 and 59, and let the longest side fill that space.
 2. **Write the strokes.** Each one is an SVG path, in the order you would draw it by hand: the outline first, then the details. Use plain, straight shapes and let the script add the shake.
 3. **Ink it.** The script goes over every stroke twice, a little differently each time, so the line swells and pinches.
-4. **Look at it.** Render it at 32 and 64px, on white and on black, next to three icons from the set. Fix the strokes, never the SVG.
+4. **Look at it.** Render it at 24 and 96px, on white and on black, next to three icons from the set. Fix the strokes, never the SVG.
 
 A mug has a body, a handle and two lines of steam:
 
@@ -115,8 +116,8 @@ guide's script. Don't write or edit the inked SVG by hand, and don't trace
 another icon set.
 Draw one thing per icon, flat and from its best-known side, with lines only.
 Keep the outline and one or two details.
-Then render every icon at 32 and 64px, on white and on black, beside three
-icons from the set. Redraw any that you can't name at 32px or that look
+Then render every icon at 24 and 96px, on white and on black, beside three
+icons from the set. Redraw any that you can't name at 24px or that look
 heavier, lighter or busier than the others. Show me the final sheet.
 ```
 
@@ -128,6 +129,6 @@ The design system's `InkIcon` draws the SVG as a mask over the text color. Never
 <InkIcon src="/icons/mug.svg" />
 ```
 
-There are four sizes, set by `size`: `xs` is 24px, `sm` is 32px, `md` is 48px and `lg` is 64px. Don't size icons with classes. An icon is hidden from screen readers, so keep its name in text beside it.
+There are five sizes, set by `size`: `xs` is 24px, `sm` is 32px, `md` is 48px, `lg` is 64px and `xl` is 96px. Don't size icons with classes. An icon is hidden from screen readers, so keep its name in text beside it.
 
 In a shadcn project, `bunx --bun shadcn@latest add @a5o/icons` adds the component and every SVG.
