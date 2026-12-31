@@ -11,7 +11,7 @@ import { cn, popupMotion } from "@/lib/cn";
 import { screens } from "@/lib/sections";
 
 const groups = [
-  { label: "Docs", items: [{ href: "/", title: "Overview", about: "Components and screens in one page" }, { href: "/docs", title: "Foundations", about: "Color, type, spacing, rules, install, onboarding prompt" }, { href: "/illustrations", title: "Illustrations", about: "Hand-drawn illustrations and their prompt" }] },
+  { label: "Docs", items: [{ href: "/", title: "Overview", about: "Components and screens in one page" }, { href: "/docs", title: "Foundations", about: "Color, type, spacing, rules, install, onboarding prompt" }, { href: "/illustrations", title: "Illustrations", about: "Hand-drawn illustrations and their prompt" }, { href: "/icons", title: "Icons", about: "Hand-drawn SVG icons and how to draw more" }] },
   { label: "Components", items: catalog.map((item) => ({ href: `/components/${item.slug}`, title: item.title, about: item.about })) },
   { label: "Screens", items: screens.map((screen) => ({ href: `/screens/${screen.name}`, title: screen.title, about: "screen" })) },
 ];
@@ -35,7 +35,7 @@ export function SiteSearch() {
       <DialogTrigger
         shortcut="mod+k"
         aria-label="Search"
-        className="touch-target relative flex size-8 shrink-0 items-center justify-center gap-2 rounded-lg bg-muted text-muted-foreground sm:w-48 sm:justify-start sm:px-2 xl:w-64"
+        className="touch-target relative flex size-8 shrink-0 items-center justify-center gap-2 rounded-lg bg-muted text-muted-foreground sm:w-48 sm:justify-start sm:px-2 lg:w-40 xl:w-64"
       >
         <Search aria-hidden className="size-4" />
         <span className="hidden flex-1 text-left sm:block">Search...</span>

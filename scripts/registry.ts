@@ -1,5 +1,7 @@
 // Writes registry.json (GitHub installs) from the components. `--hosted <url>` writes a
 // copy whose dependencies point at a deployed site, for `shadcn build`.
+import { icons } from "../lib/sections";
+
 export const repo = "sergiosegrera/design-system";
 
 type Item = {
@@ -41,6 +43,7 @@ const descriptions: Record<string, string> = {
   nav: "Tabs, pagination, breadcrumbs, navigation menu, file tree, sidebar and bottom navigation.",
   overlay: "Tooltip, menu, dialog, side drawer, bottom sheet, command palette, color picker.",
   "link-arrow": "A link whose arrow slides in on hover.",
+  "ink-icon": "A hand-drawn icon in the text color, in five sizes.",
   footer: "Columns of links for the end of a page.",
   "side-panel": "A panel over the right of the page, sized by dragging its handle and closed by clicking it.",
   "sidebar-layout": "A sidebar beside the page that opens and closes, and can move into a drawer on phones.",
@@ -150,6 +153,14 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
   }
 
   items.push({
+    name: "icons",
+    type: "registry:item",
+    title: "Icons",
+    description: "The hand-drawn icons, as SVGs in public/icons.",
+    registryDependencies: [address("ink-icon")],
+    files: icons.flatMap((group) => group.items.map((item) => ({ path: `public/icons/${item.name}.svg`, type: "registry:file", target: `~/public/icons/${item.name}.svg` }))),
+  });
+  items.push({
     name: "lint",
     type: "registry:item",
     title: "Lint rules",
@@ -173,7 +184,7 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
     type: "registry:item",
     title: "Everything",
     description: "The theme and every component.",
-    registryDependencies: items.filter((item) => item.name !== "skill" && item.name !== "lint").map((item) => address(item.name)),
+    registryDependencies: items.filter((item) => !["icons", "skill", "lint"].includes(item.name)).map((item) => address(item.name)),
   });
 
   return { $schema: "https://ui.shadcn.com/schema/registry.json", name: "design-system", homepage: `https://github.com/${repo}`, items };

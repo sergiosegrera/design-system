@@ -4,7 +4,10 @@ import { ComponentDemo, Foundations } from "../components/demos";
 import { Overview } from "../components/demos/overview";
 import { copies } from "../scripts/sync-skill";
 import { catalog, groups } from "../lib/catalog";
+import { icons } from "../lib/sections";
 import { registry, serialize } from "../scripts/registry";
+import { drawings } from "../skills/icons/scripts/drawings";
+import { ink } from "../skills/icons/scripts/pen";
 
 mock.module("next/navigation", () => ({ usePathname: () => "/" }));
 
@@ -27,6 +30,16 @@ describe("every page renders on the server", () => {
 
 test("every component is in one sidebar group", () => {
   expect(groups.flatMap((group) => group.slugs).sort()).toEqual(catalog.map((item) => item.slug).sort());
+});
+
+describe("icons", () => {
+  test("every drawing is on the page, and the other way around", () => {
+    expect(icons.flatMap((group) => group.items.map((item) => item.name as string)).sort()).toEqual(Object.keys(drawings).sort());
+  });
+  test("the SVGs are current", async () => {
+    expect([...new Bun.Glob("*.svg").scanSync("public/icons")].sort()).toEqual(Object.keys(drawings).map((name) => `${name}.svg`).sort());
+    for (const [name, strokes] of Object.entries(drawings)) expect(await Bun.file(`public/icons/${name}.svg`).text(), `run bun run icons: ${name}`).toBe(ink(name, strokes));
+  });
 });
 
 describe("house rules", () => {

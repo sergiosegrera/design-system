@@ -1,7 +1,7 @@
 // Writes public/llms.txt: what an agent needs to use the design system, from the same sources as the site.
 import { rules } from "../lib/rules";
 import { catalog } from "../lib/catalog";
-import { screens, site } from "../lib/sections";
+import { icons, screens, site } from "../lib/sections";
 import { registry, repo } from "./registry";
 
 export async function llms() {
@@ -36,6 +36,7 @@ ${list(items.map((item) => `- [${item.name}](${site}/r/${item.name}.json): ${ite
 - [Overview](${site}/): the components and screens in one page
 - [Foundations](${site}/docs): tokens and rules
 - [Illustrations](${site}/illustrations): line drawings and the image prompt that makes them
+- [Icons](${site}/icons): hand-drawn line icons for 24 to 96px, and how to draw more. Each is at ${site}/icons/{name}.svg: ${icons.flatMap((group) => group.items.map((item) => item.name)).join(", ")}
 ${list(catalog.map((item) => `- [${item.title}](${site}/components/${item.slug}): ${item.about}`))}
 ${list(screens.map((screen) => `- [${screen.title} screen](${site}/screens/${screen.name}): a full sample screen`))}
 

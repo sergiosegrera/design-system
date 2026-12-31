@@ -4,17 +4,18 @@ import { Bus, HeartPulse, Plus, ReceiptText, ShoppingBag, ShoppingBasket, Utensi
 import { Button } from "@/components/ui/button";
 import { StatCard } from "@/components/ui/data";
 import { ProgressBar } from "@/components/ui/feedback";
+import { InkIcon } from "@/components/ui/ink-icon";
 import { SidebarItem } from "@/components/ui/nav";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { SidebarDrawer } from "@/components/ui/sidebar-layout";
 
 const categories = {
-  Groceries: { icon: ShoppingBasket, color: "accent-green", total: 684 },
-  Dining: { icon: Utensils, color: "accent-orange", total: 470 },
-  Shopping: { icon: ShoppingBag, color: "accent-purple", total: 385 },
-  Transport: { icon: Bus, color: "accent-cyan", total: 300 },
-  Bills: { icon: ReceiptText, color: "accent-yellow", total: 214 },
-  Health: { icon: HeartPulse, color: "accent-red", total: 85 },
+  Groceries: { icon: ShoppingBasket, drawing: "basket", color: "accent-green", total: 684 },
+  Dining: { icon: Utensils, drawing: "utensils", color: "accent-orange", total: 470 },
+  Shopping: { icon: ShoppingBag, drawing: "shopping-bag", color: "accent-purple", total: 385 },
+  Transport: { icon: Bus, drawing: "bus", color: "accent-cyan", total: 300 },
+  Bills: { icon: ReceiptText, drawing: "receipt", color: "accent-yellow", total: 214 },
+  Health: { icon: HeartPulse, drawing: "first-aid", color: "accent-red", total: 85 },
 };
 
 const recent: [string, keyof typeof categories, string, string][] = [
@@ -80,11 +81,9 @@ export function DashboardScreen() {
         <div className="mt-4 flex flex-col items-center justify-center gap-6 rounded-xl bg-muted p-6 lg:flex-row lg:gap-16">
           <Donut />
           <ul className="flex w-full max-w-72 flex-col gap-3">
-            {Object.entries(categories).map(([name, { icon: Icon, color, total }]) => (
+            {Object.entries(categories).map(([name, { drawing, color, total }]) => (
               <li key={name} className="flex items-center gap-3">
-                <span className="grid size-8 place-items-center rounded-lg bg-sheet" style={{ color: `var(--${color})` }}>
-                  <Icon aria-hidden className="size-4" />
-                </span>
+                <InkIcon src={`/icons/${drawing}.svg`} size="sm" />
                 <span className="flex-1">
                   <span className="flex justify-between text-xs">
                     <span className="font-medium">{name}</span>

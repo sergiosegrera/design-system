@@ -25,6 +25,7 @@ const sections = [
   { name: "components", href: "/components", title: "Components" },
   { name: "screens", href: "/screens", title: "Screens" },
   { name: "illustrations", href: "/illustrations", title: "Illustrations" },
+  { name: "icons", href: "/icons", title: "Icons" },
 ];
 
 function applyTheme(theme: string | null) {
@@ -51,7 +52,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   // A full screen has no site around it.
   if (path.startsWith("/view/")) return <><Sounds />{children}</>;
 
-  const area = path.startsWith("/components") ? "components" : path.startsWith("/screens") ? "screens" : path.startsWith("/docs") ? "docs" : path === "/illustrations" ? "illustrations" : path === "/" ? "overview" : undefined;
+  const area = path.startsWith("/components") ? "components" : path.startsWith("/screens") ? "screens" : path.startsWith("/docs") ? "docs" : path === "/illustrations" ? "illustrations" : path === "/icons" ? "icons" : path === "/" ? "overview" : undefined;
   const items =
     area === "components" ? ordered.map((item) => ({ href: `/components/${item.slug}`, title: item.title }))
     : area === "screens" ? screens.map((screen) => ({ href: `/screens/${screen.name}`, title: screen.title }))

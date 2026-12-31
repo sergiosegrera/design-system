@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/docs",
     "/illustrations",
+    "/icons",
     "/components",
     ...catalog.map(({ slug }) => `/components/${slug}`),
     "/screens",
