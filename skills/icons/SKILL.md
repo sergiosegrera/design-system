@@ -53,7 +53,7 @@ Use one of these before drawing a new one. Each is at `https://design.a5o.dev/ic
 - **Keep the outline and one or two details.** Most icons take two to six strokes. A sneaker is an outline, a sole and two laces.
 - **Keep the symbols people know.** A gear, a funnel and three lines already mean settings, filter and menu. Lucide is a good place to see which symbol goes with what. Take the idea and draw your own strokes.
 - **Leave room between lines.** Keep them about 6 units apart, or they run together at 24px.
-- **Leave out words, logos and most faces.** Only `man`, `woman` and `profile` have one, seen from the side like the Profiles illustration.
+- **Leave out words, logos and most faces.** People are seen from the side, like the Profiles illustration, and only `man`, `woman` and `profile` have eyes.
 - **Use one color.** The strokes are `currentColor`, so the icon follows the text in light and dark.
 
 ## Draw a new one
