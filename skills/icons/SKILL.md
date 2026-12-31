@@ -48,7 +48,7 @@ Use one of these before drawing a new one. Each is at `https://design.a5o.dev/ic
 - **Use lines only.** No fills, shading or background. A dot is the only solid shape.
 - **Use one pen.** The line is 3 units wide on every icon. Never scale a drawing to make it fit, because that changes the line.
 - **Keep the outline and one or two details.** Most icons take two to six strokes. A sneaker is an outline, a sole and two laces.
-- **Keep the symbols people know.** A gear, a funnel and three lines already mean settings, filter and menu. [Lucide](https://lucide.dev/icons) is a good place to see which symbol goes with what. Take the idea and draw your own strokes.
+- **Keep the symbols people know.** A gear, a funnel and three lines already mean settings, filter and menu. Lucide is a good place to see which symbol goes with what. Take the idea and draw your own strokes.
 - **Leave room between lines.** Keep them about 6 units apart, or they run together at 32px.
 - **Leave out faces, words and logos.** Dot eyes belong to the characters in the illustrations.
 - **Use one color.** The strokes are `currentColor`, so the icon follows the text in light and dark.
