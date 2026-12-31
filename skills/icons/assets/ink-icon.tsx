@@ -1,5 +1,6 @@
 // The only five sizes. Lucide has the smaller icons for buttons, menus and fields.
-const sizes = { xs: "size-6", sm: "size-8", md: "size-12", lg: "size-16", xl: "size-24" };
+// The two smallest get a wider pen, or their lines would be about 1px on the screen.
+const sizes = { xs: "size-6 *:stroke-[4.3]", sm: "size-8 *:stroke-[3.5]", md: "size-12", lg: "size-16", xl: "size-24" };
 
 export type InkIconProps = { size?: keyof typeof sizes };
 

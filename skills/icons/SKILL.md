@@ -48,10 +48,10 @@ Use one of these before drawing a new one. In React, import the component: `Ink`
 - **Draw one thing.** People should be able to name it at 24px, without a label.
 - **Draw it flat, from its best-known side.** A shirt lies flat, a shoe is seen from the side, a mug from the front. No perspective.
 - **Use lines only.** No fills, shading or background. A dot is the only solid shape.
-- **Use one pen.** The line is 3 units wide on every icon. Never scale a drawing to make it fit, because that changes the line.
+- **Use one pen.** The line is 3 units wide on every icon, and a little wider when it is shown at 24 or 32px. Never scale a drawing to make it fit, because that changes the line.
 - **Keep the outline and one or two details.** Most icons take two to six strokes. A sneaker is an outline, a sole and two laces.
 - **Keep the symbols people know.** A gear, a funnel and three lines already mean settings, filter and menu. Lucide is a good place to see which symbol goes with what. Take the idea and draw your own strokes.
-- **Leave room between lines.** Keep them about 6 units apart, or they run together at 24px.
+- **Leave room between lines.** Keep them about 7 units apart, or they run together at 24px, where the line is widest.
 - **Leave out words, logos and most faces.** People are seen from the side, like the Profiles illustration, and only `man`, `woman` and `profile` have eyes.
 - **Use one color.** The strokes are `currentColor`, so the icon follows the text in light and dark.
 
@@ -60,7 +60,7 @@ Use one of these before drawing a new one. In React, import the component: `Ink`
 1. **Set up the sheet.** It is 64 by 64 units. Keep the strokes between 5 and 59, and let the longest side fill that space.
 2. **Write the strokes.** Each one is an SVG path, in the order you would draw it by hand: the outline first, then the details. Use plain, straight shapes and let the script add the shake.
 3. **Ink it.** The script goes over every stroke twice, a little differently each time, so the line swells and pinches.
-4. **Look at it.** Render it at 24 and 96px, on white and on black, next to three icons from the set. Fix the strokes, never the SVG.
+4. **Look at it.** Render it at 24 and 96px, on white and on black, next to three icons from the set. Use the wider line at 24px. Fix the strokes, never the SVG.
 
 A mug has a body, a handle and two lines of steam:
 
@@ -120,8 +120,8 @@ guide's script. Don't write or edit the inked SVG by hand, and don't trace
 another icon set.
 Draw one thing per icon, flat and from its best-known side, with lines only.
 Keep the outline and one or two details.
-Then render every icon at 24 and 96px, on white and on black, beside three
-icons from the set. Redraw any that you can't name at 24px or that look
+Then render every icon at 24px with the wider line from the guide, and at
+96px, on white and on black, beside three icons from the set. Redraw any that you can't name at 24px or that look
 heavier, lighter or busier than the others. Show me the final sheet.
 ```
 
@@ -153,10 +153,17 @@ bunx --bun shadcn@latest add @a5o/ink-mug  # one, imported from "@/components/ic
 
 There are five, set by `size` on any icon. Don't size icons with classes.
 
-| Size | Box | For |
-| --- | --- | --- |
-| `xs` | 24px | settings, navigation and toolbars |
-| `sm` | 32px | list items |
-| `md` (default) | 48px | cards and categories |
-| `lg` | 64px | a short message in a card, dialog or form |
-| `xl` | 96px | a short message on a page of its own |
+| Size | Box | Line | For |
+| --- | --- | --- | --- |
+| `xs` | 24px | `4.3` | settings, navigation and toolbars |
+| `sm` | 32px | `3.5` | list items |
+| `md` (default) | 48px | as drawn | cards and categories |
+| `lg` | 64px | as drawn | a short message in a card, dialog or form |
+| `xl` | 96px | as drawn | a short message on a page of its own |
+
+At 24 and 32px the line as drawn is only about 1px on the screen, so the component sets a wider `stroke-width`. The SVG files have the line as drawn. When you paste one into a page at 24 or 32px, set the width yourself:
+
+```css
+.icon-24 path { stroke-width: 4.3; }
+.icon-32 path { stroke-width: 3.5; }
+```
