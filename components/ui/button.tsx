@@ -1,5 +1,4 @@
-"use client";
-
+// No "use client": the base button marks that itself, so server components can call `buttonClass`.
 import { Button as Base } from "@ui-sdk/react/button";
 import { LoaderCircle } from "lucide-react";
 import type { ComponentProps } from "react";

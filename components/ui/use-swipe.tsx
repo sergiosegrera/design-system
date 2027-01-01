@@ -94,3 +94,13 @@ export function useSwipe(options: SwipeOptions) {
     return () => el.removeEventListener("wheel", wheel);
   }, []);
 }
+
+/**
+ * Lets two fingers on a trackpad push a drawer back where it came from, and returns the ref for its content.
+ * The library moves the drawer with `translate`, so this only asks it to close and leaves the animation to it.
+ */
+export function useSwipeAway(toward: SwipeDirection, close: () => void) {
+  const swipe = useSwipe({ directions: [toward], threshold: 60, onSwipe: close });
+  // On touch screens a sheet scrolls to close by itself, and must be left to it.
+  return useCallback((el: HTMLElement | null) => (el?.dataset.driver === "scroll-snap" ? undefined : swipe(el)), [swipe]);
+}

@@ -20,16 +20,39 @@ type Item = {
 };
 
 const descriptions: Record<string, string> = {
+  tooltip: "A label and shortcut on hover or long press.",
+  "action-menu": "A short list of actions from a button.",
+  dialog: "A dialog for any content, and a confirmation that waits for its action.",
+  "side-drawer": "Details that slide over the page.",
+  "bottom-sheet": "A sheet that rises from the bottom of a phone screen.",
+  command: "A command palette, with local or searched results.",
+  "color-picker": "Swatches in a popover.",
+  "overlay-base": "What the overlays share.",
+  tabs: "Panels that share one place.",
+  pagination: "Move between pages of results.",
+  breadcrumbs: "A path that shows where you are.",
+  "top-nav": "Top level links with descriptions.",
+  "file-tree": "Folders and files.",
+  "sidebar-nav": "Sidebar items, grouped under titles.",
+  "bottom-nav": "The floating bar on phone screens.",
+  "tool-call": "One line for something an agent did, with details to open.",
+  "permission-card": "An agent asks before it acts.",
+  "question-card": "An agent asks you to choose.",
+  dropzone: "Drop files, or browse for them.",
+  composer: "The message box.",
+  "message-bubble": "A message, with a reaction.",
+  "typing-indicator": "Shows that someone is writing.",
+  "chart-render": "Flint charts drawn with Vega, without React.",
   "token-input": "Text with tokens in it, suggested after a trigger.",
   "trigger-menu": "Suggestions at the caret after a trigger.",
   "app-form": "TanStack Form with the design system inputs bound to it.",
   markdown: "Markdown in the design system fonts, on TanStack Markdown.",
-  agent: "Tool call, permission and question cards, file dropzone.",
+  agent: "Every agent component from one import.",
   "code-block": "Highlighted code and diffs on TanStack Highlight.",
   files: "File cards, and a stack of them that fans out.",
   book: "A 3D book that turns on hover, in the design system colors.",
   button: "Button with loading state, and Kbd.",
-  chat: "Message bubble with reaction, typing indicator, composer.",
+  chat: "Every chat component from one import.",
   chart: "Flint charts drawn with Vega-Lite, themed with the design tokens.",
   consent: "Cookie consent card, and a hook that remembers the answer.",
   data: "Avatar, chips, status tags, stat card, timeline, detail list, action item.",
@@ -41,8 +64,8 @@ const descriptions: Record<string, string> = {
   feedback: "Note, toast, spinner, progress, skeleton, empty state.",
   form: "Field with errors, inputs, choices, select, segmented control, code input, edit in place.",
   meetings: "Transcript line and level bars.",
-  nav: "Tabs, pagination, breadcrumbs, navigation menu, file tree, sidebar and bottom navigation.",
-  overlay: "Tooltip, menu, dialog, side drawer, bottom sheet, command palette, color picker.",
+  nav: "Every navigation component from one import.",
+  overlay: "Every overlay from one import.",
   "link-arrow": "A link whose arrow slides in on hover.",
   footer: "Columns of links for the end of a page.",
   "side-panel": "A panel over the right of the page, sized by dragging its handle and closed by clicking it.",
@@ -52,6 +75,12 @@ const descriptions: Record<string, string> = {
   sparkline: "A small inline trend line, without axes.",
   "scroll-area": "Scroll area with edge fades and no native scrollbar.",
 };
+
+/** The shared code in lib/ that components import. Each is an item of its own. */
+export const libs = [
+  { name: "cn", title: "cn", description: "Joins class names." },
+  { name: "use-controllable", title: "Use Controllable", description: "State that an app can control, or leave to the component." },
+];
 
 // Installed with the theme: next/font in Next.js, Fontsource elsewhere.
 // Without a selector, shadcn applies each font to <html> and the last one wins.
@@ -97,11 +126,8 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
       css: {
         "@keyframes caret": { "50%": { opacity: "0" } },
         "@utility numeric": { "font-variant-numeric": "tabular-nums", "letter-spacing": "0.025em" },
-        "@utility touch-target": {
-          "@media (pointer: coarse)": {
-            "&::after": { content: '""', position: "absolute", inset: "min(0px, calc(50% - 22px))" },
-          },
-        },
+        // A plain class: shadcn's CSS merge mangles `&::after` nested in an `@utility`.
+        "@layer utilities": { "@media (pointer: coarse)": { ".touch-target::after": { content: '""', position: "absolute", inset: "min(0px, calc(50% - 22px))" } } },
         "@utility sheet-bleed": { "box-shadow": "0 48px 0 var(--sheet), 0 96px 0 var(--sheet), 0 144px 0 var(--sheet), 0 192px 0 var(--sheet), 0 240px 0 var(--sheet), 0 288px 0 var(--sheet), 0 336px 0 var(--sheet), 0 384px 0 var(--sheet), var(--shadow-float)" },
         "@media (pointer: coarse)": { "[data-hold]": { "user-select": "none", "-webkit-touch-callout": "none" } },
         "@layer base": {
@@ -129,7 +155,7 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
       },
     },
     ...fonts,
-    { name: "cn", type: "registry:lib", title: "cn", description: "Joins class names.", files: [{ path: "lib/cn.ts", type: "registry:lib" }] },
+    ...libs.map(({ name, title, description }) => ({ name, type: "registry:lib", title, description, files: [{ path: `lib/${name}.ts`, type: "registry:lib" }] })),
   ];
 
   const transpiler = new Bun.Transpiler({ loader: "tsx" });
@@ -140,7 +166,7 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
     const packages = imports.filter((from) => from.startsWith("@ui-sdk/") || from.startsWith("@tanstack/") || from.startsWith("@dnd-kit/") || from.startsWith("flint-chart") || from.startsWith("vega") || from === "lucide-react").map((from) => from.split("/").slice(0, from.startsWith("@") ? 2 : 1).join("/"));
     // Both packages together, so the two betas never drift apart.
     if (packages.includes("@ui-sdk/react")) packages.push("@ui-sdk/core");
-    const local = imports.flatMap((from) => (from === "@/lib/cn" ? ["cn"] : from.startsWith("./") ? [from.slice(2)] : []));
+    const local = imports.flatMap((from) => (from.startsWith("@/lib/") ? [from.slice(6)] : from.startsWith("./") ? [from.slice(2)] : []));
     items.push({
       name,
       type: "registry:ui",
@@ -179,7 +205,7 @@ export async function registry(address = (name: string) => `${repo}/${name}`) {
     type: "registry:item",
     title: "Agent skill",
     description: "The rules and how to apply them, installed into .claude/skills.",
-    files: ["SKILL.md", "references/rules.md", "references/components.md"].map((file) => ({
+    files: ["SKILL.md", "references/rules.md", "references/components.md", "references/composing.md"].map((file) => ({
       path: `skills/design-system/${file}`,
       type: "registry:file",
       target: `~/.claude/skills/design-system/${file}`,

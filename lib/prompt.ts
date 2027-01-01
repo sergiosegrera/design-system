@@ -15,7 +15,7 @@ ${basics}
 
 Then:
 1. Run \`bunx --bun shadcn@latest add @a5o/all\`.
-2. Load Inter, Newsreader and Fragment Mono into the --font-inter, --font-newsreader and --font-fragment variables.
+2. Check that the fonts load. The theme installs Inter, Newsreader and Fragment Mono as --font-sans, --font-serif and --font-mono.
 3. Check that the project builds.
 4. Set up the design system's lint rules, which use https://github.com/shadcn-ui/lint: run \`bunx --bun shadcn@latest add @a5o/lint\`. If the project already has a lint config, add the rules to it instead of replacing it. Add a lint script, run it, and tell me what it reports.
 5. List the existing screens that break the rules, and ask me before restyling them.
