@@ -1,5 +1,6 @@
 "use client";
 
+import { ScrollArea } from "./scroll-area";
 import { move } from "@dnd-kit/helpers";
 import { DragDropProvider, useDroppable } from "@dnd-kit/react";
 import { useSortable } from "@dnd-kit/react/sortable";
@@ -135,7 +136,8 @@ export function Board<T extends Item>({ columns, value, defaultValue, onValueCha
   const order = useOrder<Record<string, T[]>>(value, defaultValue ?? columns ?? {}, onValueChange, onChange);
   return (
     <DragDropProvider {...order.handlers}>
-      <div className={cn("flex w-full gap-3 overflow-x-auto p-1", className)} {...props}>
+      <div {...props} className="w-full">
+        <ScrollArea label="Board" contentClassName={cn("flex gap-3 p-1", className)}>
         {Object.entries(order.value).map(([name, items]) => (
           <section key={name} aria-label={name} className="flex min-w-48 flex-1 flex-col gap-2 rounded-xl bg-muted p-2">
             <h3 className="flex gap-2 px-2 pt-1 text-xs text-muted-foreground">
@@ -151,6 +153,7 @@ export function Board<T extends Item>({ columns, value, defaultValue, onValueCha
             </DropList>
           </section>
         ))}
+      </ScrollArea>
       </div>
     </DragDropProvider>
   );

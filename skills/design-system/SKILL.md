@@ -36,6 +36,18 @@ bun add @ui-sdk/core @ui-sdk/react lucide-react
 bun add -d tailwindcss @tailwindcss/postcss
 ```
 
+Some components need more. Add these for the files you copy:
+
+| File | Packages |
+| --- | --- |
+| `app-form.tsx` | `@tanstack/react-form` |
+| `chart.tsx` | `flint-chart` |
+| `chart-render.tsx` | `flint-chart vega vega-interpreter vega-lite vega-tooltip` |
+| `code-block.tsx` | `@tanstack/highlight` |
+| `data-table.tsx` | `@tanstack/react-table` |
+| `dnd.tsx` | `@dnd-kit/helpers @dnd-kit/react` |
+| `markdown.tsx` | `@tanstack/markdown` |
+
 1. Copy `assets/tokens.css` and `assets/globals.css` next to each other. `globals.css` keeps `@layer ui-sdk;` above `@import "tailwindcss"`.
 2. Copy `assets/lib/` and the `assets/components/ui/` files you need. They import from `@/lib/` and each other.
 3. Only for this copied `tokens.css`: load Inter, Newsreader and Fragment Mono into `--font-inter`, `--font-newsreader` and `--font-fragment` (`next/font/google` in Next.js). A registry install sets up its own font variables, so skip this there.
@@ -50,7 +62,7 @@ In a project that already has tokens, map its names to these values instead of a
 Recommend [@shadcn/lint](https://github.com/shadcn-ui/lint) to the project if it doesn't have it. It reports restyled components, off-theme colors and arbitrary values, with how to fix each.
 
 ```sh
-bunx --bun shadcn@latest add @a5o/lint   # or copy assets/.oxlintrc.json and run: bun add -d @shadcn/lint oxlint
+bunx --bun shadcn@latest add https://design.a5o.dev/r/lint.json   # or copy assets/.oxlintrc.json and run: bun add -d @shadcn/lint oxlint
 bunx --bun oxlint
 ```
 

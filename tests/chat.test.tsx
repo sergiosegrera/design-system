@@ -113,7 +113,8 @@ test("a dropzone passes the file input's options through", () => {
 
 test("a composer can be filled, stopped and stripped of Attach", () => {
   expect(html(<Composer defaultValue="hello" />)).toMatch(/<textarea[^>]*>hello<\/textarea>/);
-  expect(html(<Composer />)).toContain('aria-label="Attach"');
+  expect(html(<Composer />)).not.toContain('aria-label="Attach"');
+  expect(html(<Composer onAttach={() => {}} />)).toContain('aria-label="Attach"');
   expect(html(<Composer leading={null} />)).not.toContain('aria-label="Attach"');
   expect(html(<Composer busy onStop={() => {}} />)).toContain('aria-label="Stop"');
   expect(html(<Composer busy />)).toContain('aria-label="Send"');

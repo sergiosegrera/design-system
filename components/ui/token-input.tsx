@@ -36,7 +36,10 @@ export function TokenInput({ label, placeholder, triggers, defaultValue, value, 
         // Lines are taller than the tokens, so wrapped rows of them keep a gap.
         renderToken={(token) => {
           const avatar = token.data?.avatar as Suggestion["avatar"];
-          const Icon = triggers.find((trigger) => (trigger.type ?? "token") === token.type)?.icon?.(token);
+          const source =
+            triggers[token.data?.trigger as number] ??
+            triggers.find((trigger) => (trigger.type ?? "token") === token.type);
+          const Icon = source?.icon?.(token);
           return (
           <TokenInputToken className="mx-px my-0.5 inline-flex h-6 items-center gap-1 rounded-sm bg-tint-blue pr-1 pl-1 align-top data-pending:opacity-40 data-selected:bg-border">
             {avatar && <Avatar size={16} alt="" {...avatar} />}
@@ -56,8 +59,8 @@ export function TokenInput({ label, placeholder, triggers, defaultValue, value, 
         />
         {/* A person's token keeps their avatar. */}
         <TriggerMenu
-          triggers={triggers.map((trigger) => ({
-            insert: (item: Suggestion) => ({ type: trigger.type ?? "token", value: item.value, label: item.label, data: { avatar: item.avatar } }),
+          triggers={triggers.map((trigger, index) => ({
+            insert: (item: Suggestion) => ({ type: trigger.type ?? "token", value: item.value, label: item.label, data: { avatar: item.avatar, trigger: index } }),
             ...trigger,
           }))}
         >

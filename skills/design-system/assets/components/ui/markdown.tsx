@@ -1,4 +1,5 @@
 import { streamingMarkdownExtension } from "@tanstack/markdown/extensions/streaming";
+import { ScrollArea } from "./scroll-area";
 import { Markdown as MarkdownBase, type MarkdownComponentProps } from "@tanstack/markdown/react";
 import { isValidElement } from "react";
 import { cn } from "@/lib/cn";
@@ -32,9 +33,9 @@ const components = {
   pre: Pre,
   hr: () => <div role="separator" className="mx-auto h-px w-12 bg-border" />,
   table: (props: MarkdownComponentProps<"table">) => (
-    <div className="overflow-x-auto">
+    <ScrollArea label="Table">
       <table {...props} className="w-full text-left [&_td]:h-8 [&_td]:px-2 [&_th]:h-8 [&_th]:bg-muted [&_th]:px-2 [&_th]:font-normal [&_th]:text-muted-foreground [&_th:first-child]:rounded-l-lg [&_th:last-child]:rounded-r-lg" />
-    </div>
+    </ScrollArea>
   ),
   img: (props: MarkdownComponentProps<"img">) => (
     // Its size isn't known ahead, so an image loader has nothing to work from.

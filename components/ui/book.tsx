@@ -45,6 +45,7 @@ export function Book({
   illustration?: React.ReactNode;
 }) {
   const cover = variant === "default" ? bookColors.black : bookColors[color];
+  const light = variant === "simple" && ["yellow", "orange", "green"].includes(color);
   const bind = <div className="w-[8.2%] min-w-[8.2%] opacity-20" style={{ background: binding }} />;
   return (
     <div className="inline-block w-fit perspective-[900px]">
@@ -62,7 +63,7 @@ export function Book({
             )}
             <div className="flex overflow-hidden">
               {bind}
-              <div className="flex w-full flex-col gap-2 p-[6.1%] text-on-brand" style={{ containerType: "inline-size" }}>
+              <div className={cn("flex w-full flex-col gap-2 p-[6.1%]", light ? "text-[#1c1c1c]" : "text-on-brand")} style={{ containerType: "inline-size" }}>
                 <p className="text-[10.5cqw] leading-tight font-semibold tracking-tight text-balance">{title}</p>
                 {variant === "simple" ? illustration : icon}
               </div>

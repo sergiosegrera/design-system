@@ -21,7 +21,7 @@ export type ComposerProps = Omit<ComponentProps<"textarea">, "value" | "defaultV
   onStop?: () => void | Promise<unknown>;
   /** What the Attach button does. */
   onAttach?: () => void | Promise<unknown>;
-  /** Replaces the Attach button. Pass null to remove it. */
+  /** Replaces the Attach button, which shows when `onAttach` is given. Pass null to remove it. */
   leading?: React.ReactNode;
   /** More controls, before Send. */
   trailing?: React.ReactNode;
@@ -41,8 +41,8 @@ export function Composer({ value, defaultValue = "", onValueChange, onSend, busy
 
   const send = () => {
     const trimmed = message.trim();
-    if (!trimmed || busy || sending || disabled) return;
-    const result = onSend?.(trimmed);
+    if (!onSend || !trimmed || busy || sending || disabled) return;
+    const result = onSend(trimmed);
     latest.current = "";
     setMessage("");
     if (!(result instanceof Promise)) return;
@@ -56,9 +56,11 @@ export function Composer({ value, defaultValue = "", onValueChange, onSend, busy
 
   const before =
     leading === undefined ? (
-      <Button variant="ghost" size="icon-sm" aria-label="Attach" disabled={disabled} onClick={onAttach}>
-        <Plus className="size-4" />
-      </Button>
+      onAttach && (
+        <Button variant="ghost" size="icon-sm" aria-label="Attach" disabled={disabled} onClick={onAttach}>
+          <Plus className="size-4" />
+        </Button>
+      )
     ) : (
       leading
     );

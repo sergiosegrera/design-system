@@ -738,6 +738,7 @@
       ],
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/scroll-area",
         "sergiosegrera/design-system/cn",
         "sergiosegrera/design-system/use-controllable"
       ],
@@ -916,6 +917,7 @@
       ],
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/scroll-area",
         "sergiosegrera/design-system/cn",
         "sergiosegrera/design-system/code-block"
       ],
@@ -1141,6 +1143,7 @@
       ],
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/scroll-area",
         "sergiosegrera/design-system/cn",
         "sergiosegrera/design-system/button",
         "sergiosegrera/design-system/use-swipe"
