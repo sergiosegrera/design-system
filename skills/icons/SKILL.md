@@ -42,6 +42,12 @@ Use one of these before drawing a new one. In React, import the component: `Ink`
 | Clothes | `t-shirt`, `sweater`, `jacket`, `pants`, `socks`, `sneaker`, `cap`, `beanie` |
 | Town | `basket`, `utensils`, `bus`, `car`, `bicycle`, `plane`, `first-aid`, `store` |
 | Everyday | `search`, `light-bulb`, `heart`, `star`, `sun`, `moon`, `sparkles`, `lightning`, `flame` |
+| Food and drink | `pizza`, `beer`, `ice-cream` |
+| Health | `pill`, `stethoscope`, `dumbbell`, `baby-bottle` |
+| Places | `landmark`, `hotel`, `fuel`, `train`, `trees` |
+| Leisure | `clapperboard`, `gamepad`, `tv`, `party-popper`, `flower`, `paw-print` |
+| Jobs | `briefcase`, `book-open`, `graduation-cap`, `scissors`, `wrench` |
+| Spending | `shopping-cart`, `piggy-bank`, `trending-up`, `handset` |
 
 ## Drawing rules
 
