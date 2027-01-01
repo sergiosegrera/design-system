@@ -82,6 +82,15 @@ describe("house rules", () => {
   test("registry.json is current", async () => {
     expect(await Bun.file("registry.json").text(), "run bun run registry").toBe(serialize(await registry()));
   });
+  test("the theme installs every color the components can name", async () => {
+    const tokens = await Bun.file("app/tokens.css").text();
+    const { items } = await registry();
+    const { theme, light } = items.find((item) => item.name === "theme")!.cssVars!;
+    for (const [, name] of tokens.matchAll(/--color-([\w-]+): var\(/g)) {
+      expect(theme![`color-${name}`], name).toBe(`var(--${name})`);
+      expect(light![name!], name).toBeDefined();
+    }
+  });
 
   test("the skill's copies are current", async () => {
     for (const [from, to] of copies) expect(await Bun.file(to).text(), `run bun run skill: ${to}`).toBe(await Bun.file(from).text());
