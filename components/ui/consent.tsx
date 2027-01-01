@@ -1,27 +1,32 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
 import { Button } from "./button";
 
 export type Consent = "accepted" | "declined";
 
+function read(storageKey: string): Consent | null {
+  try {
+    const saved = localStorage.getItem(storageKey);
+    return saved === "accepted" || saved === "declined" ? saved : null;
+  } catch {
+    // Blocked storage: ask again each visit.
+    return null;
+  }
+}
+
+// Only `answer` changes it from here, and that keeps its own copy.
+const subscribe = () => () => {};
+
 /** The saved answer. `null` means not asked yet, and `undefined` that it isn't read yet, so nothing flashes. */
 export function useConsent(storageKey = "consent") {
-  const [consent, setConsent] = useState<Consent | null>();
-
-  useEffect(() => {
-    let saved: string | null = null;
-    try {
-      saved = localStorage.getItem(storageKey);
-    } catch {
-      // Blocked storage: ask again each visit.
-    }
-    setConsent(saved === "accepted" || saved === "declined" ? saved : null);
-  }, [storageKey]);
+  const saved = useSyncExternalStore(subscribe, () => read(storageKey), () => undefined);
+  const [given, setGiven] = useState<{ storageKey: string; consent: Consent | null }>();
+  const consent = given?.storageKey === storageKey ? given.consent : saved;
 
   const answer = (next: Consent | null) => {
-    setConsent(next);
+    setGiven({ storageKey, consent: next });
     try {
       if (next) localStorage.setItem(storageKey, next);
       else localStorage.removeItem(storageKey);

@@ -57,11 +57,11 @@ function lastBlock(source: string) {
     const marks = /^[ \t>]*(?:(?:[-*+]|\d+[.)])[ \t]+)?(`{3,}|~{3,})(.*)$/.exec(line);
     const blank = /^[ \t>]*$/.test(line);
     if (fence) {
-      if (marks && marks[1].startsWith(fence) && !marks[2].trim()) fence = "";
+      if (marks && marks[1]!.startsWith(fence) && !marks[2]!.trim()) fence = "";
       start = offset + line.length + 1;
       afterBlank = true;
-    } else if (marks && !(marks[1][0] === "`" && marks[2].includes("`"))) {
-      fence = marks[1];
+    } else if (marks && !(marks[1]![0] === "`" && marks[2]!.includes("`"))) {
+      fence = marks[1]!;
     } else if (blank) {
       start = offset + line.length + 1;
       afterBlank = true;
@@ -154,10 +154,10 @@ function completeInline(text: string) {
         let match = open.map((entry) => (entry.size === size ? entry.mark : "")).lastIndexOf(char);
         if (match < 0) match = marks.lastIndexOf(char);
         if (match < 0) break;
-        const used = Math.min(size, open[match].size);
-        open[match].size -= used;
+        const used = Math.min(size, open[match]!.size);
+        open[match]!.size -= used;
         size -= used;
-        open = open.slice(0, open[match].size ? match + 1 : match);
+        open = open.slice(0, open[match]!.size ? match + 1 : match);
       }
       if (size && canOpen) open.push({ mark: char, size, at: out.length });
       // A marker with nothing after it yet.
