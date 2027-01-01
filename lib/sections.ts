@@ -327,6 +327,63 @@ export const icons = [
       { name: "flame", title: "Flame" },
     ],
   },
+  {
+    group: "Food and drink",
+    items: [
+      { name: "pizza", title: "Pizza" },
+      { name: "beer", title: "Beer" },
+      { name: "ice-cream", title: "Ice cream" },
+    ],
+  },
+  {
+    group: "Health",
+    items: [
+      { name: "pill", title: "Pill" },
+      { name: "stethoscope", title: "Stethoscope" },
+      { name: "dumbbell", title: "Dumbbell" },
+      { name: "baby-bottle", title: "Baby bottle" },
+    ],
+  },
+  {
+    group: "Places",
+    items: [
+      { name: "landmark", title: "Landmark" },
+      { name: "hotel", title: "Hotel" },
+      { name: "fuel", title: "Fuel" },
+      { name: "train", title: "Train" },
+      { name: "trees", title: "Trees" },
+    ],
+  },
+  {
+    group: "Leisure",
+    items: [
+      { name: "clapperboard", title: "Clapperboard" },
+      { name: "gamepad", title: "Gamepad" },
+      { name: "tv", title: "TV" },
+      { name: "party-popper", title: "Party popper" },
+      { name: "flower", title: "Flower" },
+      { name: "paw-print", title: "Paw print" },
+    ],
+  },
+  {
+    group: "Jobs",
+    items: [
+      { name: "briefcase", title: "Briefcase" },
+      { name: "book-open", title: "Open book" },
+      { name: "graduation-cap", title: "Graduation cap" },
+      { name: "scissors", title: "Scissors" },
+      { name: "wrench", title: "Wrench" },
+    ],
+  },
+  {
+    group: "Spending",
+    items: [
+      { name: "shopping-cart", title: "Shopping cart" },
+      { name: "piggy-bank", title: "Piggy bank" },
+      { name: "trending-up", title: "Trending up" },
+      { name: "handset", title: "Handset" },
+    ],
+  },
 ] as const;
 
 export const screens = [

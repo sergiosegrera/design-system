@@ -1728,6 +1728,141 @@
           "path": "components/icons/flame.tsx",
           "type": "registry:component",
           "target": "@components/icons/flame.tsx"
+        },
+        {
+          "path": "components/icons/pizza.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pizza.tsx"
+        },
+        {
+          "path": "components/icons/beer.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/beer.tsx"
+        },
+        {
+          "path": "components/icons/ice-cream.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/ice-cream.tsx"
+        },
+        {
+          "path": "components/icons/pill.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pill.tsx"
+        },
+        {
+          "path": "components/icons/stethoscope.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/stethoscope.tsx"
+        },
+        {
+          "path": "components/icons/dumbbell.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/dumbbell.tsx"
+        },
+        {
+          "path": "components/icons/baby-bottle.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/baby-bottle.tsx"
+        },
+        {
+          "path": "components/icons/landmark.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/landmark.tsx"
+        },
+        {
+          "path": "components/icons/hotel.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/hotel.tsx"
+        },
+        {
+          "path": "components/icons/fuel.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/fuel.tsx"
+        },
+        {
+          "path": "components/icons/train.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/train.tsx"
+        },
+        {
+          "path": "components/icons/trees.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/trees.tsx"
+        },
+        {
+          "path": "components/icons/clapperboard.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/clapperboard.tsx"
+        },
+        {
+          "path": "components/icons/gamepad.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/gamepad.tsx"
+        },
+        {
+          "path": "components/icons/tv.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/tv.tsx"
+        },
+        {
+          "path": "components/icons/party-popper.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/party-popper.tsx"
+        },
+        {
+          "path": "components/icons/flower.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/flower.tsx"
+        },
+        {
+          "path": "components/icons/paw-print.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/paw-print.tsx"
+        },
+        {
+          "path": "components/icons/briefcase.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/briefcase.tsx"
+        },
+        {
+          "path": "components/icons/book-open.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/book-open.tsx"
+        },
+        {
+          "path": "components/icons/graduation-cap.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/graduation-cap.tsx"
+        },
+        {
+          "path": "components/icons/scissors.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/scissors.tsx"
+        },
+        {
+          "path": "components/icons/wrench.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/wrench.tsx"
+        },
+        {
+          "path": "components/icons/shopping-cart.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/shopping-cart.tsx"
+        },
+        {
+          "path": "components/icons/piggy-bank.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/piggy-bank.tsx"
+        },
+        {
+          "path": "components/icons/trending-up.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/trending-up.tsx"
+        },
+        {
+          "path": "components/icons/handset.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/handset.tsx"
         }
       ]
     },
@@ -4317,6 +4452,438 @@
           "path": "components/icons/flame.tsx",
           "type": "registry:component",
           "target": "@components/icons/flame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-pizza",
+      "type": "registry:component",
+      "title": "Pizza",
+      "description": "One hand-drawn icon, InkPizza.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/pizza.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pizza.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-beer",
+      "type": "registry:component",
+      "title": "Beer",
+      "description": "One hand-drawn icon, InkBeer.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/beer.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/beer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-ice-cream",
+      "type": "registry:component",
+      "title": "Ice cream",
+      "description": "One hand-drawn icon, InkIceCream.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/ice-cream.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/ice-cream.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-pill",
+      "type": "registry:component",
+      "title": "Pill",
+      "description": "One hand-drawn icon, InkPill.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/pill.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pill.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-stethoscope",
+      "type": "registry:component",
+      "title": "Stethoscope",
+      "description": "One hand-drawn icon, InkStethoscope.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/stethoscope.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/stethoscope.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-dumbbell",
+      "type": "registry:component",
+      "title": "Dumbbell",
+      "description": "One hand-drawn icon, InkDumbbell.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/dumbbell.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/dumbbell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-baby-bottle",
+      "type": "registry:component",
+      "title": "Baby bottle",
+      "description": "One hand-drawn icon, InkBabyBottle.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/baby-bottle.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/baby-bottle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-landmark",
+      "type": "registry:component",
+      "title": "Landmark",
+      "description": "One hand-drawn icon, InkLandmark.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/landmark.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/landmark.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-hotel",
+      "type": "registry:component",
+      "title": "Hotel",
+      "description": "One hand-drawn icon, InkHotel.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/hotel.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/hotel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-fuel",
+      "type": "registry:component",
+      "title": "Fuel",
+      "description": "One hand-drawn icon, InkFuel.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/fuel.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/fuel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-train",
+      "type": "registry:component",
+      "title": "Train",
+      "description": "One hand-drawn icon, InkTrain.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/train.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/train.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-trees",
+      "type": "registry:component",
+      "title": "Trees",
+      "description": "One hand-drawn icon, InkTrees.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/trees.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/trees.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-clapperboard",
+      "type": "registry:component",
+      "title": "Clapperboard",
+      "description": "One hand-drawn icon, InkClapperboard.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/clapperboard.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/clapperboard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-gamepad",
+      "type": "registry:component",
+      "title": "Gamepad",
+      "description": "One hand-drawn icon, InkGamepad.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/gamepad.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/gamepad.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-tv",
+      "type": "registry:component",
+      "title": "TV",
+      "description": "One hand-drawn icon, InkTv.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/tv.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/tv.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-party-popper",
+      "type": "registry:component",
+      "title": "Party popper",
+      "description": "One hand-drawn icon, InkPartyPopper.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/party-popper.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/party-popper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-flower",
+      "type": "registry:component",
+      "title": "Flower",
+      "description": "One hand-drawn icon, InkFlower.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/flower.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/flower.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-paw-print",
+      "type": "registry:component",
+      "title": "Paw print",
+      "description": "One hand-drawn icon, InkPawPrint.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/paw-print.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/paw-print.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-briefcase",
+      "type": "registry:component",
+      "title": "Briefcase",
+      "description": "One hand-drawn icon, InkBriefcase.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/briefcase.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/briefcase.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-book-open",
+      "type": "registry:component",
+      "title": "Open book",
+      "description": "One hand-drawn icon, InkBookOpen.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/book-open.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/book-open.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-graduation-cap",
+      "type": "registry:component",
+      "title": "Graduation cap",
+      "description": "One hand-drawn icon, InkGraduationCap.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/graduation-cap.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/graduation-cap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-scissors",
+      "type": "registry:component",
+      "title": "Scissors",
+      "description": "One hand-drawn icon, InkScissors.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/scissors.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/scissors.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-wrench",
+      "type": "registry:component",
+      "title": "Wrench",
+      "description": "One hand-drawn icon, InkWrench.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/wrench.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/wrench.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-shopping-cart",
+      "type": "registry:component",
+      "title": "Shopping cart",
+      "description": "One hand-drawn icon, InkShoppingCart.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/shopping-cart.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/shopping-cart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-piggy-bank",
+      "type": "registry:component",
+      "title": "Piggy bank",
+      "description": "One hand-drawn icon, InkPiggyBank.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/piggy-bank.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/piggy-bank.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-trending-up",
+      "type": "registry:component",
+      "title": "Trending up",
+      "description": "One hand-drawn icon, InkTrendingUp.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/trending-up.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/trending-up.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-handset",
+      "type": "registry:component",
+      "title": "Handset",
+      "description": "One hand-drawn icon, InkHandset.",
+      "registryDependencies": [
+        "sergiosegrera/design-system/ink-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/handset.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/handset.tsx"
         }
       ]
     },
