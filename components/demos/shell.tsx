@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@ui-sdk/react/menu";
 import { Check, ChevronDown, Volume2, VolumeX } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/feedback";
 import { SegmentedControl } from "@/components/ui/form";
@@ -33,16 +33,29 @@ function applyTheme(theme: string | null) {
   else delete document.documentElement.dataset.theme;
 }
 
+// The saved theme, as the control names it. Another frame or this page's control can change it.
+const themeListeners = new Set<() => void>();
+function watchTheme(notify: () => void) {
+  themeListeners.add(notify);
+  window.addEventListener("storage", notify);
+  return () => {
+    themeListeners.delete(notify);
+    window.removeEventListener("storage", notify);
+  };
+}
+function savedTheme() {
+  const saved = localStorage.getItem("theme");
+  return saved ? (saved === "dark" ? "Dark" : "Light") : "System";
+}
+
 const link = "touch-target relative flex h-8 shrink-0 items-center rounded-lg px-1.5 md:px-2 font-medium whitespace-nowrap text-muted-foreground hover:bg-hover hover:text-foreground aria-[current]:bg-muted aria-[current]:text-foreground focus-visible:-outline-offset-2";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
-  const [theme, setTheme] = useState("System");
+  const theme = useSyncExternalStore(watchTheme, savedTheme, () => "System");
   const sound = useSound();
 
   useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    if (saved) setTheme(saved === "dark" ? "Dark" : "Light");
     // Screens in frames follow the choice made outside them.
     const follow = () => applyTheme(localStorage.getItem("theme"));
     window.addEventListener("storage", follow);
@@ -101,11 +114,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
             items={["System", "Light", "Dark"]}
             value={theme}
             onValueChange={(next: string | null) => {
-              setTheme(next ?? "System");
               const choice = !next || next === "System" ? null : next.toLowerCase();
               if (choice) localStorage.setItem("theme", choice);
               else localStorage.removeItem("theme");
               applyTheme(choice);
+              themeListeners.forEach((notify) => notify());
             }}
           />
         </div>

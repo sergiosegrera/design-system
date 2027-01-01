@@ -1,0 +1,8 @@
+{
+  // What this repository checks itself with. The components are installed into other projects, so they also pass
+  // Oxlint's React rules. .oxlintrc.json is what the `lint` item ships, and stays about the design system.
+  "extends": ["./.oxlintrc.json"],
+  "plugins": ["typescript", "react", "unicorn", "oxc"],
+  "categories": { "correctness": "error" },
+  "rules": { "react/react-in-jsx-scope": "off" }
+}
