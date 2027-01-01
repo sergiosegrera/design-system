@@ -129,9 +129,9 @@
           "font-variant-numeric": "tabular-nums",
           "letter-spacing": "0.025em"
         },
-        "@utility touch-target": {
+        "@layer utilities": {
           "@media (pointer: coarse)": {
-            "&::after": {
+            ".touch-target::after": {
               "content": "\"\"",
               "position": "absolute",
               "inset": "min(0px, calc(50% - 22px))"
@@ -278,6 +278,18 @@
       ]
     },
     {
+      "name": "use-controllable",
+      "type": "registry:lib",
+      "title": "Use Controllable",
+      "description": "State that an app can control, or leave to the component.",
+      "files": [
+        {
+          "path": "lib/use-controllable.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
@@ -299,19 +311,39 @@
       ]
     },
     {
-      "name": "agent",
+      "name": "action-menu",
       "type": "registry:ui",
-      "title": "Agent",
-      "description": "Tool call, permission and question cards, file dropzone.",
+      "title": "Action Menu",
+      "description": "A short list of actions from a button.",
       "dependencies": [
         "@ui-sdk/core",
-        "@ui-sdk/react",
-        "lucide-react"
+        "@ui-sdk/react"
       ],
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
         "sergiosegrera/design-system/cn",
-        "sergiosegrera/design-system/button"
+        "sergiosegrera/design-system/use-controllable",
+        "sergiosegrera/design-system/overlay-base"
+      ],
+      "files": [
+        {
+          "path": "components/ui/action-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent",
+      "type": "registry:ui",
+      "title": "Agent",
+      "description": "Every agent component from one import.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/dropzone",
+        "sergiosegrera/design-system/permission-card",
+        "sergiosegrera/design-system/question-card",
+        "sergiosegrera/design-system/tool-call"
       ],
       "files": [
         {
@@ -359,6 +391,64 @@
       ]
     },
     {
+      "name": "bottom-nav",
+      "type": "registry:ui",
+      "title": "Bottom Nav",
+      "description": "The floating bar on phone screens.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/use-controllable"
+      ],
+      "files": [
+        {
+          "path": "components/ui/bottom-nav.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bottom-sheet",
+      "type": "registry:ui",
+      "title": "Bottom Sheet",
+      "description": "A sheet that rises from the bottom of a phone screen.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/use-controllable",
+        "sergiosegrera/design-system/overlay-base",
+        "sergiosegrera/design-system/use-swipe"
+      ],
+      "files": [
+        {
+          "path": "components/ui/bottom-sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "title": "Breadcrumbs",
+      "description": "A path that shows where you are.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/breadcrumbs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -380,19 +470,37 @@
       ]
     },
     {
-      "name": "chart",
+      "name": "chart-render",
       "type": "registry:ui",
-      "title": "Chart",
-      "description": "Flint charts drawn with Vega-Lite, themed with the design tokens.",
+      "title": "Chart Render",
+      "description": "Flint charts drawn with Vega, without React.",
       "dependencies": [
         "flint-chart",
         "vega",
+        "vega-interpreter",
         "vega-lite",
         "vega-tooltip"
       ],
       "registryDependencies": [
+        "sergiosegrera/design-system/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/chart-render.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Flint charts drawn with Vega-Lite, themed with the design tokens.",
+      "dependencies": [],
+      "registryDependencies": [
         "sergiosegrera/design-system/theme",
-        "sergiosegrera/design-system/cn"
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/chart-render"
       ],
       "files": [
         {
@@ -405,14 +513,13 @@
       "name": "chat",
       "type": "registry:ui",
       "title": "Chat",
-      "description": "Message bubble with reaction, typing indicator, composer.",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "description": "Every chat component from one import.",
+      "dependencies": [],
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
-        "sergiosegrera/design-system/cn",
-        "sergiosegrera/design-system/button"
+        "sergiosegrera/design-system/composer",
+        "sergiosegrera/design-system/message-bubble",
+        "sergiosegrera/design-system/typing-indicator"
       ],
       "files": [
         {
@@ -438,6 +545,72 @@
       "files": [
         {
           "path": "components/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Swatches in a popover.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/use-controllable",
+        "sergiosegrera/design-system/button",
+        "sergiosegrera/design-system/overlay-base"
+      ],
+      "files": [
+        {
+          "path": "components/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A command palette, with local or searched results.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/overlay-base"
+      ],
+      "files": [
+        {
+          "path": "components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "composer",
+      "type": "registry:ui",
+      "title": "Composer",
+      "description": "The message box.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/use-controllable",
+        "sergiosegrera/design-system/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/composer.tsx",
           "type": "registry:ui"
         }
       ]
@@ -474,6 +647,7 @@
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
         "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/use-controllable",
         "sergiosegrera/design-system/button",
         "sergiosegrera/design-system/filter-chip",
         "sergiosegrera/design-system/form"
@@ -530,6 +704,29 @@
       ]
     },
     {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A dialog for any content, and a confirmation that waits for its action.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/use-controllable",
+        "sergiosegrera/design-system/button",
+        "sergiosegrera/design-system/overlay-base"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dnd",
       "type": "registry:ui",
       "title": "Dnd",
@@ -541,11 +738,35 @@
       ],
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
-        "sergiosegrera/design-system/cn"
+        "sergiosegrera/design-system/scroll-area",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/use-controllable"
       ],
       "files": [
         {
           "path": "components/ui/dnd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropzone",
+      "type": "registry:ui",
+      "title": "Dropzone",
+      "description": "Drop files, or browse for them.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dropzone.tsx",
           "type": "registry:ui"
         }
       ]
@@ -568,6 +789,27 @@
       "files": [
         {
           "path": "components/ui/feedback.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-tree",
+      "type": "registry:ui",
+      "title": "File Tree",
+      "description": "Folders and files.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/file-tree.tsx",
           "type": "registry:ui"
         }
       ]
@@ -675,6 +917,7 @@
       ],
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/scroll-area",
         "sergiosegrera/design-system/cn",
         "sergiosegrera/design-system/code-block"
       ],
@@ -704,18 +947,37 @@
       ]
     },
     {
-      "name": "nav",
+      "name": "message-bubble",
       "type": "registry:ui",
-      "title": "Nav",
-      "description": "Tabs, pagination, breadcrumbs, navigation menu, file tree, sidebar and bottom navigation.",
-      "dependencies": [
-        "@ui-sdk/core",
-        "@ui-sdk/react",
-        "lucide-react"
-      ],
+      "title": "Message Bubble",
+      "description": "A message, with a reaction.",
+      "dependencies": [],
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
         "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/message-bubble.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "nav",
+      "type": "registry:ui",
+      "title": "Nav",
+      "description": "Every navigation component from one import.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/bottom-nav",
+        "sergiosegrera/design-system/breadcrumbs",
+        "sergiosegrera/design-system/file-tree",
+        "sergiosegrera/design-system/pagination",
+        "sergiosegrera/design-system/sidebar-nav",
+        "sergiosegrera/design-system/tabs",
+        "sergiosegrera/design-system/top-nav"
       ],
       "files": [
         {
@@ -725,10 +987,51 @@
       ]
     },
     {
+      "name": "overlay-base",
+      "type": "registry:ui",
+      "title": "Overlay Base",
+      "description": "What the overlays share.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/overlay-base.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "overlay",
       "type": "registry:ui",
       "title": "Overlay",
-      "description": "Tooltip, menu, dialog, side drawer, bottom sheet, command palette, color picker.",
+      "description": "Every overlay from one import.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/action-menu",
+        "sergiosegrera/design-system/bottom-sheet",
+        "sergiosegrera/design-system/color-picker",
+        "sergiosegrera/design-system/command",
+        "sergiosegrera/design-system/dialog",
+        "sergiosegrera/design-system/side-drawer",
+        "sergiosegrera/design-system/tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/ui/overlay.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Move between pages of results.",
       "dependencies": [
         "@ui-sdk/core",
         "@ui-sdk/react",
@@ -736,14 +1039,51 @@
       ],
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
-        "sergiosegrera/design-system/cn",
-        "sergiosegrera/design-system/scroll-area",
-        "sergiosegrera/design-system/button",
-        "sergiosegrera/design-system/use-swipe"
+        "sergiosegrera/design-system/use-controllable"
       ],
       "files": [
         {
-          "path": "components/ui/overlay.tsx",
+          "path": "components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "permission-card",
+      "type": "registry:ui",
+      "title": "Permission Card",
+      "description": "An agent asks before it acts.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/use-controllable",
+        "sergiosegrera/design-system/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/permission-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "question-card",
+      "type": "registry:ui",
+      "title": "Question Card",
+      "description": "An agent asks you to choose.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/use-controllable",
+        "sergiosegrera/design-system/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/question-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -769,6 +1109,31 @@
       ]
     },
     {
+      "name": "side-drawer",
+      "type": "registry:ui",
+      "title": "Side Drawer",
+      "description": "Details that slide over the page.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/use-controllable",
+        "sergiosegrera/design-system/button",
+        "sergiosegrera/design-system/overlay-base",
+        "sergiosegrera/design-system/scroll-area",
+        "sergiosegrera/design-system/use-swipe"
+      ],
+      "files": [
+        {
+          "path": "components/ui/side-drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "side-panel",
       "type": "registry:ui",
       "title": "Side Panel",
@@ -778,6 +1143,7 @@
       ],
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/scroll-area",
         "sergiosegrera/design-system/cn",
         "sergiosegrera/design-system/button",
         "sergiosegrera/design-system/use-swipe"
@@ -802,12 +1168,34 @@
       "registryDependencies": [
         "sergiosegrera/design-system/theme",
         "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/use-controllable",
         "sergiosegrera/design-system/button",
         "sergiosegrera/design-system/use-swipe"
       ],
       "files": [
         {
           "path": "components/ui/sidebar-layout.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-nav",
+      "type": "registry:ui",
+      "title": "Sidebar Nav",
+      "description": "Sidebar items, grouped under titles.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sidebar-nav.tsx",
           "type": "registry:ui"
         }
       ]
@@ -851,6 +1239,26 @@
       ]
     },
     {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Panels that share one place.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "token-input",
       "type": "registry:ui",
       "title": "Token Input",
@@ -874,6 +1282,69 @@
       ]
     },
     {
+      "name": "tool-call",
+      "type": "registry:ui",
+      "title": "Tool Call",
+      "description": "One line for something an agent did, with details to open.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tool-call.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A label and shortcut on hover or long press.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/use-controllable"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "top-nav",
+      "type": "registry:ui",
+      "title": "Top Nav",
+      "description": "Top level links with descriptions.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/top-nav.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "trigger-menu",
       "type": "registry:ui",
       "title": "Trigger Menu",
@@ -890,6 +1361,23 @@
       "files": [
         {
           "path": "components/ui/trigger-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "typing-indicator",
+      "type": "registry:ui",
+      "title": "Typing Indicator",
+      "description": "Shows that someone is writing.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sergiosegrera/design-system/theme",
+        "sergiosegrera/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/ui/typing-indicator.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4924,6 +5412,11 @@
           "path": "skills/design-system/references/components.md",
           "type": "registry:file",
           "target": "~/.claude/skills/design-system/references/components.md"
+        },
+        {
+          "path": "skills/design-system/references/composing.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/design-system/references/composing.md"
         }
       ]
     },
@@ -4938,20 +5431,32 @@
         "sergiosegrera/design-system/font-newsreader",
         "sergiosegrera/design-system/font-fragment-mono",
         "sergiosegrera/design-system/cn",
+        "sergiosegrera/design-system/use-controllable",
         "sergiosegrera/design-system/accordion",
+        "sergiosegrera/design-system/action-menu",
         "sergiosegrera/design-system/agent",
         "sergiosegrera/design-system/app-form",
         "sergiosegrera/design-system/book",
+        "sergiosegrera/design-system/bottom-nav",
+        "sergiosegrera/design-system/bottom-sheet",
+        "sergiosegrera/design-system/breadcrumbs",
         "sergiosegrera/design-system/button",
+        "sergiosegrera/design-system/chart-render",
         "sergiosegrera/design-system/chart",
         "sergiosegrera/design-system/chat",
         "sergiosegrera/design-system/code-block",
+        "sergiosegrera/design-system/color-picker",
+        "sergiosegrera/design-system/command",
+        "sergiosegrera/design-system/composer",
         "sergiosegrera/design-system/consent",
         "sergiosegrera/design-system/data-table",
         "sergiosegrera/design-system/data",
         "sergiosegrera/design-system/date",
+        "sergiosegrera/design-system/dialog",
         "sergiosegrera/design-system/dnd",
+        "sergiosegrera/design-system/dropzone",
         "sergiosegrera/design-system/feedback",
+        "sergiosegrera/design-system/file-tree",
         "sergiosegrera/design-system/files",
         "sergiosegrera/design-system/filter-chip",
         "sergiosegrera/design-system/footer",
@@ -4959,15 +5464,27 @@
         "sergiosegrera/design-system/link-arrow",
         "sergiosegrera/design-system/markdown",
         "sergiosegrera/design-system/meetings",
+        "sergiosegrera/design-system/message-bubble",
         "sergiosegrera/design-system/nav",
+        "sergiosegrera/design-system/overlay-base",
         "sergiosegrera/design-system/overlay",
+        "sergiosegrera/design-system/pagination",
+        "sergiosegrera/design-system/permission-card",
+        "sergiosegrera/design-system/question-card",
         "sergiosegrera/design-system/scroll-area",
+        "sergiosegrera/design-system/side-drawer",
         "sergiosegrera/design-system/side-panel",
         "sergiosegrera/design-system/sidebar-layout",
+        "sergiosegrera/design-system/sidebar-nav",
         "sergiosegrera/design-system/sound",
         "sergiosegrera/design-system/sparkline",
+        "sergiosegrera/design-system/tabs",
         "sergiosegrera/design-system/token-input",
+        "sergiosegrera/design-system/tool-call",
+        "sergiosegrera/design-system/tooltip",
+        "sergiosegrera/design-system/top-nav",
         "sergiosegrera/design-system/trigger-menu",
+        "sergiosegrera/design-system/typing-indicator",
         "sergiosegrera/design-system/use-swipe"
       ]
     }

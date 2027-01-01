@@ -1,12 +1,13 @@
 // Copies what a project needs into the skill, so the skill works on its own.
 import { cp, rm } from "node:fs/promises";
 import { rules } from "../lib/rules";
+import { libs } from "./registry";
 
 export const copies = [
   [".oxlintrc.json", "skills/design-system/assets/.oxlintrc.json"],
   ["app/tokens.css", "skills/design-system/assets/tokens.css"],
   ["app/globals.css", "skills/design-system/assets/globals.css"],
-  ["lib/cn.ts", "skills/design-system/assets/lib/cn.ts"],
+  ...libs.map(({ name }) => [`lib/${name}.ts`, `skills/design-system/assets/lib/${name}.ts`]),
   ...[...new Bun.Glob("*.tsx").scanSync("components/ui")].map((file) => [`components/ui/${file}`, `skills/design-system/assets/components/ui/${file}`]),
   ["components/icons/ink-icon.tsx", "skills/icons/assets/ink-icon.tsx"],
 ] as [string, string][];

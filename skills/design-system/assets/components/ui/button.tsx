@@ -1,5 +1,4 @@
-"use client";
-
+// No "use client": the base button marks that itself, so server components can call `buttonClass`.
 import { Button as Base } from "@ui-sdk/react/button";
 import { LoaderCircle } from "lucide-react";
 import type { ComponentProps } from "react";
@@ -57,7 +56,7 @@ export function Button({ variant = "primary", size = "md", loading, icon, even, 
       aria-busy={loading || undefined}
       {...props}
     >
-      <span className="contents group-data-loading:invisible group-data-pending:invisible">
+      <span className="contents group-data-loading:text-transparent group-data-pending:text-transparent group-data-loading:*:opacity-0 group-data-pending:*:opacity-0">
         {!edge && icon}
         {children as React.ReactNode}
         {edge && icon}

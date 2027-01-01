@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, ChartColumn, Check, CircleAlert, Code, Coins, Download, Ellipsis, Search, House, Link2, LoaderCircle, MessageSquare, Plus, Route, Settings, Timer, FileCode, FileSpreadsheet, FileText, Terminal } from "lucide-react";
+import { Activity, ChartColumn, Check, CircleAlert, Code, Coins, Download, Ellipsis, Search, House, Link2, LoaderCircle, MessageSquare, Plus, Route, Settings, Timer, FileCode, FileSpreadsheet, FileText, Terminal, LayoutDashboard, MessageCircle, ReceiptText, Wallet } from "lucide-react";
 import { useState } from "react";
 import { Dropzone, PermissionCard, QuestionCard, ToolCall } from "@/components/ui/agent";
 import { CodeBlock } from "@/components/ui/code-block";
@@ -28,7 +28,7 @@ import { Empty, Note, ProgressBar, Skeleton, Spinner, toast } from "@/components
 import { AsyncSelect, CheckCircle, Checkbox, CodeInput, Field, InlineEdit, Input, RadioGroup, SearchField, SegmentedControl, Select, Switch, Textarea } from "@/components/ui/form";
 import { LevelBars, TranscriptLine } from "@/components/ui/meetings";
 import { BottomNav, Breadcrumbs, FileTree, Pager, SidebarItem, SidebarSection, TabBar, TopNav } from "@/components/ui/nav";
-import { ActionMenu, BottomSheet, ColorPicker, AsyncCommandPalette, CommandPalette, ConfirmDialog, Hint, SideDrawer } from "@/components/ui/overlay";
+import { ActionMenu, BottomSheet, ColorPicker, AsyncCommandPalette, CommandPalette, ConfirmDialog, Dialog, Hint, SideDrawer } from "@/components/ui/overlay";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Sparkline } from "@/components/ui/sparkline";
 import { cn } from "@/lib/cn";
@@ -39,6 +39,28 @@ import { CopyPrompt } from "./copy-prompt";
 import { PictureExamples } from "./pictures";
 import { SoundDemo } from "./sound";
 import { site } from "@/lib/sections";
+
+function DialogDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Row>
+      <Dialog trigger="Rename chat" title="Rename chat" open={open} onOpenChange={setOpen}>
+        <form
+          className="mt-3 flex flex-col gap-3"
+          onSubmit={(event) => {
+            event.preventDefault();
+            setOpen(false);
+            toast("Chat renamed");
+          }}
+        >
+          <Field label="Name"><Input defaultValue="Weekly sync recap" /></Field>
+          <Button type="submit" className="self-end">Save</Button>
+        </form>
+      </Dialog>
+      <ConfirmDialog destructive trigger="Delete chat" title="Delete this chat?" description="This removes the chat and its files. You cannot undo it." confirmLabel="Delete" action={() => new Promise((done) => setTimeout(done, 800))} />
+    </Row>
+  );
+}
 
 function ConsentDemo() {
   // Kept in the demo only, so trying it doesn't change your real answer.
@@ -404,6 +426,14 @@ const searchFiles = (query: string, { signal }: { signal: AbortSignal }) => late
 const fileIcon = ({ label }: { label: string }) => (label.endsWith(".ts") ? FileCode : label.endsWith(".xlsx") ? FileSpreadsheet : FileText);
 const mentions = [{ char: "@", type: "mention", items: people }, { char: "#", type: "file", items: searchFiles, icon: fileIcon }];
 
+const tabs = [
+  { label: "Chat", icon: MessageCircle },
+  { label: "Dashboard", icon: LayoutDashboard },
+  { label: "Transactions", icon: ReceiptText },
+  { label: "Accounts", icon: Wallet },
+  { label: "More", icon: Ellipsis },
+];
+
 const questions = [
   { title: "What happens to my recordings?", children: "They stay in your workspace and are deleted after 90 days unless you keep them." },
   { title: "Can I change who sees a recap?", children: "Yes. Open the recap, choose Share and pick the people or teams." },
@@ -538,7 +568,7 @@ export const demos: Record<Slug, () => React.ReactNode> = {
       <Book color="orange" title="The design of everyday things" />
     </div>
   ),
-  "bottom-navigation": () => <BottomNav />,
+  "bottom-navigation": () => <BottomNav items={tabs} />,
   "bottom-sheet": () => (
     <BottomSheet trigger="Open bottom sheet" title="Transaction">
       <p className="numeric text-center text-3xl leading-9 font-semibold">−$4.50</p>
@@ -639,7 +669,7 @@ export const demos: Record<Slug, () => React.ReactNode> = {
   "cookie-consent": () => <ConsentDemo />,
   "data-table": () => <div className="w-full"><DataTable search="Search tasks" filters={taskFilters} data={tasks} columns={taskColumns} getRowId={(task) => task.title} rowName={(task) => task.title} /></div>,
   "detail-list": () => <DetailList rows={trace} />,
-  dialog: () => <ConfirmDialog trigger="Delete chat" title="Delete this chat?" description="This removes the chat and its files. You cannot undo it." />,
+  dialog: () => <DialogDemo />,
   "drag-and-drop": () => <DragAndDropDemo />,
   "dropdown-menu": () => <ActionMenu trigger="Open menu" items={[{ label: "Rename" }, { label: "Duplicate" }, { label: "Delete", destructive: true }]} />,
   dropzone: () => <Dropzone />,
@@ -662,7 +692,7 @@ export const demos: Record<Slug, () => React.ReactNode> = {
   ),
   "navigation-menu": () => <TopNav items={[{ label: "Meetings", links: [{ title: "Recordings", detail: "Everything captured on this computer" }, { title: "Recaps", detail: "Summaries and action items" }] }]} />,
   note: () => <Note>Recordings stay on this computer.</Note>,
-  pagination: () => <Pager pages={8} />,
+  pagination: () => <Pager pages={8} defaultPage={2} />,
   "permission-card": () => <PermissionCard question="Run this command?" command="git push origin main" />,
   progress: () => <div className="w-56"><ProgressBar value={40} label="Upload" /></div>,
   "question-card": () => <QuestionCard question="Who should get the follow-up?" options={["Everyone in the meeting", "Only the people with tasks", "Just me"]} />,
@@ -682,7 +712,7 @@ export const demos: Record<Slug, () => React.ReactNode> = {
       <AsyncSelect label="City" placeholder="Search for a city" searchLabel="Search cities" load={searchCities} />
     </div>
   ),
-  "side-drawer": () => <SideDrawer trigger="Open side drawer" title="Details"><Timeline label="Trace" spans={spans} /></SideDrawer>,
+  "side-drawer": () => <SideDrawer trigger="Open side drawer" title="Details" onExpand={() => toast("Expanded")} onShare={() => toast("Link copied")}><Timeline label="Trace" spans={spans} /></SideDrawer>,
   sidebar: () => <SidebarDemo />,
   skeleton: () => <Skeleton className="h-8 w-56" />,
   sparkline: () => <SparklineDemo />,

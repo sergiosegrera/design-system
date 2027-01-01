@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { DetailList, StatusTag, Timeline, statuses } from "@/components/ui/data";
 import { SidebarItem } from "@/components/ui/nav";
+import { toast } from "@/components/ui/feedback";
 import { SideDrawer } from "@/components/ui/overlay";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/cn";
@@ -96,7 +97,7 @@ export function SessionsScreen() {
           <Button variant="secondary" size="icon" aria-label="Refresh">
             <RefreshCw className="size-4" />
           </Button>
-          <SideDrawer trigger="Open trace" title="Trace">
+          <SideDrawer trigger="Open trace" title="Trace" onExpand={() => toast("Expanded")} onShare={() => toast("Link copied")}>
             <div className="flex flex-col gap-6">
               <Timeline label="Trace" spans={spans} />
               <DetailList

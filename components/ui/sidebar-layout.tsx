@@ -2,8 +2,9 @@
 
 import { Drawer, DrawerBackdrop, DrawerContent, DrawerTitle, DrawerTrigger } from "@ui-sdk/react/drawer";
 import { Menu } from "lucide-react";
-import { createContext, useContext, useId, useLayoutEffect, useState, useSyncExternalStore } from "react";
+import { createContext, useCallback, useContext, useId, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
+import { useControllable } from "@/lib/use-controllable";
 import { buttonClass } from "./button";
 import { useSwipe } from "./use-swipe";
 
@@ -67,30 +68,40 @@ export function SidebarTrigger({ className }: { className?: string }) {
  * A sidebar beside the page, opened and closed with the small handle at its edge or a two-finger swipe sideways.
  * On narrow screens the sidebar sits above the page and stays, which suits a short row of links. A page that
  * fills the screen takes `narrow="drawer"` and places a `SidebarTrigger`.
+ *
+ * Pass `open` and `onOpenChange` to keep the state yourself. To have the server draw it right, keep it in a
+ * cookie, read the cookie on the server and pass the result as the first value of `open`.
  */
-export function SidebarLayout({ sidebar, children, saveAs, narrow = "stack", title = "Navigation", className }: {
+export function SidebarLayout({ sidebar, children, open, defaultOpen = true, onOpenChange, saveAs, narrow = "stack", title = "Navigation", className, ref, ...props }: Omit<React.ComponentProps<"div">, "children" | "title"> & {
   sidebar: React.ReactNode;
   children: React.ReactNode;
-  /** Remembers whether it was closed, under this name. */
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Remembers whether it was closed, under this name in `localStorage`. Not used when `open` is passed. */
   saveAs?: string;
   /** What becomes of the sidebar on narrow screens. */
   narrow?: "stack" | "drawer";
   /** Names the drawer and its button. */
   title?: string;
-  className?: string;
 }) {
-  const [open, setOpen] = useState(true);
+  const [shown, setShown] = useControllable(open, defaultOpen);
+  const storage = open === undefined ? saveAs : undefined;
   // Off until someone opens or closes it, so a sidebar saved as closed doesn't slide shut on load.
   const [animated, setAnimated] = useState(false);
+  // An app that holds the state can change it without the handle, and that slides too.
+  const [first] = useState(open);
+  if (!animated && open !== first) setAnimated(true);
   const stacked = useSyncExternalStore(watchWidth, () => window.matchMedia(narrowScreen).matches, () => false);
   const id = useId();
 
   const toggle = (next: boolean) => {
     setAnimated(true);
-    setOpen(next);
-    if (!saveAs) return;
+    setShown(next);
+    onOpenChange?.(next);
+    if (!storage) return;
     try {
-      localStorage.setItem(saveAs, next ? "open" : "closed");
+      localStorage.setItem(storage, next ? "open" : "closed");
     } catch {
       // Storage is blocked, so the choice lasts as long as the page.
     }
@@ -98,43 +109,63 @@ export function SidebarLayout({ sidebar, children, saveAs, narrow = "stack", tit
 
   // Before the browser draws, so arriving from another page shows no open sidebar first.
   useLayoutEffect(() => {
-    if (!saveAs) return;
+    if (!storage) return;
     try {
-      setOpen(localStorage.getItem(saveAs) !== "closed");
+      const saved = localStorage.getItem(storage);
+      // Restoring is not a change anyone made, so `onOpenChange` does not hear of it.
+      if (saved !== null) setShown(saved !== "closed");
     } catch {
       // Blocked storage has nothing to restore.
     }
-  }, [saveAs]);
+  }, [storage]);
 
   const swipe = useSwipe({
-    directions: stacked ? [] : [open ? "left" : "right"],
-    onSwipe: () => toggle(!open),
+    directions: stacked ? [] : [shown ? "left" : "right"],
+    onSwipe: () => toggle(!shown),
   });
 
-  const closed = !open && !stacked;
+  const root = useCallback(
+    (el: HTMLDivElement | null) => {
+      const detach = swipe(el);
+      const cleanup = typeof ref === "function" ? ref(el) : undefined;
+      if (ref && typeof ref !== "function") ref.current = el;
+      return () => {
+        detach?.();
+        if (typeof cleanup === "function") cleanup();
+        else if (typeof ref === "function") ref(null);
+        else if (ref) ref.current = null;
+      };
+    },
+    [swipe, ref],
+  );
+
+  const closed = !shown && !stacked;
   const slide = animated && "transition-all duration-200 ease-out motion-reduce:transition-none";
 
   return (
-    <div ref={swipe} className={cn("flex min-h-0 min-w-0 flex-col md:flex-row", className)}>
-      <div id={id} inert={closed} data-closed={open ? undefined : ""} suppressHydrationWarning className={cn("flex shrink-0 flex-col overflow-hidden md:w-56 md:data-closed:w-0", narrow === "drawer" && "max-md:hidden", slide)}>
+    <div
+      {...props}
+      ref={root}
+      className={cn("flex min-h-0 min-w-0 flex-col md:flex-row", className)}>
+      <div id={id} inert={closed} data-closed={shown ? undefined : ""} suppressHydrationWarning className={cn("flex shrink-0 flex-col overflow-hidden md:w-56 md:data-closed:w-0", narrow === "drawer" && "max-md:hidden", slide)}>
         {/* Keeps its width while closing, so rows are covered instead of reflowing. */}
         <div className="flex min-h-0 flex-1 flex-col md:w-56">{sidebar}</div>
       </div>
       {/* A loaded page draws before React runs, so this closes a sidebar saved as closed first. The server
           sends it as a script; on the client it is plain text, which React accepts without running. */}
-      {saveAs && (
+      {storage && (
         <script
           type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
           suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem(${JSON.stringify(saveAs).replace(/</g, "\\u003c")})==="closed")document.currentScript.previousElementSibling.setAttribute("data-closed","")}catch{}` }}
+          dangerouslySetInnerHTML={{ __html: `try{var s=localStorage.getItem(${JSON.stringify(storage).replace(/</g, "\\u003c")});if(s)document.currentScript.previousElementSibling.toggleAttribute("data-closed",s==="closed")}catch{}` }}
         />
       )}
       <button
         type="button"
-        aria-label={open ? "Close sidebar" : "Open sidebar"}
-        aria-expanded={open}
+        aria-label={shown ? "Close sidebar" : "Open sidebar"}
+        aria-expanded={shown}
         aria-controls={id}
-        onClick={() => toggle(!open)}
+        onClick={() => toggle(!shown)}
         className="group/handle touch-target relative z-10 -mx-1 flex h-14 w-4 shrink-0 items-center justify-center self-center rounded-full max-md:hidden"
       >
         <span aria-hidden className="h-8 w-1 rounded-full bg-border group-hover/handle:bg-muted-foreground" />

@@ -32,6 +32,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "vega": "^6.4.6",
+    "vega-interpreter": "^2.3.7",
     "vega-lite": "^6.5.0",
     "vega-tooltip": "^2.0.1"
   },

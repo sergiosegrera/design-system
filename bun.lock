@@ -20,6 +20,7 @@
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "vega": "^6.4.6",
+        "vega-interpreter": "^2.3.7",
         "vega-lite": "^6.5.0",
         "vega-tooltip": "^2.0.1",
       },
@@ -910,6 +911,8 @@
 
     "vega-hierarchy": ["vega-hierarchy@5.1.7", "", { "dependencies": { "d3-hierarchy": "^3.1.2", "vega-dataflow": "^6.1.8", "vega-util": "^2.1.7" } }, "sha512-kkPzWkIY8tszJ2vl26syOyncTN9bC11fc1iDcpOOSGyCPPDXfk9Zz5GlTkW8lyW8SRAVMOY80iTXLCWiOzFgBw=="],
 
+    "vega-interpreter": ["vega-interpreter@2.3.7", "", { "dependencies": { "vega-util": "^2.2.0" } }, "sha512-tVp1i7NemR+N+z2WuIg4HaMnkM4bA9gx3bWeYBNzg8rA0OLIHr1Bt/PwiffGTKN8bxMPX/jPdBuDLRLvgvCXSQ=="],
+
     "vega-label": ["vega-label@2.1.8", "", { "dependencies": { "vega-canvas": "^2.0.2", "vega-dataflow": "^6.1.8", "vega-scenegraph": "^5.3.5", "vega-util": "^2.1.7" } }, "sha512-otDPUm5Ps+UB+B8sHY7CkYc3GB1WFbhIpGicLmCZ58cyuyTAzYuGU7kCTybXwtYf8FtTeFIjkbSVwiA7YVFDjw=="],
 
     "vega-lite": ["vega-lite@6.5.0", "", { "dependencies": { "json-stringify-pretty-compact": "~4.0.0", "tslib": "~2.8.1", "vega-event-selector": "~4.0.0", "vega-expression": "~6.2.2", "vega-util": "~2.1.3", "yargs": "~18.2.0" }, "peerDependencies": { "vega": "^6.4.0" }, "bin": { "vl2vg": "bin/vl2vg", "vl2pdf": "bin/vl2pdf", "vl2png": "bin/vl2png", "vl2svg": "bin/vl2svg" } }, "sha512-fMXF6s0MrIg0UTWnLIfeFtgSLzVhyzSKobzGrh5rhS+mL6FOYFG3m7ouJ4U23gj65EK+gl9FIIT5w7wLNaAzkA=="],
@@ -1029,6 +1032,8 @@
     "sharp/semver": ["semver@7.8.6", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="],
 
     "topojson-client/commander": ["commander@2.20.3", "", {}, "sha512-GpVkmM8vF2vQUkj2LvZmD35JxeJOLCwJ9cUkugyk2nuhbv3+mJvpLYYt+0+USMxE+oj+ey/lJEnhZw75x/OMcQ=="],
+
+    "vega-interpreter/vega-util": ["vega-util@2.2.0", "", {}, "sha512-O110NqVJltoUMoz+lTk7Wm2bO3IftnvRtqzpKX66EM5v4XRQ1HxazUmsnVFHPilAsUvY0hK0SqEVQckf2Hagsw=="],
 
     "vega-lite/tslib": ["tslib@2.8.1", "", {}, "sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w=="],
 

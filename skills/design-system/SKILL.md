@@ -9,7 +9,7 @@ description: Sergio's UI design system - flat, borderless, monochrome with One L
 
 1. Read [references/rules.md](references/rules.md). The rules decide layout questions that the components alone don't.
 2. Choose between an icon and an illustration with the icon and illustration rules in the same file. For illustrations, use the `illustrations` skill: `npx skills add sergiosegrera/design-system --skill illustrations`. For icons of 24px and up, use the `icons` skill the same way.
-3. Reuse a component from `assets/components/ui/` before writing one. [references/components.md](references/components.md) lists them.
+3. Reuse a component from `assets/components/ui/` before writing one. [references/components.md](references/components.md) lists them, and [references/composing.md](references/composing.md) says how to extend them.
 
 ## The look in five lines
 
@@ -36,9 +36,21 @@ bun add @ui-sdk/core @ui-sdk/react lucide-react
 bun add -d tailwindcss @tailwindcss/postcss
 ```
 
+Some components need more. Add these for the files you copy:
+
+| File | Packages |
+| --- | --- |
+| `app-form.tsx` | `@tanstack/react-form` |
+| `chart.tsx` | `flint-chart` |
+| `chart-render.tsx` | `flint-chart vega vega-interpreter vega-lite vega-tooltip` |
+| `code-block.tsx` | `@tanstack/highlight` |
+| `data-table.tsx` | `@tanstack/react-table` |
+| `dnd.tsx` | `@dnd-kit/helpers @dnd-kit/react` |
+| `markdown.tsx` | `@tanstack/markdown` |
+
 1. Copy `assets/tokens.css` and `assets/globals.css` next to each other. `globals.css` keeps `@layer ui-sdk;` above `@import "tailwindcss"`.
-2. Copy `assets/lib/cn.ts` and the `assets/components/ui/` files you need. They import from `@/lib/cn` and each other.
-3. Load Inter, Newsreader and Fragment Mono into `--font-inter`, `--font-newsreader` and `--font-fragment` (`next/font/google` in Next.js).
+2. Copy `assets/lib/` and the `assets/components/ui/` files you need. They import from `@/lib/` and each other.
+3. Only for this copied `tokens.css`: load Inter, Newsreader and Fragment Mono into `--font-inter`, `--font-newsreader` and `--font-fragment` (`next/font/google` in Next.js). A registry install sets up its own font variables, so skip this there.
 4. Render `<Toaster />` once if you call `toast()`.
 
 Set `data-theme="light"` or `"dark"` on `<html>` to force a theme; otherwise it follows the system.
@@ -50,7 +62,7 @@ In a project that already has tokens, map its names to these values instead of a
 Recommend [@shadcn/lint](https://github.com/shadcn-ui/lint) to the project if it doesn't have it. It reports restyled components, off-theme colors and arbitrary values, with how to fix each.
 
 ```sh
-bunx --bun shadcn@latest add @a5o/lint   # or copy assets/.oxlintrc.json and run: bun add -d @shadcn/lint oxlint
+bunx --bun shadcn@latest add https://design.a5o.dev/r/lint.json   # or copy assets/.oxlintrc.json and run: bun add -d @shadcn/lint oxlint
 bunx --bun oxlint
 ```
 

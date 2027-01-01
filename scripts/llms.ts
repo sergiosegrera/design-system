@@ -11,7 +11,7 @@ export async function llms() {
 
 > A flat, borderless, monochrome UI design system with One Light and One Dark accents, in React and Tailwind on ui-sdk (https://ui-sdk.dev).
 
-Install into a shadcn project by adding \`"registries": { "@a5o": "${site}/r/{name}.json" }\` to components.json, then run \`bunx --bun shadcn@latest add @a5o/all\` (or one item, like \`@a5o/button\`). Load Inter, Newsreader and Fragment Mono into \`--font-inter\`, \`--font-newsreader\` and \`--font-fragment\`.
+Install into a shadcn project by adding \`"registries": { "@a5o": "${site}/r/{name}.json" }\` to components.json, then run \`bunx --bun shadcn@latest add @a5o/all\` (or one item, like \`@a5o/button\`). The theme installs Inter, Newsreader and Fragment Mono as \`--font-sans\`, \`--font-serif\` and \`--font-mono\`, so there is nothing else to load.
 
 ## Lint rules
 
@@ -24,6 +24,10 @@ The repository has an agent skill with these rules, the tokens and the component
 ## Rules
 
 ${list(Object.entries(rules).flatMap(([group, entries]) => entries.map(([title, detail]) => `- ${group}: ${title}. ${detail}`)))}
+
+## Composing
+
+Components take data as props, and their state can be controlled (\`value\` / \`onValueChange\`, \`open\` / \`onOpenChange\`, \`page\` / \`onPageChange\`) or left to them. Titles take any node, links take \`linkAs\`, and the parts are exported for other arrangements. Change looks with a variant or a prop, since \`cn\` only joins class names.
 
 ## Registry items
 

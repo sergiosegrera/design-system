@@ -1,7 +1,8 @@
 "use client";
 
+import { ScrollArea } from "./scroll-area";
 import { X } from "lucide-react";
-import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Button } from "./button";
 import { useSwipe } from "./use-swipe";
@@ -42,6 +43,18 @@ export function SidePanel({ open, onOpenChange, title, children, footer, default
     },
   });
 
+  // Opening leaves focus on whatever opened it, so listen on the page.
+  const latestChange = useRef(onOpenChange);
+  latestChange.current = onOpenChange;
+  useEffect(() => {
+    if (!open) return;
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !event.defaultPrevented) latestChange.current(false);
+    };
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [open]);
+
   const release = () => {
     drag.current = null;
     setDragging(false);
@@ -52,7 +65,6 @@ export function SidePanel({ open, onOpenChange, title, children, footer, default
       ref={swipe}
       aria-label={title}
       inert={!open}
-      onKeyDown={(event) => event.key === "Escape" && !event.defaultPrevented && close()}
       style={{ "--panel-width": `${width}px` } as CSSProperties}
       className={cn(
         "absolute inset-y-0 right-0 z-20 flex w-(--panel-width) max-w-full flex-col bg-sheet",
@@ -99,7 +111,9 @@ export function SidePanel({ open, onOpenChange, title, children, footer, default
           <X className="size-4" />
         </Button>
       </header>
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 pb-4">{children}</div>
+      <ScrollArea label={title} className="flex-1" contentClassName="flex flex-col gap-4 px-4 pb-4">
+        {children}
+      </ScrollArea>
       {footer && <div className="shrink-0 px-4 pb-4">{footer}</div>}
     </aside>
   );

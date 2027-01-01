@@ -70,20 +70,23 @@ export function useSwipe(options: SwipeOptions) {
       if (!directions.some((way) => (way === "left" || way === "right") === sideways)) return;
       // Keeps the page behind from scrolling, and the browser from going back.
       event.preventDefault();
+      let step = Math.abs(delta);
       if (direction !== state.direction) {
         // Pulling back takes away from the swipe before it starts another the other way.
         const back = state.direction && (direction === "left" || direction === "right") === (state.direction === "left" || state.direction === "right");
-        if (back && state.distance > Math.abs(delta)) {
-          state.distance -= Math.abs(delta);
+        if (back && state.distance >= step) {
+          state.distance -= step;
           follow?.(el, state.distance, state.direction!);
           return;
         }
+        // Only what goes past the starting point counts the new way.
+        if (back) step -= state.distance;
         if (state.distance) follow?.(el, 0, state.direction!);
         state.distance = 0;
         state.direction = direction;
       }
       if (!directions.includes(direction)) return;
-      state.distance += Math.abs(delta);
+      state.distance += step;
       follow?.(el, state.distance, direction);
       if (state.distance < threshold) return;
       state.distance = 0;
@@ -93,4 +96,14 @@ export function useSwipe(options: SwipeOptions) {
     el.addEventListener("wheel", wheel, { passive: false });
     return () => el.removeEventListener("wheel", wheel);
   }, []);
+}
+
+/**
+ * Lets two fingers on a trackpad push a drawer back where it came from, and returns the ref for its content.
+ * The library moves the drawer with `translate`, so this only asks it to close and leaves the animation to it.
+ */
+export function useSwipeAway(toward: SwipeDirection, close: () => void) {
+  const swipe = useSwipe({ directions: [toward], threshold: 60, onSwipe: close });
+  // On touch screens a sheet scrolls to close by itself, and must be left to it.
+  return useCallback((el: HTMLElement | null) => (el?.dataset.driver === "scroll-snap" ? undefined : swipe(el)), [swipe]);
 }

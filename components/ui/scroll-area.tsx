@@ -21,6 +21,9 @@ export function ScrollArea({ label, className, contentClassName, stickToEnd, chi
       <ScrollAreaScrollbar orientation="vertical" className="w-1 opacity-0 data-visible:opacity-100">
         <ScrollAreaThumb className="w-1 rounded-full bg-border" />
       </ScrollAreaScrollbar>
+      <ScrollAreaScrollbar orientation="horizontal" className="h-1 opacity-0 data-visible:opacity-100">
+        <ScrollAreaThumb className="h-1 rounded-full bg-border" />
+      </ScrollAreaScrollbar>
     </Base>
   );
 }
