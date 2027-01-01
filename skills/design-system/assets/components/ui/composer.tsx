@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUp, Plus, Square } from "lucide-react";
-import { useRef, useState, type ComponentProps } from "react";
+import { useRef, useLayoutEffect, useState, type ComponentProps } from "react";
 import { blurOnEscape, cn } from "@/lib/cn";
 import { useControllable } from "@/lib/use-controllable";
 import { Button } from "./button";
@@ -37,7 +37,9 @@ export function Composer({ value, defaultValue = "", onValueChange, onSend, busy
   const [message, setMessage] = useControllable(value, defaultValue, onValueChange);
   const [sending, setSending] = useState(false);
   const latest = useRef(message);
-  latest.current = message;
+  useLayoutEffect(() => {
+    latest.current = message;
+  });
 
   const send = () => {
     const trimmed = message.trim();

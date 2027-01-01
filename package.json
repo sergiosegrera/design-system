@@ -8,7 +8,7 @@
     "start": "bun --bun next start -H 127.0.0.1",
     "typecheck": "bun --bun next typegen && bun --bun tsc --noEmit",
     "test": "bun test",
-    "lint": "bun --bun oxlint app components lib",
+    "lint": "bun --bun oxlint -c .oxlintrc.repo.json app components lib",
     "check": "bun run typecheck && bun run lint && bun test && bun run build",
     "skill": "bun scripts/sync-skill.ts",
     "illustrations": "bun scripts/illustrations.ts",

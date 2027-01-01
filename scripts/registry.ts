@@ -98,6 +98,8 @@ export async function theme() {
     light[name!] = a!;
     dark[name!] = b!;
   }
+  // Colors that are the same in both themes, such as the paper of a file card.
+  for (const [, name, value] of tokens.matchAll(/--([\w-]+): (#\w+);/g)) light[name!] = value!;
   const inline: Record<string, string> = {};
   for (const name of Object.keys(light)) inline[`color-${name}`] = `var(--${name})`;
   Object.assign(inline, {

@@ -2,7 +2,7 @@
 
 import { ScrollArea } from "./scroll-area";
 import { X } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Button } from "./button";
 import { useSwipe } from "./use-swipe";
@@ -45,7 +45,9 @@ export function SidePanel({ open, onOpenChange, title, children, footer, default
 
   // Opening leaves focus on whatever opened it, so listen on the page.
   const latestChange = useRef(onOpenChange);
-  latestChange.current = onOpenChange;
+  useLayoutEffect(() => {
+    latestChange.current = onOpenChange;
+  });
   useEffect(() => {
     if (!open) return;
     const escape = (event: KeyboardEvent) => {

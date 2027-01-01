@@ -117,7 +117,7 @@ export function SidebarLayout({ sidebar, children, open, defaultOpen = true, onO
     } catch {
       // Blocked storage has nothing to restore.
     }
-  }, [storage]);
+  }, [storage, setShown]);
 
   const swipe = useSwipe({
     directions: stacked ? [] : [shown ? "left" : "right"],

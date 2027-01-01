@@ -56,7 +56,13 @@ export function CodeBlock({ file, code, lang, diff, lineNumbers, className, fill
   const source = diff ? code.split("\n") : [];
   const plain = diff ? source.map((line) => line.slice(1)).join("\n") : code;
   const copy = diff ? source.filter((line) => !line.startsWith("-")).map((line) => line.slice(1)).join("\n") : code;
-  let number = 0;
+  const rows = lines(plain, language);
+  // Each line's number in the new version, so removed lines don't count.
+  const numbers: number[] = [];
+  for (let index = 0, count = 0; index < rows.length; index++) {
+    if (source[index]?.[0] !== "-") count += 1;
+    numbers.push(count);
+  }
   return (
     <figure className={cn("w-full max-w-120 rounded-lg bg-muted p-3", fill && "max-w-none", className)}>
       <figcaption className="flex items-center justify-between text-xs text-muted-foreground">
@@ -68,7 +74,7 @@ export function CodeBlock({ file, code, lang, diff, lineNumbers, className, fill
       </figcaption>
       <ScrollArea label={file} className="mt-2">
         <pre className="font-mono text-xs leading-5">
-          {lines(plain, language).map((line, index) => {
+          {rows.map((line, index) => {
             if (!diff && !lineNumbers) {
               return (
                 <span key={index}>
@@ -78,11 +84,10 @@ export function CodeBlock({ file, code, lang, diff, lineNumbers, className, fill
               );
             }
             const mark = source[index]?.[0] ?? " ";
-            if (mark !== "-") number += 1;
             return (
               <span key={index} className={cn("flex min-h-5 gap-2 px-1", marks[mark])}>
                 {/* Selecting the code leaves the numbers and marks behind. */}
-                {lineNumbers && <span className="numeric w-5 shrink-0 text-right text-muted-foreground select-none">{mark === "-" ? "" : number}</span>}
+                {lineNumbers && <span className="numeric w-5 shrink-0 text-right text-muted-foreground select-none">{mark === "-" ? "" : numbers[index]}</span>}
                 {diff && <span className="w-2 shrink-0 text-muted-foreground select-none">{mark}</span>}
                 <span>{words(line)}</span>
               </span>

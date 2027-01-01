@@ -21,7 +21,7 @@ const principles = [
 export default async function Page() {
   // The prompt comes from the skill's guide, so the two can't disagree.
   const guide = await readFile("skills/illustrations/SKILL.md", "utf8");
-  const prompt = guide.split("```text\n")[1].split("```")[0].trimEnd();
+  const prompt = guide.split("```text\n")[1]!.split("```")[0]!.trimEnd();
   return (
     <div className="flex max-w-200 flex-col gap-8">
       <h1 className="font-serif text-3xl leading-9">Illustrations</h1>

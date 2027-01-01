@@ -47,6 +47,10 @@
           "color-tint-green": "var(--tint-green)",
           "color-tint-purple": "var(--tint-purple)",
           "color-tint-red": "var(--tint-red)",
+          "color-paper": "var(--paper)",
+          "color-paper-line": "var(--paper-line)",
+          "color-ink": "var(--ink)",
+          "color-ink-soft": "var(--ink-soft)",
           "text-xxs": "10px",
           "text-xxs--line-height": "14px",
           "radius-sm": "4px",
@@ -85,7 +89,11 @@
           "tint-blue": "#4078f21f",
           "tint-green": "#50a14f1f",
           "tint-purple": "#a626a41f",
-          "tint-red": "#d92d2d1a"
+          "tint-red": "#d92d2d1a",
+          "paper": "#ffffff",
+          "paper-line": "#d4d4d8",
+          "ink": "#171717",
+          "ink-soft": "#525252"
         },
         "dark": {
           "background": "#000000",

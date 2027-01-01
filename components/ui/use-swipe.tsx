@@ -2,7 +2,7 @@
 
 // Two-finger swipes on a trackpad. Libraries follow a finger or a held mouse button, but a trackpad
 // sends wheel events instead, which have no release, so a swipe ends when they pause.
-import { useCallback, useRef } from "react";
+import { useCallback, useLayoutEffect, useRef } from "react";
 
 /** Where the fingers move. */
 export type SwipeDirection = "left" | "right" | "up" | "down";
@@ -35,7 +35,9 @@ let spent: { direction: SwipeDirection; until: number } | undefined;
 /** Returns a ref for the element that takes the swipe. */
 export function useSwipe(options: SwipeOptions) {
   const latest = useRef(options);
-  latest.current = options;
+  useLayoutEffect(() => {
+    latest.current = options;
+  });
   // Kept outside the ref callback, so a render in the middle of a swipe loses nothing.
   const gesture = useRef<{ direction?: SwipeDirection; distance: number; scrolling: boolean; pause?: ReturnType<typeof setTimeout> }>({ distance: 0, scrolling: false });
 
